@@ -1,3 +1,4 @@
+import { Calculator } from "@/components/landing/Calculator";
 import { Features } from "@/components/landing/Features";
 import { Hero } from "@/components/landing/Hero";
 import { HowItWorks } from "@/components/landing/HowItWorks";
@@ -10,7 +11,7 @@ import { defaultLocale } from "@/lib/i18n";
 export default function Home() {
   const copy = getLanding(defaultLocale);
   // TEMPORARY: sections not built yet render as placeholders.
-  const built = new Set<string>(["how-it-works", "features"]);
+  const built = new Set<string>(["how-it-works", "features", "calculator"]);
   const pending = copy.nav.links.filter((l) => !built.has(l.id));
 
   return (
@@ -28,6 +29,7 @@ export default function Home() {
         <OldWay content={copy.oldWay} />
         <HowItWorks content={copy.howItWorks} illustrative={copy.illustrative} />
         <Features content={copy.features} illustrative={copy.illustrative} />
+        <Calculator content={copy.calculator} />
 
         {/* TEMPORARY: placeholders for sections still being built. */}
         {pending.map((link) => (
