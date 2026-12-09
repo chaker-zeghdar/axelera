@@ -184,6 +184,8 @@ export type CompareValue = "yes" | "no" | "partial";
 
 export interface ComparisonContent extends SectionHead {
   caption: string;
+  /** Shown on small screens, where the table scrolls sideways. */
+  scrollHint: string;
   featureLabel: string;
   columns: [string, string, string];
   rows: { label: string; values: [CompareValue, CompareValue, CompareValue] }[];
@@ -193,6 +195,7 @@ export interface ComparisonContent extends SectionHead {
 
 export interface AudienceContent extends SectionHead {
   cards: { title: string; text: string; icon: IconName }[];
+  positioning: { label: string; text: string; sub: string };
 }
 
 export interface EarlyAccessContent {

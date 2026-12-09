@@ -1,7 +1,14 @@
+import { Audience } from "@/components/landing/Audience";
 import { Calculator } from "@/components/landing/Calculator";
+import { Comparison } from "@/components/landing/Comparison";
+import { EarlyAccess } from "@/components/landing/EarlyAccess";
+import { Faq } from "@/components/landing/Faq";
 import { Features } from "@/components/landing/Features";
+import { FinalCta } from "@/components/landing/FinalCta";
+import { Footer } from "@/components/landing/Footer";
 import { Hero } from "@/components/landing/Hero";
 import { HowItWorks } from "@/components/landing/HowItWorks";
+import { Languages } from "@/components/landing/Languages";
 import { Marquee } from "@/components/landing/Marquee";
 import { Navbar } from "@/components/landing/Navbar";
 import { OldWay } from "@/components/landing/OldWay";
@@ -10,9 +17,7 @@ import { defaultLocale } from "@/lib/i18n";
 
 export default function Home() {
   const copy = getLanding(defaultLocale);
-  // TEMPORARY: sections not built yet render as placeholders.
-  const built = new Set<string>(["how-it-works", "features", "calculator"]);
-  const pending = copy.nav.links.filter((l) => !built.has(l.id));
+  const illustrative = copy.illustrative;
 
   return (
     <>
@@ -27,22 +32,17 @@ export default function Home() {
         <Hero content={copy.hero} />
         <Marquee content={copy.marquee} />
         <OldWay content={copy.oldWay} />
-        <HowItWorks content={copy.howItWorks} illustrative={copy.illustrative} />
-        <Features content={copy.features} illustrative={copy.illustrative} />
+        <HowItWorks content={copy.howItWorks} illustrative={illustrative} />
+        <Features content={copy.features} illustrative={illustrative} />
         <Calculator content={copy.calculator} />
-
-        {/* TEMPORARY: placeholders for sections still being built. */}
-        {pending.map((link) => (
-          <section
-            key={link.id}
-            id={link.id}
-            aria-label={link.label}
-            className="bg-grid mx-auto flex min-h-[60vh] max-w-6xl items-center justify-center border-t border-navy/5 px-6"
-          >
-            <p className="label-caps text-navy/30">{link.label} · next step</p>
-          </section>
-        ))}
+        <Languages content={copy.languages} illustrative={illustrative} />
+        <Comparison content={copy.comparison} />
+        <Audience content={copy.audience} />
+        <EarlyAccess content={copy.earlyAccess} />
+        <Faq content={copy.faq} />
+        <FinalCta content={copy.finalCta} />
       </main>
+      <Footer content={copy.footer} />
     </>
   );
 }

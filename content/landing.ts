@@ -464,6 +464,7 @@ const en: LandingContent = {
     title: { text: "Why AXELERA, not another ad-spy tool", highlight: "AXELERA", icon: "scale" },
     sub: "Ad-spy tools are built for Shopify sellers abroad. We're built for COD in Algeria.",
     caption: "How AXELERA compares with global ad-spy tools and picking by guesswork",
+    scrollHint: "Swipe to compare",
     featureLabel: "Feature",
     columns: ["AXELERA", "Global ad-spy tools", "Guesswork & Facebook groups"],
     rows: [
@@ -485,6 +486,11 @@ const en: LandingContent = {
     eyebrow: "Who it's for",
     title: { text: "Built for sellers who grow with data", highlight: "grow with data" },
     sub: "From a one-person Facebook page to a growth team.",
+    positioning: {
+      label: "Positioning",
+      text: "For sellers who compete on speed, AXELERA turns scattered signals into clear, confident product decisions.",
+      sub: "Unlike ad-spy lists and generic dashboards, it predicts, explains and recommends.",
+    },
     cards: [
       {
         title: "E-commerce brands and online sellers",
@@ -530,7 +536,7 @@ const en: LandingContent = {
       phonePlaceholder: "0550 12 34 56",
       optional: "optional",
       wilaya: "Wilaya",
-      wilayaPlaceholder: "Choose your wilaya",
+      wilayaPlaceholder: "Select",
       submit: "Join early access",
       submitting: "Joining…",
       privacy: "We only use this to contact you about AXELERA. No spam.",
