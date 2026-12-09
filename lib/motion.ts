@@ -1,0 +1,51 @@
+import type { Transition, Variants } from "motion/react";
+
+/** Brand easing: fast start, calm landing. */
+export const easeBrand = [0.22, 1, 0.36, 1] as const;
+
+export const transitionBrand: Transition = { duration: 0.7, ease: easeBrand };
+
+/** Headings and cards arrive from a soft blur. Pass a delay (s) via `custom`. */
+export const blurIn: Variants = {
+  hidden: { opacity: 0, y: 24, filter: "blur(12px)" },
+  visible: (delay: number = 0) => ({
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { ...transitionBrand, delay },
+  }),
+};
+
+/** Reduced-motion fallback: a simple fade, no movement or blur. */
+export const fadeIn: Variants = {
+  hidden: { opacity: 0 },
+  visible: (delay: number = 0) => ({
+    opacity: 1,
+    transition: { duration: 0.4, ease: "linear", delay },
+  }),
+};
+
+/** Parent container that staggers its children. */
+export const stagger = (delayChildren = 0, staggerChildren = 0.08): Variants => ({
+  hidden: {},
+  visible: { transition: { delayChildren, staggerChildren } },
+});
+
+/** 3D tilt-in: perspective container + rotateX range (degrees). */
+export const TILT_PERSPECTIVE = 1200;
+export const TILT_FROM_DEG = 28;
+
+/** Idle float for tags and satellites: bob amplitude in px and duration in s. */
+export function idleFloat(
+  amplitude: number,
+  duration: number,
+  delay: number,
+): {
+  animate: { y: number[] };
+  transition: Transition;
+} {
+  return {
+    animate: { y: [0, -amplitude, 0] },
+    transition: { duration, delay, repeat: Infinity, ease: "easeInOut" },
+  };
+}

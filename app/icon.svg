@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#063C9B"/>
+      <stop offset="1" stop-color="#101B73"/>
+    </linearGradient>
+    <mask id="axl-cut" maskUnits="userSpaceOnUse">
+      <rect x="-10" y="-10" width="140" height="120" fill="#fff"/>
+      <path d="M46 90 L74 14 L102 90" stroke="#000" stroke-width="19" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
+  <g transform="translate(16 22) scale(0.8136)">
+    <path d="M16 90 L44 14 L72 90" stroke="#FFFFFF" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#axl-cut)"/>
+    <path d="M46 90 L74 14 L102 90" stroke="#5BB4F5" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
