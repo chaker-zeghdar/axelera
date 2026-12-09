@@ -5,7 +5,8 @@ import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import { blurIn, fadeIn, stagger } from "@/lib/motion";
 
-type RevealTag = "div" | "section" | "header" | "li" | "ul" | "p" | "span" | "h2" | "h3";
+type RevealTag =
+  "div" | "section" | "header" | "li" | "ul" | "ol" | "p" | "span" | "h2" | "h3" | "dl" | "tr";
 
 interface RevealProps {
   children: ReactNode;
@@ -17,6 +18,7 @@ interface RevealProps {
   group?: boolean;
   /** Animate on mount instead of when scrolled into view. */
   onMount?: boolean;
+  id?: string;
 }
 
 /** Blur-in reveal on scroll. Falls back to a plain fade for reduced motion. */
@@ -27,6 +29,7 @@ export function Reveal({
   delay = 0,
   group = false,
   onMount = false,
+  id,
 }: RevealProps) {
   const reduce = useReducedMotionSafe();
   const MotionTag = motion[as];
@@ -38,6 +41,7 @@ export function Reveal({
 
   return (
     <MotionTag
+      id={id}
       className={className}
       variants={variants}
       custom={delay}
