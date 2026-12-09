@@ -17,7 +17,7 @@ export function ScoreFeature({
 }) {
   return (
     <BentoCard title={content.title} text={content.text} className="md:col-span-2 lg:col-span-4">
-      <div className="grid gap-5 rounded-tile bg-soft-white p-5 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-8">
+      <div className="grid grid-cols-1 gap-5 rounded-tile bg-soft-white p-5 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-8">
         <div className="flex items-center gap-4">
           <span className="flex size-16 items-center justify-center rounded-2xl bg-white shadow-soft">
             <ProductArt kind="blender" className="size-12" />

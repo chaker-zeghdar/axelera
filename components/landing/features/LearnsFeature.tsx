@@ -34,7 +34,7 @@ export function LearnsFeature({
       className="md:col-span-2 lg:col-span-3"
       visualFirst
     >
-      <div className="grid gap-4 rounded-tile bg-soft-white p-4 sm:grid-cols-[1fr_auto] sm:items-center">
+      <div className="grid grid-cols-1 gap-4 rounded-tile bg-soft-white p-4 sm:grid-cols-[1fr_auto] sm:items-center">
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap gap-2">
             <button
