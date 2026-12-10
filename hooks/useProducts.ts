@@ -1,7 +1,12 @@
 "use client";
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { getProducts, searchProductsByName, type ProductFilters } from "@/lib/data/products";
+import {
+  getProduct,
+  getProducts,
+  searchProductsByName,
+  type ProductFilters,
+} from "@/lib/data/products";
 import { qk } from "./queryKeys";
 
 export function useProducts(filters: ProductFilters, enabled = true) {
@@ -22,5 +27,16 @@ export function useProductSearch(text: string) {
     enabled: q.length >= 2,
     placeholderData: keepPreviousData,
     staleTime: 60_000,
+  });
+}
+
+/** One product with its score for the selected wilaya. */
+export function useProduct(id: string, wilayaId: number | null, enabled = true) {
+  return useQuery({
+    queryKey: qk.product(id, wilayaId),
+    queryFn: () => getProduct(id, wilayaId),
+    placeholderData: keepPreviousData,
+    enabled,
+    retry: 0,
   });
 }

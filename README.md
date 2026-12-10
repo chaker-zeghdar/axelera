@@ -21,7 +21,7 @@ sitemap URLs are absolute and correct. It defaults to `http://localhost:3000`.
 The Open Graph image fetches Comfortaa from Google Fonts **once at build time**, the same way
 `next/font` does. Offline builds still work: the image falls back to the default font.
 
-## Dashboard (`/app`, in progress)
+## Dashboard (`/app`, in progress: steps 1–3 of 7)
 
 The seller dashboard lives in the same app. Copy `.env.example` to `.env.local`.
 
@@ -33,6 +33,20 @@ The seller dashboard lives in the same app. Copy `.env.example` to `.env.local`.
 - With demo mode off, set the Supabase URL and anon key, plus `WORKER_URL` and
   `WORKER_SHARED_SECRET` (server-only). The service role key never belongs in this app.
 
+Done so far:
+
+- **Auth and onboarding** (`/login`, `/signup`, `/reset-password`, `/onboarding`): email and
+  password with Supabase Auth. Auth emails land on `/auth/callback`; in Supabase, add
+  `<site>/auth/callback` to the allowed redirect URLs. Forms use react-hook-form with a small
+  local zod resolver (`lib/forms`). In demo mode any email and password work, and sign-up
+  goes through onboarding.
+- **Photo search** (`/app/search`, `/app/search/[id]`): drop, pick, paste or take a photo; it
+  is re-encoded in the browser (JPEG, ≤ 1600 px, no EXIF), hashed, uploaded, then matched by
+  the worker. Status follows the `searches` row live (Realtime), then: matches (sort by score,
+  plays, days running), a detail drawer, online stores, suppliers (with full details and
+  "Keep"), and "Save as product". In demo mode the photo's hash picks which demo product it
+  "matches": the matching itself can't run without the worker.
+
 Layers, from the database up:
 
 | Path                                                 | What it is                                                                                                   |
@@ -41,7 +55,7 @@ Layers, from the database up:
 | `lib/types.ts`                                       | CHECK-constraint unions, narrowed rows, JSON shapes, UI composites                                           |
 | `lib/supabase/*`, `proxy.ts`                         | Browser/server clients; `proxy.ts` (Next 16's name for middleware) refreshes the session and guards `/app/*` |
 | `lib/data/*`                                         | One typed function per query or mutation; each has a demo branch. Components never call Supabase             |
-| `lib/demo/*`                                         | Fixtures (12 products, 4 categories, 6 wilayas, 30 creatives, …) and the in-browser demo store               |
+| `lib/demo/*`                                         | Fixtures (12 products, 9 categories, the 69 wilayas, 30 creatives, …) and the in-browser demo store          |
 | `lib/worker/contract.ts`, `app/api/worker/[...path]` | Worker API contract (zod) and the proxy route that adds the JWT and secret                                   |
 | `hooks/*`                                            | React Query hooks over `lib/data`                                                                            |
 | `messages/{fr,ar,en}.ts`                             | Typed UI strings (French is the source shape; Arabic awaits native review)                                   |

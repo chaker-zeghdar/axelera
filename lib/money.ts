@@ -46,3 +46,10 @@ export function formatCompact(value: number, localeTag: string): string {
     value,
   );
 }
+
+/** A 0–1 similarity as a whole percentage: 0.873 → "87 %" (fr) / "87%" (en). */
+export function formatPercentScore(score: number, localeTag: string): string {
+  return new Intl.NumberFormat(localeTag, { style: "percent", maximumFractionDigits: 0 }).format(
+    score,
+  );
+}

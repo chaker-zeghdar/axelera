@@ -14,6 +14,8 @@ export function formatDateTime(iso: string, localeTag: string): string {
     month: "short",
     hour: "2-digit",
     minute: "2-digit",
+    // fr-DZ defaults to a 12-hour clock ("06:03 AM"); sellers read 24-hour times.
+    hourCycle: "h23",
   }).format(new Date(iso));
 }
 

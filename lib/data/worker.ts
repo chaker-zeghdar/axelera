@@ -77,12 +77,56 @@ async function callWorker<P extends WorkerPath, T>(path: P, body: WorkerBody<P>)
 /** Asks the worker to embed and match a search. Results arrive via Realtime. */
 export async function startSearch(searchId: number): Promise<{ status: string }> {
   const result = await callWorker<"search", { status: string }>("search", { search_id: searchId });
-  if (isDemoMode) simulateDemoSearch(searchId);
+  if (isDemoMode) {
+    markDemoStarted(searchId);
+    simulateDemoSearch(searchId);
+  }
   return result;
+}
+
+/** Demo searches whose simulated worker is running in this tab. */
+const demoRunning = new Set<number>();
+
+const STARTED_KEY = "axl-demo-started";
+const startedInMemory = new Set<number>();
+
+/** Demo: remembers (for this tab, across reloads) which searches the worker accepted. */
+function markDemoStarted(searchId: number): void {
+  startedInMemory.add(searchId);
+  if (typeof window === "undefined") return;
+  window.sessionStorage.setItem(STARTED_KEY, JSON.stringify([...demoStartedIds()]));
+}
+
+function demoStartedIds(): Set<number> {
+  const ids = new Set(startedInMemory);
+  if (typeof window !== "undefined") {
+    try {
+      const stored: unknown = JSON.parse(window.sessionStorage.getItem(STARTED_KEY) ?? "[]");
+      if (Array.isArray(stored)) for (const id of stored) if (typeof id === "number") ids.add(id);
+    } catch {
+      // Ignore a damaged entry: worst case, a reload leaves a search queued.
+    }
+  }
+  return ids;
+}
+
+/**
+ * Demo only: timers don't survive a reload, so a search page that finds a started search
+ * still queued or running restarts the simulation. A search whose start failed (402, 502…)
+ * stays queued, as it would with the real worker. No-op in real mode (the worker owns it).
+ */
+export function resumeDemoSearch(searchId: number): void {
+  if (!isDemoMode || demoRunning.has(searchId) || !demoStartedIds().has(searchId)) return;
+  const search = demoDb().searches.find((s) => s.id === searchId);
+  if (search && (search.status === "queued" || search.status === "running")) {
+    simulateDemoSearch(searchId);
+  }
 }
 
 /** Demo stand-in for the worker: running → done with ranked results, like Realtime would show. */
 function simulateDemoSearch(searchId: number): void {
+  if (demoRunning.has(searchId)) return;
+  demoRunning.add(searchId);
   const set = (status: "running" | "done") =>
     demoApplyNow((db) => {
       const search = db.searches.find((s) => s.id === searchId);
@@ -104,7 +148,10 @@ function simulateDemoSearch(searchId: number): void {
       }
     });
   setTimeout(() => set("running"), 700);
-  setTimeout(() => set("done"), 2600);
+  setTimeout(() => {
+    set("done");
+    demoRunning.delete(searchId);
+  }, 2600);
 }
 
 export async function findStores(searchId: number, country = "dz"): Promise<StoreResult[]> {

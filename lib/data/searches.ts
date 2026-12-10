@@ -9,6 +9,7 @@ import type {
 import { demoCoverPath, productSeeds } from "@/lib/demo/catalog";
 import { demoRead, demoWrite } from "@/lib/demo/store";
 import { sha256Hex } from "@/lib/hash";
+import { thumbnailDataUrl } from "@/lib/image";
 import { demoCreatives } from "./creatives";
 import { DataError, isDemoMode, requireUserId, row, rows, sb } from "./core";
 
@@ -81,6 +82,52 @@ export async function getSearchResults(searchId: number): Promise<SearchResultWi
   }));
 }
 
+export const RESULT_SORTS = ["score", "plays", "days_running"] as const;
+export type ResultSort = (typeof RESULT_SORTS)[number];
+
+/**
+ * Sorts results for the grid. "plays" only applies to TikTok and "days running" only to
+ * Meta ads, so the other source falls to the end (by score) instead of mixing scales.
+ */
+export function sortResults(
+  list: readonly SearchResultWithCreative[],
+  sort: ResultSort,
+): SearchResultWithCreative[] {
+  const key = (r: SearchResultWithCreative): number | null => {
+    if (sort === "plays") return r.creative.source === "tiktok" ? r.creative.plays : null;
+    if (sort === "days_running") return r.creative.meta?.days_running ?? null;
+    return r.score;
+  };
+  return [...list].sort((a, b) => {
+    const ka = key(a);
+    const kb = key(b);
+    if (ka === null && kb === null) return b.score - a.score;
+    if (ka === null) return 1;
+    if (kb === null) return -1;
+    return kb - ka || b.score - a.score;
+  });
+}
+
+/** How many frames the index holds for a source ("Matching against N frames"). */
+export async function getIndexedFrameCount(source: SourceFilter): Promise<number> {
+  if (isDemoMode) {
+    return demoRead((db) => {
+      const sources = new Map(db.items.map((i) => [i.id, i.source]));
+      return db.frames.filter((f) => source === "all" || sources.get(f.item_id) === source).length;
+    });
+  }
+  const query =
+    source === "all"
+      ? sb().from("frames").select("id", { count: "exact", head: true })
+      : sb()
+          .from("frames")
+          .select("id, items!inner(source)", { count: "exact", head: true })
+          .eq("items.source", source);
+  const { count, error } = await query;
+  if (error) throw new DataError("Could not count the index.");
+  return count ?? 0;
+}
+
 /**
  * Starts a photo search (workflow §4.1, browser part): hash the JPEG, upload it to
  * `search-uploads/<user>/<sha256>.jpg`, insert the `searches` row. The caller then
@@ -94,7 +141,8 @@ export async function createSearch(file: Blob, sourceFilter: SourceFilter): Prom
     // The demo can't embed images, so the photo's hash picks which demo product it
     // "matches". The search id encodes that product (see demoProductIndexForSearch).
     const productIndex = parseInt(imageHash.slice(0, 8), 16) % productSeeds.length;
-    const preview = typeof URL !== "undefined" && URL.createObjectURL ? URL.createObjectURL(file) : null;
+    // A small data URL, not a blob: URL, so the photo survives a reload (sessionStorage).
+    const preview = typeof document !== "undefined" ? await thumbnailDataUrl(file) : null;
     return demoWrite((db) => {
       const base = Math.max(...db.searches.map((s) => s.id), 0);
       const id = (Math.floor(base / 100) + 1) * 100 + productIndex;

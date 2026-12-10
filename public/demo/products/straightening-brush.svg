@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EEF0FF"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <g stroke="#5BB4F5" stroke-opacity=".25" stroke-width="2">
+    <path d="M420 600 L560 0"/><path d="M455 600 L595 0"/><path d="M490 600 L630 0"/>
+  </g>
+  <ellipse cx="300" cy="520" rx="170" ry="16" fill="#101B73" opacity=".08"/>
+  <rect x="215" y="140" width="170" height="210" rx="50" fill="#FFFFFF" stroke="#101B73" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#063C9B"><circle cx="255" cy="185" r="7"/><circle cx="255" cy="225" r="7"/><circle cx="255" cy="265" r="7"/><circle cx="255" cy="305" r="7"/><circle cx="300" cy="185" r="7"/><circle cx="300" cy="225" r="7"/><circle cx="300" cy="265" r="7"/><circle cx="300" cy="305" r="7"/><circle cx="345" cy="185" r="7"/><circle cx="345" cy="225" r="7"/><circle cx="345" cy="265" r="7"/><circle cx="345" cy="305" r="7"/></g>
+  <rect x="268" y="350" width="64" height="140" rx="26" fill="#087FD1" stroke="#101B73" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="300" cy="395" r="9" fill="#FFFFFF"/>
+</svg>

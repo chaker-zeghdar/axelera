@@ -1,5 +1,5 @@
-import { PagePlaceholder } from "@/components/app/PagePlaceholder";
+import { NewSearch } from "@/components/app/search/NewSearch";
 
-export default function Page() {
-  return <PagePlaceholder page="search" />;
+export default function SearchPage() {
+  return <NewSearch />;
 }

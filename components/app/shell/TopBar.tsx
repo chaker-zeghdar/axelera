@@ -33,7 +33,7 @@ export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
           <Menu className="size-[18px]" aria-hidden />
         </button>
 
-        <h1 className="order-last w-full truncate text-lg font-bold text-navy sm:order-none sm:w-auto sm:min-w-0 sm:flex-1 sm:text-xl">
+        <h1 className="order-last w-full truncate text-nowrap text-lg font-bold text-navy sm:order-none sm:w-auto sm:min-w-0 sm:flex-1 sm:text-xl">
           {title}
         </h1>
 
