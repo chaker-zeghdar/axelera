@@ -327,17 +327,63 @@ def price_tiers(tiers) -> list[dict] | None:
     return out or None
 
 
+def _days(text) -> tuple[int | None, int | None]:
+    """'8–15' / '8-15' → (8, 15)."""
+    import re
+
+    nums = [int(n) for n in re.findall(r"\d+", str(text or ""))]
+    return (nums[0], nums[-1]) if nums else (None, None)
+
+
+def ui_variants(variants) -> list[dict] | None:
+    """The dashboard reads variants as {name, options}."""
+    out = [{"name": v.get("name"), "options": v.get("options") or v.get("values") or []}
+           for v in variants or [] if isinstance(v, dict) and v.get("name")]
+    return out or None
+
+
+def ui_shipping(shipping) -> dict | None:
+    """The dashboard shows one shipping line {method, days_min, days_max, cost_usd};
+    every option the site gave is kept under `options`."""
+    if isinstance(shipping, dict):
+        return shipping
+    opts = [o for o in shipping or [] if isinstance(o, dict)]
+    if not opts:
+        return None
+    first = opts[0]
+    lo, hi = _days(first.get("days"))
+    fee = first.get("fee")
+    return {"method": first.get("method") or first.get("note") or None, "days_min": lo, "days_max": hi,
+            "cost_usd": 0.0 if first.get("free") else _num(fee if not isinstance(fee, dict) else fee.get("value")),
+            "options": opts}
+
+
+def ui_sample(sample) -> dict | None:
+    if not isinstance(sample, dict):
+        return None
+    if "available" in sample:
+        return sample
+    price = _num(sample.get("price") or sample.get("priceUsd") or sample.get("samplePrice"))
+    return {"available": True, "price_usd": price, **{k: v for k, v in sample.items() if k not in ("price",)}}
+
+
+def ui_supplier(supplier) -> dict | None:
+    if not isinstance(supplier, dict):
+        return None
+    return {**supplier, "location": supplier.get("location") or supplier.get("country")}
+
+
 def details_row(site: str, url: str, d: dict) -> dict:
     services = d.get("services") or []
     return {
         "product_url": url, "site": site, "title": d.get("title"), "images": d.get("images") or None,
         "video_url": d.get("video"), "price_tiers": price_tiers(d.get("tiers")), "moq": _int(d.get("moq")),
-        "unit": d.get("unit"), "variants": d.get("variants") or None, "sku_count": _int(d.get("skuCount")),
+        "unit": d.get("unit"), "variants": ui_variants(d.get("variants")), "sku_count": _int(d.get("skuCount")),
         "stock": _int(d.get("stock")), "sold": _int(d.get("sold")),
         "specs": [list(s) for s in d["specs"]] if d.get("specs") else None,
-        "shipping": d.get("shipping") or None, "sample": d.get("sample"),
+        "shipping": ui_shipping(d.get("shipping")), "sample": ui_sample(d.get("sample")),
         "services": [s if isinstance(s, str) else str(s) for s in services] or None,
-        "supplier": d.get("supplier"), "reviews": d.get("reviews"),
+        "supplier": ui_supplier(d.get("supplier")), "reviews": d.get("reviews"),
     }
 
 

@@ -989,6 +989,47 @@ export const fr = {
       done: (n: number) => `${n} scores mis à jour.`,
     },
   },
+  imports: {
+    button: "Importer avec notre partenaire",
+    title: (name: string) => `Importer avec ${name}`,
+    description:
+      "Un importateur algérien achète ce produit en Chine, le contrôle et vous le livre. Vous recevez son devis sur WhatsApp.",
+    quantity: "Quantité",
+    quantityHint: (moq: string) => `Minimum du fournisseur : ${moq}`,
+    color: "Couleur / variante",
+    colorPlaceholder: "Ex. noir, 40 oz",
+    wilaya: "Wilaya de livraison",
+    notes: "Remarques",
+    notesPlaceholder: "Taille, emballage, logo…",
+    consent: (name: string) => `Votre demande et votre nom seront envoyés à ${name} sur WhatsApp.`,
+    send: "Envoyer sur WhatsApp",
+    sending: "Envoi…",
+    cancel: "Annuler",
+    sent: "Demande enregistrée. WhatsApp s'ouvre avec votre message.",
+    placeholderNote: "Numéro de démonstration : le vrai numéro sera ajouté après l'accord.",
+    noPartner: "Le partenaire d'importation n'est pas encore configuré.",
+    invalidQuantity: "Entrez une quantité (1 ou plus).",
+    section: {
+      title: "Vos demandes d'importation",
+      intro: (name: string) =>
+        `Les produits que vous avez demandé à ${name} d'importer. Mettez à jour le statut et le n° de commande quand ils vous répondent.`,
+      empty:
+        "Aucune demande pour l'instant. Utilisez « Importer avec notre partenaire » sur une offre fournisseur.",
+      ref: "N° de commande de l'importateur",
+      refPlaceholder: "RS-…",
+      status: "Statut",
+      resend: "Renvoyer sur WhatsApp",
+      qty: (n: string) => `Quantité : ${n}`,
+      saved: "Enregistré.",
+    },
+    statuses: {
+      sent: "Envoyée",
+      quote_received: "Devis reçu",
+      ordered: "Commandée",
+      delivered: "Livrée",
+      cancelled: "Annulée",
+    },
+  },
 };
 
 export type Messages = typeof fr;

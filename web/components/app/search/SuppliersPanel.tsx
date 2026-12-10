@@ -1,15 +1,17 @@
 "use client";
 
-import { BadgeCheck, MapPin, Pin, Search as SearchIcon, Star } from "lucide-react";
+import { BadgeCheck, MapPin, Pin, Search as SearchIcon, Star, Truck } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { BudgetBanner } from "@/components/app/BudgetBanner";
 import { EmptyState } from "@/components/app/EmptyState";
 import { ErrorState } from "@/components/app/ErrorState";
 import { IllustrativeTag } from "@/components/app/IllustrativeTag";
+import { ImportForm } from "@/components/app/imports/ImportForm";
 import { CardGridSkeleton } from "@/components/app/PageSkeletons";
 import { useLocale } from "@/components/app/providers/LocaleProvider";
 import { StorageImage } from "@/components/app/StorageImage";
+import { Modal } from "@/components/app/ui/Drawer";
 import { TabPanel, Tabs } from "@/components/app/ui/Segmented";
 import { Button } from "@/components/ui/Button";
 import { useAppSettings } from "@/hooks/useReference";
@@ -34,10 +36,13 @@ export function SupplierOfferCard({
   kept,
   onDetails,
   onKeep,
+  onImport,
   keeping,
   preferred = false,
 }: {
   offer: SupplierOffer;
+  /** "Import with our partner" (shown when an import partner is set up). */
+  onImport?: () => void;
   kept: boolean;
   /** Your preferred supplier for the product: pinned first and marked. */
   preferred?: boolean;
@@ -149,6 +154,12 @@ export function SupplierOfferCard({
         >
           {kept ? s.alreadyKept : s.keep}
         </Button>
+        {onImport ? (
+          <Button type="button" variant="navy" size="sm" onClick={onImport} className="w-full">
+            <Truck className="size-4" aria-hidden />
+            {t.imports.button}
+          </Button>
+        ) : null}
       </div>
     </article>
   );
@@ -174,6 +185,8 @@ export function SuppliersPanel({
   const s = t.search.suppliers;
   const [site, setSite] = useState<SupplierSite>("1688");
   const [details, setDetails] = useState<SupplierOffer | null>(null);
+  const [importing, setImporting] = useState<SupplierOffer | null>(null);
+  const partner = useAppSettings().data?.importPartner ?? null;
   const offers = useSupplierOffers(imageHash);
   const find = useFindSuppliers(searchId, imageHash);
   const keep = useKeepSupplier();
@@ -269,6 +282,7 @@ export function SuppliersPanel({
                       keeping={keep.isPending && keep.variables?.supplierOfferId === offer.id}
                       onDetails={() => setDetails(offer)}
                       onKeep={() => onKeep(offer)}
+                      onImport={partner ? () => setImporting(offer) : undefined}
                     />
                   </li>
                 ))}
@@ -279,6 +293,21 @@ export function SuppliersPanel({
       )}
 
       <SupplierDetailsDrawer offer={details} onClose={() => setDetails(null)} />
+      <Modal
+        open={importing !== null}
+        onClose={() => setImporting(null)}
+        title={partner ? t.imports.title(partner.name) : t.imports.button}
+        size="lg"
+      >
+        {importing ? (
+          <ImportForm
+            key={importing.id}
+            offer={importing}
+            productId={productId}
+            onDone={() => setImporting(null)}
+          />
+        ) : null}
+      </Modal>
     </div>
   );
 }

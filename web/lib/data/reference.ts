@@ -22,6 +22,8 @@ export function parseAppSettings(list: AppSetting[]): AppSettings {
   const weights = get("score_weights");
   const w = weights && typeof weights === "object" && !Array.isArray(weights) ? weights : {};
   const rate = get("usd_to_dzd");
+  const partner = get("import_partner");
+  const pa = partner && typeof partner === "object" && !Array.isArray(partner) ? partner : null;
   return {
     usdToDzd: typeof rate === "number" && rate > 0 ? rate : null,
     scoreWeights: {
@@ -32,6 +34,15 @@ export function parseAppSettings(list: AppSetting[]): AppSettings {
     },
     likelyMatchThreshold: num(get("likely_match_threshold"), 0.6),
     minSellersForStats: num(get("min_sellers_for_stats"), 3),
+    importPartner:
+      pa && typeof pa.name === "string" && typeof pa.whatsapp === "string"
+        ? {
+            name: pa.name,
+            whatsapp: pa.whatsapp,
+            website: typeof pa.website === "string" ? pa.website : null,
+            placeholder: pa.placeholder === true,
+          }
+        : null,
   };
 }
 

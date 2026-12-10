@@ -38,6 +38,7 @@ export const qk = {
   adKitCosts: (ids: number[]) => ["ad-kit-costs", ids] as const,
   outcomeLogsAll: ["outcome-logs"] as const,
   watchlistCount: ["watchlist", "count"] as const,
+  importRequests: ["import-requests"] as const,
   searchCountSince: (iso: string) => ["searches", "count", iso] as const,
   outcomeLogs: (filters: OutcomeFilters) => ["outcome-logs", filters] as const,
   /** Prefix: watching or unwatching anywhere refreshes the list and the count. */

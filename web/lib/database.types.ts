@@ -1221,6 +1221,88 @@ export type Database = {
           },
         ];
       };
+      import_requests: {
+        Row: {
+          id: number;
+          user_id: string;
+          partner: string;
+          supplier_offer_id: number | null;
+          product_id: string | null;
+          title: string | null;
+          product_url: string | null;
+          image_url: string | null;
+          unit_price_usd: number | null;
+          quantity: number;
+          color: string | null;
+          wilaya_id: number | null;
+          notes: string | null;
+          status: string;
+          partner_ref: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: number;
+          user_id?: string;
+          partner?: string;
+          supplier_offer_id?: number | null;
+          product_id?: string | null;
+          title?: string | null;
+          product_url?: string | null;
+          image_url?: string | null;
+          unit_price_usd?: number | null;
+          quantity: number;
+          color?: string | null;
+          wilaya_id?: number | null;
+          notes?: string | null;
+          status?: string;
+          partner_ref?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: number;
+          user_id?: string;
+          partner?: string;
+          supplier_offer_id?: number | null;
+          product_id?: string | null;
+          title?: string | null;
+          product_url?: string | null;
+          image_url?: string | null;
+          unit_price_usd?: number | null;
+          quantity?: number;
+          color?: string | null;
+          wilaya_id?: number | null;
+          notes?: string | null;
+          status?: string;
+          partner_ref?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "import_requests_supplier_offer_id_fkey";
+            columns: ["supplier_offer_id"];
+            isOneToOne: false;
+            referencedRelation: "supplier_offers";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "import_requests_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: false;
+            referencedRelation: "products";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "import_requests_wilaya_id_fkey";
+            columns: ["wilaya_id"];
+            isOneToOne: false;
+            referencedRelation: "wilayas";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       watchlist: {
         Row: {
           user_id: string;

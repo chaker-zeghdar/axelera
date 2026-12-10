@@ -188,6 +188,17 @@ export const demoAppSettings: AppSetting[] = [
     note: "Demo value. Set to 3 in production (privacy)",
     updated_at: SETTINGS_TIME,
   },
+  {
+    key: "import_partner",
+    value: {
+      name: "Rabah Sourcing",
+      whatsapp: "+213 500 00 00 00",
+      website: "https://rabahsourcing.com/fr",
+      placeholder: true,
+    },
+    note: "Same as migration 0006: pitch placeholder number",
+    updated_at: SETTINGS_TIME,
+  },
 ];
 
 /** Wilayas the demo scores cover (ids = official codes for the first 58). */
