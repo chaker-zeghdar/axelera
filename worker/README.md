@@ -7,15 +7,15 @@ It wraps the Product Finder code (scraping, embedding, parsing); only where the 
 
 ## Status
 
-| Step | What                                                                                 | State |
-| ---- | ------------------------------------------------------------------------------------ | ----- |
-| 1    | Skeleton: config, db pool, auth, budget, rate limit, error format, `/health`, Docker | ✅    |
-| 2    | `scripts/migrate_files.py` (VPS files → Supabase)                                    | –     |
-| 3    | `/search`, `/stores`, `/suppliers`, `/supplier-details`                              | –     |
-| 4    | `/products/from-search`, `/ad-kit`                                                   | –     |
-| 5    | Winning score, `/scores/refresh`, alerts, scheduler                                  | –     |
-| 6    | `/index-jobs`                                                                        | –     |
-| 7    | Deploy                                                                               | –     |
+| Step | What | State |
+|---|---|---|
+| 1 | Skeleton: config, db pool, auth, budget, rate limit, error format, `/health`, Docker | ✅ |
+| 2 | `scripts/migrate_files.py` (VPS files → Supabase) | – |
+| 3 | `/search`, `/stores`, `/suppliers`, `/supplier-details` | – |
+| 4 | `/products/from-search`, `/ad-kit` | – |
+| 5 | Winning score, `/scores/refresh`, alerts, scheduler | – |
+| 6 | `/index-jobs` | – |
+| 7 | Deploy | – |
 
 ## Setup
 
