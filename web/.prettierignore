@@ -2,4 +2,3 @@
 node_modules
 data
 next-env.d.ts
-worker/.venv
