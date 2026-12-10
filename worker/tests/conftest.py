@@ -1,8 +1,5 @@
 """Unit-test setup: no database, no Supabase. The I/O functions are replaced with fakes.
 Integration tests against Postgres+pgvector come once the migrations are in the repo."""
-import os
-
-os.environ.update(WORKER_SHARED_SECRET="test-secret", RATE_LIMIT_PER_MINUTE="5")
 
 import httpx
 import pytest
@@ -62,7 +59,12 @@ def probe_router() -> APIRouter:
 
 
 @pytest.fixture(autouse=True)
-def fakes(monkeypatch):
+def fakes(request, monkeypatch):
+    if "integration" in request.node.nodeid:
+        yield  # integration tests use the real database and their own fakes
+        return
+    monkeypatch.setenv("WORKER_SHARED_SECRET", SECRET)
+    monkeypatch.setenv("RATE_LIMIT_PER_MINUTE", "5")
     get_settings.cache_clear()
     ratelimit.reset()
     Fake.spent, Fake.paid_calls = {}, 0

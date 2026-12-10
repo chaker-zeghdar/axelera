@@ -11,7 +11,7 @@ It wraps the Product Finder code (scraping, embedding, parsing); only where the 
 |---|---|---|
 | 1 | Skeleton: config, db pool, auth, budget, rate limit, error format, `/health`, Docker | ✅ |
 | 2    | `scripts/migrate_files.py` (VPS files → Supabase)                                    | ✅ (tested locally) |
-| 3 | `/search`, `/stores`, `/suppliers`, `/supplier-details` | – |
+| 3    | `/search`, `/stores`, `/suppliers`, `/supplier-details`                              | ✅ (live-tested) |
 | 4 | `/products/from-search`, `/ad-kit` | – |
 | 5 | Winning score, `/scores/refresh`, alerts, scheduler | – |
 | 6 | `/index-jobs` | – |
@@ -78,3 +78,22 @@ docker run -d --name axl-pg -e POSTGRES_PASSWORD=pw -p 55432:5432 pgvector/pgvec
 for f in worker/tests/sql/supabase_stub.sql supabase/migrations/*.sql; do
   docker exec -i axl-pg psql -q -v ON_ERROR_STOP=1 -U postgres < $f; done
 ```
+
+## Photo search, stores, suppliers (step 3)
+
+| Route | Paid call (estimate in `api_usage`) | Cache |
+|---|---|---|
+| `POST /search` | Jina embedding (~274 tokens) | same `image_hash` + `source_filter` + `market` → results copied, free |
+| `POST /stores` | SerpApi Google Lens ($0.015) | `(image_hash, country)` in `store_results` |
+| `POST /suppliers` | Apify per site: 1688 $0.006, Alibaba $0.005, AliExpress $0.02 | `(image_hash, site)` in `supplier_offers`; only missing sites are fetched |
+| `POST /supplier-details` | Apify ($0.005–0.008) | `product_url` in `supplier_offer_details` |
+
+`/search` answers at once (`{"status":"running"}`) and the job sets `searches.status` to
+`done`/`failed` (Realtime). Paid lookups run as "single flight": the same lookup requested
+twice runs once, and it finishes and caches even if the caller gives up (the dashboard's proxy
+times out after 60 s; Apify actors can take longer, so a retry then returns the cached rows).
+A supplier site that fails is skipped and not billed; the others are still returned.
+
+Tests: `tests/integration/` runs every route against the local test database (real migrations,
+fake providers). `scripts/e2e_live.py` is the live check (creates and deletes a test user;
+costs about $0.05).
