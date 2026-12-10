@@ -12,8 +12,8 @@ It wraps the Product Finder code (scraping, embedding, parsing); only where the 
 | 1 | Skeleton: config, db pool, auth, budget, rate limit, error format, `/health`, Docker | ✅ |
 | 2    | `scripts/migrate_files.py` (VPS files → Supabase)                                    | ✅ (tested locally) |
 | 3    | `/search`, `/stores`, `/suppliers`, `/supplier-details`                              | ✅ (live-tested) |
-| 4 | `/products/from-search`, `/ad-kit` | – |
-| 5 | Winning score, `/scores/refresh`, alerts, scheduler | – |
+| 4    | `/products/from-search` ✅, `/ad-kit` (needs an LLM key)                              | ½     |
+| 5    | Winning score, `/scores/refresh`, alerts, scheduler                                  | ✅    |
 | 6 | `/index-jobs` | – |
 | 7    | Deploy                                                                               | ✅ (VPS, systemd) |
 
@@ -128,3 +128,23 @@ journalctl -u axelera-worker -f     # logs
 
 The old Product Finder (`/opt/product-finder`, service `product-finder`) is stopped and
 disabled; its files stay on disk as a backup.
+
+## Winning score (step 5)
+
+`app/scoring.py` is the maths (pure functions, `tests/test_scoring.py` reproduces all 56 seed
+rows exactly: Postgres rounding, exact delivered rate). `app/jobs/scores_job.py` gathers the
+signals and upserts `product_scores` (national row + one per wilaya with delivery data, never
+over `is_illustrative` rows, demo products skipped); `app/jobs/alerts_job.py` then writes
+`score_up` / `score_down` / `saturation` alerts for watchers. APScheduler runs it every hour
+and once at start-up; `POST /scores/refresh` (admin) runs it now.
+
+Choices worth knowing:
+- Demand counts items from the last 60 days **and Meta ads still running** (an ad live for
+  200 days is current demand). Competition: authors in the last 30 days or with a live ad.
+- Delivered needs real `outcome_logs` (≥ 20 orders, `min_sellers_for_stats` sellers); margin
+  needs a sell price from logs plus a local price or `usd_to_dzd`. Until then a score is
+  demand + competition, re-weighted, and `explanation.missing` says so.
+
+`scripts/seed_catalog.py catalog.json` creates products from photos the way "Save as product"
+does (photo search → product → items with score ≥ `likely_match_threshold` linked → scores).
+The first 20 real products were made with `scripts/catalog.example.json`.

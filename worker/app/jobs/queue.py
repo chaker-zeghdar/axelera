@@ -13,7 +13,7 @@ from ..config import get_settings
 
 _tasks: set[asyncio.Task] = set()
 _inflight: dict[str, asyncio.Task] = {}
-_search_sem: asyncio.Semaphore | None = None
+_search_sems: dict[int, asyncio.Semaphore] = {}
 
 
 def _keep(task: asyncio.Task) -> asyncio.Task:
@@ -23,12 +23,11 @@ def _keep(task: asyncio.Task) -> asyncio.Task:
 
 
 def submit_search(job: Callable[[], Awaitable[Any]]) -> asyncio.Task:
-    global _search_sem
-    if _search_sem is None:
-        _search_sem = asyncio.Semaphore(get_settings().search_concurrency)
+    sem = _search_sems.setdefault(id(asyncio.get_running_loop()),
+                                  asyncio.Semaphore(get_settings().search_concurrency))
 
     async def run():
-        async with _search_sem:
+        async with sem:
             await job()
 
     return _keep(asyncio.create_task(run()))

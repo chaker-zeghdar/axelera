@@ -6,9 +6,9 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from . import db, errors, logs
-from .jobs import queue, search_job
+from .jobs import queue, scores_job, search_job
 from .models import Health
-from .routes import search, stores, suppliers
+from .routes import products, scores, search, stores, suppliers
 
 log = logs.setup()
 
@@ -22,7 +22,22 @@ async def lifespan(_: FastAPI):
             log.info("reset stuck searches", extra={"job": f"reset:{n}"})
     except Exception:
         log.error("could not reset stuck searches (database down?)")
+    from apscheduler.schedulers.asyncio import AsyncIOScheduler
+
+    scheduler = AsyncIOScheduler(timezone="UTC")
+
+    async def hourly_scores():
+        try:
+            await scores_job.refresh()
+        except Exception as e:
+            log.error("scheduled scores failed", extra={"err": type(e).__name__})
+
+    # Every hour, plus once shortly after start-up.
+    scheduler.add_job(hourly_scores, "interval", hours=1, id="scores", coalesce=True, max_instances=1)
+    scheduler.add_job(hourly_scores, "date", id="scores-boot")
+    scheduler.start()
     yield
+    scheduler.shutdown(wait=False)
     await queue.drain(timeout=10)
     await db.close_pool()
 
@@ -53,9 +68,9 @@ def create_app(with_lifespan: bool = True) -> FastAPI:
         ok = await db.ping()
         return JSONResponse(Health(ok=ok, db=ok).model_dump(), status_code=200 if ok else 503)
 
-    for r in (search.router, stores.router, suppliers.router):
+    for r in (search.router, stores.router, suppliers.router, products.router, scores.router):
         app.include_router(r)
-    # Still to come: products, ad_kit, scores, index_jobs (steps 4–6).
+    # Still to come: ad_kit (step 4, needs an LLM key), index_jobs (step 6).
     return app
 
 

@@ -42,6 +42,12 @@ async def env(monkeypatch):
     monkeypatch.setenv("SUPABASE_DB_URL", DSN)
     monkeypatch.setenv("WORKER_SHARED_SECRET", "test-secret")
     monkeypatch.setenv("RATE_LIMIT_PER_MINUTE", "1000")
+    # Never reach real services, even if a fake is missing: dead address, fake keys.
+    for k, v in {"SUPABASE_URL": "http://127.0.0.1:9", "SUPABASE_SERVICE_ROLE_KEY": "test",
+                 "JINA_API_KEY": "test", "APIFY_TOKEN": "test", "SERPAPI_KEY": "test"}.items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.setattr(storage, "_client", None)
+    monkeypatch.setattr(auth, "_supabase", None)
     config.get_settings.cache_clear()
     ratelimit.reset()
     Calls.jina = Calls.serpapi = Calls.details = 0
@@ -65,6 +71,12 @@ async def env(monkeypatch):
 
     async def download(bucket, path):
         return b"\xff\xd8fake-jpeg"
+
+    uploads = []
+
+    async def upload(bucket, path, data, content_type="image/jpeg"):
+        uploads.append((bucket, path))
+        return path
 
     async def signed_url(bucket, path, expires_in=600):
         return f"https://storage.test/{bucket}/{path}?token=x"
@@ -100,6 +112,7 @@ async def env(monkeypatch):
     monkeypatch.setattr(auth, "verify_jwt", verify_jwt)
     monkeypatch.setattr(storage, "download", download)
     monkeypatch.setattr(storage, "signed_url", signed_url)
+    monkeypatch.setattr(storage, "upload", upload)
     monkeypatch.setattr(jina, "embed_image", embed_image)
     monkeypatch.setattr(serpapi, "lens", lens)
     monkeypatch.setattr(apify, "search_suppliers", search_suppliers)
@@ -108,7 +121,7 @@ async def env(monkeypatch):
     await db.open_pool()
     app = create_app(with_lifespan=False)
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://w") as client:
-        yield {"client": client, "alice": alice, "bob": bob, "ids": ids, "hash": h1}
+        yield {"client": client, "alice": alice, "bob": bob, "ids": ids, "hash": h1, "uploads": uploads}
     await queue.drain()
     await db.close_pool()
     with psycopg.connect(DSN, autocommit=True) as c:

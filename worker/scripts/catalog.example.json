@@ -1,0 +1,22 @@
+[
+ {"photo": "stanley-quencher.jpg", "name": "Stanley Quencher tumbler", "category": "home-kitchen"},
+ {"photo": "laneige-lip-mask.jpg", "name": "Laneige Lip Sleeping Mask", "category": "beauty"},
+ {"photo": "rhode-lip-tint.jpg", "name": "Rhode peptide lip tint", "category": "beauty"},
+ {"photo": "glowrecipe-dewdrops.jpg", "name": "Glow Recipe Dew Drops serum", "category": "beauty"},
+ {"photo": "soldejaneiro-bumbum.jpg", "name": "Sol de Janeiro Bum Bum Cream", "category": "beauty"},
+ {"photo": "kodak-charmera-keychain-camera.jpg", "name": "Kodak Charmera keychain camera", "category": "electronics"},
+ {"photo": "canon-powershot-g7x-mark-iii.jpg", "name": "Canon PowerShot G7X Mark III", "category": "electronics"},
+ {"photo": "magcubic-hy300-mini-projector.jpg", "name": "HY300 mini projector", "category": "electronics"},
+ {"photo": "ember-mug-2.jpg", "name": "Ember smart mug 2", "category": "home-kitchen"},
+ {"photo": "anker-maggo-power-bank.jpg", "name": "Anker MagGo power bank", "category": "electronics"},
+ {"photo": "petkit-pura-max.jpg", "name": "PETKIT Pura Max litter box", "category": "other"},
+ {"photo": "litter-robot-4.jpg", "name": "Litter-Robot 4 litter box", "category": "other"},
+ {"photo": "petlibro-water-fountain.jpg", "name": "PETLIBRO pet water fountain", "category": "other"},
+ {"photo": "petlibro-auto-feeder.jpg", "name": "PETLIBRO automatic pet feeder", "category": "other"},
+ {"photo": "furbo-360-dog-camera.jpg", "name": "Furbo 360 dog camera", "category": "other"},
+ {"photo": "owala-freesip-bottle.jpg", "name": "Owala FreeSip water bottle", "category": "sports"},
+ {"photo": "octobuddy-phone-mount.jpg", "name": "OCTOBUDDY suction phone mount", "category": "electronics"},
+ {"photo": "shark-flexstyle.jpg", "name": "Shark FlexStyle hair styler", "category": "beauty"},
+ {"photo": "nex-playground.jpg", "name": "Nex Playground game console", "category": "kids"},
+ {"photo": "govee-curtain-lights.jpg", "name": "Govee curtain lights", "category": "home-kitchen"}
+]
