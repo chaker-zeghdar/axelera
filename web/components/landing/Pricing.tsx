@@ -21,6 +21,7 @@ import {
 } from "@/lib/pricing";
 import type { Locale } from "@/lib/i18n";
 import { contactEmail } from "@/lib/site";
+import { WaitlistBlock, WholesalerBand } from "./PricingExtras";
 
 /** Monthly / Yearly radiogroup with roving focus (arrow keys mirrored in RTL). */
 function BillingToggle({
@@ -278,6 +279,9 @@ export function Pricing({ locale }: { locale: Locale }) {
             </p>
           ))}
         </Reveal>
+
+        <WholesalerBand content={content} />
+        <WaitlistBlock content={content} />
       </div>
     </section>
   );

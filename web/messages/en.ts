@@ -128,6 +128,8 @@ export const en: Messages = {
       haveAccount: "Already have an account?",
       loginLink: "Sign in",
       checkTitle: "Check your inbox",
+      planFree: "You're joining the free plan.",
+      planPro: "Beta: you get Pro free while the beta lasts.",
       checkBody: (email) =>
         `We sent a confirmation link to ${email}. Open it to activate your account.`,
     },

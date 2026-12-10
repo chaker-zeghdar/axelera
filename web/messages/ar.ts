@@ -138,6 +138,8 @@ export const ar: Messages = {
       haveAccount: "لديك حساب؟",
       loginLink: "تسجيل الدخول",
       checkTitle: "تفقّد بريدك",
+      planFree: "أنت تنضم إلى الخطة المجانية.",
+      planPro: "المرحلة التجريبية: تحصل على Pro مجانًا طوال مدة التجربة.",
       checkBody: (email) => `أرسلنا رابط تأكيد إلى ${email}. افتحه لتفعيل حسابك.`,
     },
     reset: {

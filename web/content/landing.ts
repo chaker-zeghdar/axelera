@@ -8,7 +8,6 @@ import type {
   AudienceContent,
   CalculatorContent,
   ComparisonContent,
-  EarlyAccessContent,
   FaqContent,
   FeaturesContent,
   FinalCtaContent,
@@ -106,7 +105,6 @@ export interface LandingContent {
   languages: LanguagesContent;
   comparison: ComparisonContent;
   audience: AudienceContent;
-  earlyAccess: EarlyAccessContent;
   faq: FaqContent;
   finalCta: FinalCtaContent;
   footer: FooterContent;
@@ -523,45 +521,10 @@ const en: LandingContent = {
     ],
   },
 
-  earlyAccess: {
-    eyebrow: "Early access",
-    title: "Free while we're in beta.",
-    text: "Early sellers get full access and help shape the score. Fair pricing in DA comes later, and you'll hear it first.",
-    points: ["No card needed", "Cancel anytime", "Your data stays anonymised"],
-    card: {
-      title: "Early access",
-      badge: "Free in beta",
-      checklist: [
-        "Winning score",
-        "Profit calculator",
-        "Supplier finder",
-        "AI ad kit in 3 languages",
-        "Saturation alerts",
-      ],
-      email: "Email",
-      emailPlaceholder: "you@example.com",
-      phone: "Phone",
-      phonePlaceholder: "0550 12 34 56",
-      optional: "optional",
-      wilaya: "Wilaya",
-      wilayaPlaceholder: "Select",
-      submit: "Join early access",
-      submitting: "Joining…",
-      privacy: "We only use this to contact you about AXELERA. No spam.",
-      errors: {
-        email: "Enter a valid email address.",
-        phone: "Use an Algerian mobile number: 05, 06 or 07 followed by 8 digits.",
-        generic: "Something went wrong. Please try again.",
-      },
-      successTitle: "You're on the list.",
-      successText: "We'll reach out on WhatsApp or email.",
-    },
-  },
-
   faq: {
     eyebrow: "FAQ",
     title: { text: "Questions, answered honestly", highlight: "honestly", icon: "help" },
-    sub: "Can't find yours? Join early access and ask us directly.",
+    sub: "Can't find yours? Leave your email under Pricing and ask us directly.",
     items: [
       {
         q: "What is a Winning score?",
@@ -589,7 +552,11 @@ const en: LandingContent = {
       },
       {
         q: "How much will it cost?",
-        a: "It's free during the beta. Pricing isn't decided yet. It will be in DA, made for small sellers, and early users will hear it first.",
+        a: "Free during the beta. After the beta: a Free plan forever, and Pro at 4,990 DA per month or 55,000 DA per year. No payment is taken during the beta.",
+      },
+      {
+        q: "What counts as an AI operation?",
+        a: "One generation: an ad kit in one language, or one AI analysis. Pro includes 100 per month.",
       },
       {
         q: "Which languages does the AI write in?",
@@ -615,7 +582,7 @@ const en: LandingContent = {
           { label: "How it works", href: "#how-it-works" },
           { label: "Features", href: "#features" },
           { label: "Calculator", href: "#calculator" },
-          { label: "Early access", href: "#pricing" },
+          { label: "Pricing", href: "#pricing" },
         ],
       },
       {

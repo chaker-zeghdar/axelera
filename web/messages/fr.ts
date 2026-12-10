@@ -131,6 +131,8 @@ export const fr = {
       haveAccount: "Déjà un compte ?",
       loginLink: "Se connecter",
       checkTitle: "Vérifiez votre boîte mail",
+      planFree: "Vous rejoignez le plan gratuit.",
+      planPro: "Bêta : vous avez Pro gratuitement tant que la bêta dure.",
       checkBody: (email: string) =>
         `Nous avons envoyé un lien de confirmation à ${email}. Ouvrez-le pour activer votre compte.`,
     },

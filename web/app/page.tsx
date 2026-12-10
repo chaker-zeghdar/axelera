@@ -1,7 +1,6 @@
 import { Audience } from "@/components/landing/Audience";
 import { Calculator } from "@/components/landing/Calculator";
 import { Comparison } from "@/components/landing/Comparison";
-import { EarlyAccess } from "@/components/landing/EarlyAccess";
 import { Faq } from "@/components/landing/Faq";
 import { Features } from "@/components/landing/Features";
 import { FinalCta } from "@/components/landing/FinalCta";
@@ -52,8 +51,6 @@ export default function Home() {
         <Pricing locale={defaultLocale} />
 
         <Audience content={copy.audience} />
-
-        <EarlyAccess content={copy.earlyAccess} />
 
         <Faq content={copy.faq} />
 

@@ -6,7 +6,8 @@ import { fieldErrors, waitlistSchema, type WaitlistEntry } from "@/lib/waitlist"
 // A local file only works on a single long-running server, not on serverless hosting.
 const FILE = path.join(process.cwd(), "data", "waitlist.json");
 
-interface StoredEntry extends Omit<WaitlistEntry, "website"> {
+interface StoredEntry extends Omit<WaitlistEntry, "website" | "source"> {
+  source?: WaitlistEntry["source"];
   createdAt: string;
 }
 
@@ -49,7 +50,9 @@ export async function POST(request: Request) {
   try {
     await serialized(async () => {
       const entries = await readEntries();
-      if (entries.some((e) => e.email === entry.email)) return;
+      // One entry per email and list (entries saved before `source` existed count as "landing").
+      const sameList = (e: StoredEntry) => (e.source ?? "landing") === entry.source;
+      if (entries.some((e) => e.email === entry.email && sameList(e))) return;
       entries.push({ ...entry, createdAt: new Date().toISOString() });
       await mkdir(path.dirname(FILE), { recursive: true });
       await writeFile(FILE, `${JSON.stringify(entries, null, 2)}\n`, "utf8");

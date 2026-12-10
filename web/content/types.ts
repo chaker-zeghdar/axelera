@@ -198,29 +198,21 @@ export interface AudienceContent extends SectionHead {
   positioning: { label: string; text: string; sub: string };
 }
 
-export interface EarlyAccessContent {
-  eyebrow: string;
-  title: string;
-  text: string;
-  points: string[];
-  card: {
-    title: string;
-    badge: string;
-    checklist: string[];
-    email: string;
-    emailPlaceholder: string;
-    phone: string;
-    phonePlaceholder: string;
-    optional: string;
-    wilaya: string;
-    wilayaPlaceholder: string;
-    submit: string;
-    submitting: string;
-    privacy: string;
-    errors: { email: string; phone: string; generic: string };
-    successTitle: string;
-    successText: string;
-  };
+/** Labels for the waitlist form (general list and wholesaler list). */
+export interface WaitlistLabels {
+  email: string;
+  emailPlaceholder: string;
+  phone: string;
+  phonePlaceholder: string;
+  optional: string;
+  wilaya: string;
+  wilayaPlaceholder: string;
+  submit: string;
+  submitting: string;
+  privacy: string;
+  errors: { email: string; phone: string; generic: string };
+  successTitle: string;
+  successText: string;
 }
 
 export interface FaqContent extends SectionHead {

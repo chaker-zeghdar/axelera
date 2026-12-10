@@ -3,14 +3,18 @@
 import { ArrowRight, Loader2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useId, useRef, useState, type FormEvent } from "react";
-import type { EarlyAccessContent } from "@/content/types";
+import type { WaitlistLabels } from "@/content/types";
 import { WILAYAS } from "@/content/wilayas";
 import { cn } from "@/lib/cn";
 import { easeBrand } from "@/lib/motion";
-import { fieldErrors, waitlistSchema, type WaitlistField } from "@/lib/waitlist";
+import {
+  fieldErrors,
+  waitlistSchema,
+  type WaitlistField,
+  type WaitlistSource,
+} from "@/lib/waitlist";
 
 type Status = "idle" | "submitting" | "success" | "error";
-type Labels = EarlyAccessContent["card"];
 
 function SuccessCheck() {
   return (
@@ -43,7 +47,13 @@ function SuccessCheck() {
   );
 }
 
-export function WaitlistForm({ labels }: { labels: Labels }) {
+export function WaitlistForm({
+  labels,
+  source = "landing",
+}: {
+  labels: WaitlistLabels;
+  source?: WaitlistSource;
+}) {
   const id = useId();
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Partial<Record<WaitlistField, string>>>({});
@@ -204,6 +214,8 @@ export function WaitlistForm({ labels }: { labels: Labels }) {
               </div>
             </div>
           </div>
+
+          <input type="hidden" name="source" value={source} />
 
           {/* Honeypot: hidden from people and assistive tech */}
           <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">

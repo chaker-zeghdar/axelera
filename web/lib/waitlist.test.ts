@@ -44,3 +44,19 @@ describe("normalizePhone", () => {
     expect(normalizePhone("(0550) 12.34-56")).toBe("0550123456");
   });
 });
+
+describe("waitlistSchema source", () => {
+  it("defaults to the landing list", () => {
+    const r = waitlistSchema.safeParse({ email: "a@b.dz" });
+    expect(r.success && r.data.source).toBe("landing");
+  });
+
+  it("accepts the wholesaler list", () => {
+    const r = waitlistSchema.safeParse({ email: "a@b.dz", source: "wholesaler" });
+    expect(r.success && r.data.source).toBe("wholesaler");
+  });
+
+  it.each(["seller", "", "WHOLESALER", 5])("rejects source %j", (source) => {
+    expect(waitlistSchema.safeParse({ email: "a@b.dz", source }).success).toBe(false);
+  });
+});

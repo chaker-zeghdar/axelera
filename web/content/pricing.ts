@@ -3,7 +3,7 @@
  * Prices live in lib/pricing.ts so the maths is tested once.
  */
 import type { Locale } from "@/lib/i18n";
-import type { SectionHead } from "./types";
+import type { SectionHead, WaitlistLabels } from "./types";
 
 export interface PlanFeature {
   text: string;
@@ -40,6 +40,18 @@ export interface PricingContent extends SectionHead {
   };
   featuresLabel: (plan: string) => string;
   notes: string[];
+  wholesaler: {
+    title: string;
+    text: string;
+    badge: string;
+    cta: string;
+    dialogTitle: string;
+    dialogText: string;
+    close: string;
+    /** Overrides on top of `waitlist.form` for the wholesaler list. */
+    form: Pick<WaitlistLabels, "submit" | "successTitle" | "successText">;
+  };
+  waitlist: { title: string; text: string; form: WaitlistLabels };
 }
 
 const en: PricingContent = {
@@ -102,6 +114,44 @@ const en: PricingContent = {
     "Beta: no payment is taken. We'll tell you before any charge, and you can stay on Free.",
     "Prices in Algerian dinars (DA).",
   ],
+  wholesaler: {
+    title: "Are you a wholesaler?",
+    text: "List your products for free and reach sellers across Algeria. AXELERA earns 5% only on sales completed through the platform.",
+    badge: "Coming soon",
+    cta: "Join the wholesaler list",
+    dialogTitle: "Join the wholesaler list",
+    dialogText:
+      "The wholesaler marketplace isn't open yet. Leave your contact and we'll reach out before it opens.",
+    close: "Close",
+    form: {
+      submit: "Join the wholesaler list",
+      successTitle: "You're on the wholesaler list.",
+      successText: "We'll contact you before the marketplace opens.",
+    },
+  },
+  waitlist: {
+    title: "Not ready yet?",
+    text: "Leave your email and we'll keep you posted.",
+    form: {
+      email: "Email",
+      emailPlaceholder: "you@example.com",
+      phone: "Phone",
+      phonePlaceholder: "0550 12 34 56",
+      optional: "optional",
+      wilaya: "Wilaya",
+      wilayaPlaceholder: "Select",
+      submit: "Keep me posted",
+      submitting: "Sending…",
+      privacy: "We only use this to contact you about AXELERA. No spam.",
+      errors: {
+        email: "Enter a valid email address.",
+        phone: "Use an Algerian mobile number: 05, 06 or 07 followed by 8 digits.",
+        generic: "Something went wrong. Please try again.",
+      },
+      successTitle: "You're on the list.",
+      successText: "We'll write when there's news.",
+    },
+  },
 };
 
 export const pricing: Record<Locale, PricingContent> = { en };

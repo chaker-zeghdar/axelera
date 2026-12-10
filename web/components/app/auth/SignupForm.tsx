@@ -2,7 +2,7 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import { MailCheck } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Field, FormNotice, PasswordField } from "@/components/app/forms/Field";
@@ -13,12 +13,14 @@ import { signUp } from "@/lib/data/auth";
 import { isDemoMode } from "@/lib/env";
 import { PASSWORD_MIN, signupSchema, type SignupValues } from "@/lib/forms/authSchemas";
 import { zodResolver } from "@/lib/forms/zodResolver";
+import { parseSignupPlan } from "@/lib/signupPlan";
 import { AuthSplit, AuthSwitch } from "./AuthSplit";
 import { useAuthSubmit } from "./useAuthSubmit";
 
 export function SignupForm() {
   const { t, language } = useLocale();
   const router = useRouter();
+  const chosen = parseSignupPlan(useSearchParams());
   const client = useQueryClient();
   const { error, run } = useAuthSubmit();
   const [sentTo, setSentTo] = useState<string | null>(null);
@@ -61,6 +63,11 @@ export function SignupForm() {
   return (
     <AuthSplit title={t.auth.signup.title} subtitle={t.auth.signup.subtitle}>
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
+        {chosen ? (
+          <FormNotice tone="info">
+            {chosen.plan === "pro" ? t.auth.signup.planPro : t.auth.signup.planFree}
+          </FormNotice>
+        ) : null}
         {isDemoMode ? <FormNotice tone="info">{t.auth.demoHint}</FormNotice> : null}
         {error ? <FormNotice tone="error">{t.auth.errors[error]}</FormNotice> : null}
 

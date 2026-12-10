@@ -9,6 +9,10 @@ export function normalizePhone(value: string): string {
   return value.replace(/[\s.\-()]/g, "");
 }
 
+/** Where a sign-up came from: the general list or the wholesaler list (waitlist.source). */
+export const WAITLIST_SOURCES = ["landing", "wholesaler"] as const;
+export type WaitlistSource = (typeof WAITLIST_SOURCES)[number];
+
 /** Shared by the form (client) and POST /api/waitlist (server). */
 export const waitlistSchema = z.object({
   email: z
@@ -26,6 +30,7 @@ export const waitlistSchema = z.object({
     .optional()
     .transform((v) => (v ?? "").normalize("NFC"))
     .refine((v) => v === "" || WILAYAS.includes(v), { error: "wilaya" }),
+  source: z.enum(WAITLIST_SOURCES, { error: "source" }).default("landing"),
   /** Honeypot: humans never see or fill this field. */
   website: z.string().optional(),
 });
