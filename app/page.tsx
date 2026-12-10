@@ -12,6 +12,7 @@ import { Languages } from "@/components/landing/Languages";
 import { Marquee } from "@/components/landing/Marquee";
 import { Navbar } from "@/components/landing/Navbar";
 import { OldWay } from "@/components/landing/OldWay";
+import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { getLanding } from "@/content/landing";
 import { defaultLocale } from "@/lib/i18n";
 
@@ -20,7 +21,7 @@ export default function Home() {
   const illustrative = copy.illustrative;
 
   return (
-    <>
+    <SmoothScroll>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:font-bold focus:text-navy"
@@ -57,6 +58,6 @@ export default function Home() {
       </main>
 
       <Footer content={copy.footer} />
-    </>
+    </SmoothScroll>
   );
 }

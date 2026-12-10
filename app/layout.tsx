@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Comfortaa, IBM_Plex_Sans_Arabic } from "next/font/google";
 import type { ReactNode } from "react";
-import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { getLanding } from "@/content/landing";
 import { defaultLocale, getDirection } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site";
@@ -53,14 +52,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
+    // The dashboard switches `lang`/`dir` on the client (Arabic = RTL), so React must not
+    // treat those two attributes as a hydration mismatch.
     <html
       lang={locale}
       dir={getDirection(locale)}
       className={`${comfortaa.variable} ${plexArabic.variable}`}
+      suppressHydrationWarning
     >
-      <body>
-        <SmoothScroll>{children}</SmoothScroll>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

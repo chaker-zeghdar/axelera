@@ -70,3 +70,20 @@ export function idleFloat(
     transition: { duration, delay, repeat: Infinity, ease: "easeInOut" },
   };
 }
+
+/** Dashboard variants: same blur-in as the landing page, but faster (it's a work tool). */
+export const appBlurIn: Variants = {
+  hidden: { opacity: 0, y: 12, filter: "blur(8px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.4, ease: easeBrand },
+    transitionEnd: { filter: "none" },
+  },
+};
+
+export const appStagger: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.06 } },
+};

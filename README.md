@@ -1,4 +1,4 @@
-# AXELERA: landing page
+# AXELERA: landing page and dashboard
 
 Marketing landing page for **AXELERA** (GDGC E-commerce Ideathon 2026, Algeria).
 Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · Motion · Lenis · lucide-react · zod.
@@ -9,7 +9,7 @@ Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · Mo
 npm install
 npm run dev          # http://localhost:3000
 npm run build && npm start
-npm test             # Vitest: profit maths + waitlist validation
+npm test             # Vitest: profit maths, waitlist validation, demo data vs schema
 npm run lint         # ESLint (Prettier-compatible)
 npm run typecheck
 npm run format       # Prettier (format:check in CI)
@@ -20,6 +20,35 @@ sitemap URLs are absolute and correct. It defaults to `http://localhost:3000`.
 
 The Open Graph image fetches Comfortaa from Google Fonts **once at build time**, the same way
 `next/font` does. Offline builds still work: the image falls back to the default font.
+
+## Dashboard (`/app`, in progress)
+
+The seller dashboard lives in the same app. Copy `.env.example` to `.env.local`.
+
+- `NEXT_PUBLIC_DEMO_MODE=true` runs everything on fixtures (`lib/demo`): no Supabase, no worker,
+  300–800 ms simulated latency. Demo changes (logged results, watched products…) last for the
+  browser tab (sessionStorage). "Reset demo data" in the banner restores the fixtures.
+  To see the worker's error states, run `sessionStorage.setItem("axl-demo-simulate", "402")`
+  in the console (also `429`, `502`); remove the key to stop.
+- With demo mode off, set the Supabase URL and anon key, plus `WORKER_URL` and
+  `WORKER_SHARED_SECRET` (server-only). The service role key never belongs in this app.
+
+Layers, from the database up:
+
+| Path                                                 | What it is                                                                                                   |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `lib/database.types.ts`                              | DB types. **Hand-written stand-in**: replace with `supabase gen types` output                                |
+| `lib/types.ts`                                       | CHECK-constraint unions, narrowed rows, JSON shapes, UI composites                                           |
+| `lib/supabase/*`, `proxy.ts`                         | Browser/server clients; `proxy.ts` (Next 16's name for middleware) refreshes the session and guards `/app/*` |
+| `lib/data/*`                                         | One typed function per query or mutation; each has a demo branch. Components never call Supabase             |
+| `lib/demo/*`                                         | Fixtures (12 products, 4 categories, 6 wilayas, 30 creatives, …) and the in-browser demo store               |
+| `lib/worker/contract.ts`, `app/api/worker/[...path]` | Worker API contract (zod) and the proxy route that adds the JWT and secret                                   |
+| `hooks/*`                                            | React Query hooks over `lib/data`                                                                            |
+| `messages/{fr,ar,en}.ts`                             | Typed UI strings (French is the source shape; Arabic awaits native review)                                   |
+| `components/app/*`                                   | Shell (sidebar, top bar, mobile sheet) and shared dashboard components                                       |
+
+`npm test` also checks every demo data function against `supabase/migrations/0001_init.sql`
+(columns, NOT NULL, CHECK values, demo flags), so fixtures can't drift from the schema.
 
 ## Structure
 
