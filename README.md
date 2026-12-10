@@ -1,50 +1,144 @@
-# AXELERA — landing page
+# AXELERA: landing page
 
 Marketing landing page for **AXELERA** (GDGC E-commerce Ideathon 2026, Algeria).
-Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Motion (Framer Motion) · Lenis · lucide-react.
+Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · Motion · Lenis · lucide-react · zod.
 
 ## Run
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev          # http://localhost:3000
 npm run build && npm start
-npm run lint       # ESLint (+ Prettier compatibility)
-npm run format     # Prettier
+npm test             # Vitest: profit maths + waitlist validation
+npm run lint         # ESLint (Prettier-compatible)
 npm run typecheck
-npm test           # Vitest (calculator maths — added in step 4)
+npm run format       # Prettier (format:check in CI)
 ```
+
+Set `SITE_URL` (e.g. `https://axelera.dz`) in production so canonical, Open Graph, robots and
+sitemap URLs are absolute and correct. It defaults to `http://localhost:3000`.
+
+The Open Graph image fetches Comfortaa from Google Fonts **once at build time**, the same way
+`next/font` does. Offline builds still work: the image falls back to the default font.
 
 ## Structure
 
 ```
 app/
-  layout.tsx          fonts (Comfortaa + IBM Plex Sans Arabic fallback), metadata, lang/dir
-  page.tsx            assembles the sections
-  globals.css         brand tokens (from the brand book) + utilities
-  icon.svg            favicon (mark on a navy rounded square)
+  layout.tsx            fonts (Comfortaa + IBM Plex Sans Arabic fallback), metadata, lang/dir
+  page.tsx              assembles the sections, each in its own Suspense boundary
+  globals.css           brand tokens (from the brand book), utilities, content-visibility
+  opengraph-image.tsx   1200×630 OG image (navy gradient, logo, tagline), prerendered
+  icon.svg              favicon
+  robots.ts, sitemap.ts
+  api/waitlist/         POST endpoint for the early-access form
 components/
-  brand/              Logo (+ LogoMark), MotionLines
-  ui/                 Button, Magnetic, Eyebrow (Pill), IllustrativeTag, Card, Reveal, CountUp, ScoreRing
-  landing/            one file per section (Navbar, Hero, …)
-  landing/hero/       hero parts: dashboard mock, satellites, parcels, floating tags, background
-  providers/          SmoothScroll (Lenis + Motion reduced-motion config)
+  brand/                Logo (+ LogoMark), MotionLines
+  ui/                   Button, Magnetic, Pill, IllustrativeTag, Card, Reveal, CountUp,
+                        ScoreRing, AnimatedNumber, SectionHeading, Icon, ScrollLink
+  landing/              one file per section, in page order
+  landing/hero/         dashboard mock, satellites, parcels, floating tags, background
+  landing/features/     the six bento cards
+  landing/calculator/   slider + number field
+  landing/shared/       AdCopyCard (used in How it works and Languages)
+  providers/            SmoothScroll (Lenis + Motion reduced-motion config)
 content/
-  landing.ts          ALL page copy, typed and grouped by locale
+  landing.ts            all page copy, typed, grouped by locale
+  samples.ts            Darija / Arabic / French ad samples
+  wilayas.ts            the 58 wilayas
 lib/
-  motion.ts           shared motion variants (blurIn, fadeIn, stagger, tilt constants)
-  i18n.ts             locales + text direction (RTL-ready for `ar`)
-  useScrollToSection  smooth anchor scrolling with nav offset + focus management
-  useReducedMotionSafe hydration-safe prefers-reduced-motion
+  profit.ts (+ test)    COD profit maths used by the calculator
+  waitlist.ts (+ test)  shared zod schema for the form and the API
+  motion.ts             shared variants (blurIn, fadeIn, stagger, tilt constants)
+  i18n.ts               locales + text direction (RTL-ready for `ar`)
+  format.ts             deterministic DA / % formatting (no hydration mismatches)
+  algeriaDots.ts        dot map of Algeria (projection + point-in-polygon)
+  useScrollToSection, useReducedMotionSafe, useMediaQuery, useTypewriter, site
 ```
 
-## Honesty rules
+## Calculator maths
+
+For 100 orders at refusal rate `r`, with buy price `B`, sell price `S`, delivery fee `D`,
+ad cost per order `A` and return fee `R`:
+
+- delivered = 100 × (1 − r)
+- revenue = delivered × S
+- costs = delivered × (B + D) + 100 × A + refused × R
+- profit per delivered order = (revenue − costs) / delivered
+- break-even refusal rate = (S − B − D − A) / (S − B − D + R), clamped to 0–100 %
+
+Verdict: **loss** if profit ≤ 0, **thin** if profit per delivered order is under 10 % of the sell
+price, otherwise **worth testing**. These are assumptions to agree on with the team.
+
+## Waitlist
+
+`POST /api/waitlist` validates with the same schema as the form: email (required),
+Algerian mobile `05/06/07` + 8 digits (optional), wilaya from the list (optional), plus a
+honeypot field. It always answers `201` for valid input, so it never reveals whether an
+email is already registered.
+
+**Placeholder storage:** entries go to `data/waitlist.json` (gitignored). That only works on
+a server with a writable disk, not on serverless hosting. Swap in the real backend
+(database / CRM) before launch: see the TODO in `app/api/waitlist/route.ts`.
+
+## Illustrative content and placeholders
 
 Every number inside a product mockup is sample data and carries an **Illustrative** tag.
-A full list of illustrative content and placeholders will be kept here before the demo.
+No statistic on the page is a real measurement, and there are no testimonials and no
+third-party logos.
 
-### Illustrative / placeholder (so far)
+**Illustrative (sample data, tagged on the page)**
 
 - Hero dashboard: product names, Winning scores, delivered rates, DA profits, weekly chart.
-- Hero satellites: Portable blender · score 87, delivered rate 82%, +640 DA / order, "38 pages selling in Oran — try Sétif".
-- Sections after the hero are temporary placeholders (step 2 preview).
+- Hero satellites: Portable blender · score 87, delivered rate 82 %, +640 DA / order,
+  "38 pages selling in Oran — try Sétif".
+- How it works: niche chips, ranked list, the profit receipt (+890 DA), the ad copy card.
+- Features: score breakdown (87; demand 84, delivered 82, margin 76, competition 61),
+  wilaya map percentages, saturation alert, supplier card (El Eulma wholesaler, 1 900 DA),
+  photo → launch kit, "learns from every parcel" feed.
+- Languages: the blender ad in Darija, Arabic and French, suggested price 3 900 DA, target wilayas.
+
+**Example values (editable by the visitor, labelled "example")**
+
+- Calculator defaults (buy 1 900, sell 3 900, ad 450 DA, refusal 20 %, …) and the wilaya
+  delivery fees (Alger 400 DA … Tamanrasset 1 200 DA). Check these against current courier prices.
+
+**Needs review before the demo**
+
+- `content/samples.ts`: Darija and Arabic copy, marked
+  `// TODO: review by a native Algerian speaker`.
+- Comparison table: our own assessment of "global ad-spy tools" and "guesswork", with no
+  named competitors. The team should agree on each tick and "partial".
+- FAQ and early-access promises ("no card needed", "cancel anytime", "your data stays
+  anonymised", the data sources and the privacy answer): product commitments the team
+  must confirm are true.
+- Pricing is **not decided**. The page only says "free during the beta" and "pricing in DA
+  later".
+
+**Placeholders**
+
+- Footer: About, Contact, Privacy and Terms are shown as "Soon" (no pages yet). A Privacy
+  page is needed before collecting real sign-ups.
+- Footer line "Made in Algeria for the GDGC E-commerce Ideathon 2026".
+- Waitlist storage (see above). `SITE_URL` must be set for production.
+
+## Accessibility and motion
+
+- Semantic landmarks, one `h1`, no skipped heading levels, skip link, visible focus ring.
+- The nav, FAQ accordion, ad-copy tabs (arrow keys), calculator and form are fully
+  keyboard-operable. Form errors are linked with `aria-describedby`, and focus moves to the
+  first invalid field and to the success message.
+- `prefers-reduced-motion`: no parallax, tilt, blur or idle float. Content fades in and
+  anchor jumps are instant.
+- Small text meets WCAG AA contrast. Known exception: white text on the primary blue
+  (#087FD1) is 4.2:1, just under AA for small text (step chips, active tabs, the comparison
+  column header, primary buttons). Switching those to the `deep` token would fix it. That is
+  a brand decision.
+
+## Performance notes
+
+- Sections below the fold use `content-visibility: auto`. `useScrollToSection` renders them
+  all before measuring a jump target, so anchor links land exactly.
+- Idle animations run only while on screen, and blur-in reveals clear their `filter` when
+  they finish. A leftover `blur(0px)` forces Chrome to re-layerize the page on every
+  animation frame.

@@ -133,7 +133,7 @@ const en: LandingContent = {
     primaryNavLabel: "Primary",
   },
   hero: {
-    eyebrow: "Built for Algerian online sellers · COD-ready",
+    eyebrow: "Built for Algerian online sellers · COD\u2011ready",
     titleLead: "Stop guessing.",
     titleTail: "Sell what gets delivered.",
     highlight: "delivered",

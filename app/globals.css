@@ -59,6 +59,7 @@ h4 {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.08;
+  text-wrap: balance;
 }
 
 /* Visible, brand-coloured focus ring everywhere. */
