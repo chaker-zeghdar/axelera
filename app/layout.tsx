@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { getLanding } from "@/content/landing";
 import { defaultLocale, getDirection } from "@/lib/i18n";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const comfortaa = Comfortaa({
@@ -26,9 +27,24 @@ const locale = defaultLocale;
 const copy = getLanding(locale);
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: copy.meta.title,
   description: copy.meta.description,
   applicationName: "AXELERA",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "AXELERA",
+    title: copy.meta.title,
+    description: copy.meta.description,
+    locale: "en",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: copy.meta.title,
+    description: copy.meta.description,
+  },
 };
 
 export const viewport: Viewport = {

@@ -89,7 +89,7 @@ export interface HeroContent {
 }
 
 export interface LandingContent {
-  meta: { title: string; description: string; ogAlt: string };
+  meta: { title: string; description: string; ogAlt: string; tagline: string };
   skipLink: string;
   illustrative: string;
   nav: NavContent;
@@ -114,6 +114,7 @@ const en: LandingContent = {
     description:
       "AXELERA ranks products by what Algerian buyers actually accept at the door, shows you where to buy them, and writes your ad in Darija. Intelligence. Accelerated.",
     ogAlt: "AXELERA — Intelligence. Accelerated.",
+    tagline: "Intelligence. Accelerated.",
   },
   skipLink: "Skip to content",
   illustrative: "Illustrative",
