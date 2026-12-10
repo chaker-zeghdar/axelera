@@ -13,26 +13,41 @@ import { toast } from "sonner";
 import { useLocale } from "@/components/app/providers/LocaleProvider";
 import { resetDemoDb } from "@/lib/demo/store";
 import { isDemoMode } from "@/lib/env";
+import { BreadcrumbProvider } from "./Breadcrumb";
 import { MobileNav } from "./MobileNav";
 import { Sidebar, SIDEBAR_WIDTH } from "./Sidebar";
 import { TopBar } from "./TopBar";
 
 const COLLAPSE_KEY = "axl-sidebar-collapsed";
 
+/** localStorage can throw (private mode, blocked storage): then the choice just isn't kept. */
+function readCollapsed(): boolean {
+  try {
+    return window.localStorage.getItem(COLLAPSE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 function useCollapsed(): [boolean, () => void] {
+  // Fallback for when storage is unavailable, so the toggle still works this session.
+  const [memory, setMemory] = useState<boolean | null>(null);
   const subscribe = useCallback((cb: () => void) => {
     window.addEventListener("storage", cb);
     return () => window.removeEventListener("storage", cb);
   }, []);
-  const collapsed = useSyncExternalStore(
-    subscribe,
-    () => window.localStorage.getItem(COLLAPSE_KEY) === "1",
-    () => false,
-  );
+  const stored = useSyncExternalStore(subscribe, readCollapsed, () => false);
+  const collapsed = memory ?? stored;
   const toggle = useCallback(() => {
-    window.localStorage.setItem(COLLAPSE_KEY, collapsed ? "0" : "1");
-    // `storage` only fires in other tabs: notify this one ourselves.
-    window.dispatchEvent(new StorageEvent("storage", { key: COLLAPSE_KEY }));
+    const next = !collapsed;
+    try {
+      window.localStorage.setItem(COLLAPSE_KEY, next ? "1" : "0");
+      setMemory(null);
+      // `storage` only fires in other tabs: notify this one ourselves.
+      window.dispatchEvent(new StorageEvent("storage", { key: COLLAPSE_KEY }));
+    } catch {
+      setMemory(next);
+    }
   }, [collapsed]);
   return [collapsed, toggle];
 }
@@ -87,14 +102,16 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className="transition-[padding] duration-300 ease-brand lg:ps-[var(--sidebar-w)]">
         <DemoBanner />
-        <TopBar onOpenMenu={() => setMenuOpen(true)} />
-        <main
-          id="app-main"
-          tabIndex={-1}
-          className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8"
-        >
-          {children}
-        </main>
+        <BreadcrumbProvider>
+          <TopBar onOpenMenu={() => setMenuOpen(true)} />
+          <main
+            id="app-main"
+            tabIndex={-1}
+            className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8"
+          >
+            {children}
+          </main>
+        </BreadcrumbProvider>
       </div>
     </div>
   );

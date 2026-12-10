@@ -12,9 +12,12 @@ import { cn } from "@/lib/cn";
 export function GlobalSearch({
   className,
   autoFocus = false,
+  shortcutHint,
 }: {
   className?: string;
   autoFocus?: boolean;
+  /** "⌘K" or "Ctrl K", shown inside the empty field on desktop. */
+  shortcutHint?: string | null;
 }) {
   const { t, language } = useLocale();
   const router = useRouter();
@@ -74,6 +77,8 @@ export function GlobalSearch({
           aria-autocomplete="list"
           aria-activedescendant={show && results[active] ? `${id}-opt-${active}` : undefined}
           autoComplete="off"
+          data-global-search
+          aria-keyshortcuts="Control+K Meta+K"
           // Only in the mobile search row the user just opened.
           autoFocus={autoFocus}
           value={text}
@@ -87,6 +92,15 @@ export function GlobalSearch({
           onKeyDown={onKey}
           className="h-full w-full bg-transparent text-sm text-navy outline-none placeholder:text-navy/60"
         />
+        {shortcutHint && text === "" ? (
+          <kbd
+            aria-hidden
+            dir="ltr"
+            className="shrink-0 rounded-md border border-navy/10 bg-soft-white px-1.5 py-0.5 font-sans text-[11px] font-bold text-navy/60"
+          >
+            {shortcutHint}
+          </kbd>
+        ) : null}
       </div>
 
       {show ? (

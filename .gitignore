@@ -12,3 +12,7 @@ __pycache__/
 
 # reference images and recordings (kept locally only)
 refs/
+
+# private, never pushed: Q&A prep and internal working notes
+AXELERA Pitch and Demo Guide.pdf
+docs/internal/

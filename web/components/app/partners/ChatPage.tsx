@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/Button";
 import { useConversation, useMessages, useSendMessage } from "@/hooks/useImports";
 import { cn } from "@/lib/cn";
 import { TripLine } from "./PartnerCard";
+import { useBreadcrumb } from "@/components/app/shell/Breadcrumb";
 
 /** One chat with an import partner: the request on top, messages live (Realtime). */
 export function ChatPage({ id }: { id: number }) {
@@ -23,6 +24,7 @@ export function ChatPage({ id }: { id: number }) {
   const [text, setText] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
   const count = messages.data?.length ?? 0;
+  useBreadcrumb(conv.data?.partner?.name);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });

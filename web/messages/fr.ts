@@ -42,6 +42,12 @@ export const fr = {
     expand: "Agrandir le menu",
     openMenu: "Ouvrir le menu",
     skip: "Aller au contenu",
+    groups: { discover: "Découvrir", sell: "Vendre", account: "Compte" },
+    beta: {
+      badge: "Bêta",
+      text: "Vous êtes dans la bêta : les fonctions Pro sont offertes.",
+      link: "Voir les tarifs",
+    },
   },
   topbar: {
     searchLabel: "Rechercher un produit",
@@ -51,6 +57,7 @@ export const fr = {
     openSearch: "Ouvrir la recherche",
     wilaya: "Wilaya",
     wilayaHint: "Appliquée aux scores partout",
+    breadcrumb: "Fil d'Ariane",
   },
   wilayaSelect: {
     placeholder: "Choisir une wilaya",
@@ -85,10 +92,17 @@ export const fr = {
     plan: { beta: "Bêta", free: "Gratuit", pro: "Pro", business: "Business" },
     admin: "Admin",
     signOut: "Se déconnecter",
+    menu: "Menu du compte",
+    betaBadge: "Bêta · fonctions Pro offertes",
+    settings: "Paramètres",
+    usage: "Consommation",
   },
   language: {
     label: "Langue",
     names: { fr: "FR", ar: "عربي", en: "EN" },
+    menu: "Changer de langue",
+    /** Short codes on the top-bar button. */
+    codes: { fr: "FR", ar: "ع", en: "EN" },
     full: { fr: "Français", ar: "العربية", en: "English" },
   },
   states: {
