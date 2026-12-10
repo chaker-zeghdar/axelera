@@ -1,4 +1,5 @@
-import { ArrowRight, Calculator } from "lucide-react";
+import { ArrowRight, Tag } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { ScrollLink } from "@/components/ui/ScrollLink";
 import type { FinalCtaContent } from "@/content/types";
@@ -28,8 +29,8 @@ export function FinalCta({ content }: { content: FinalCtaContent }) {
           delay={0.18}
           className="mt-10 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
         >
-          <ScrollLink
-            to="pricing"
+          <Button
+            href="/signup"
             variant="navy"
             size="lg"
             magnetic
@@ -40,14 +41,14 @@ export function FinalCta({ content }: { content: FinalCtaContent }) {
               aria-hidden
               className="size-[18px] transition-transform group-hover:translate-x-1 rtl:-scale-x-100"
             />
-          </ScrollLink>
+          </Button>
           <ScrollLink
-            to="calculator"
+            to="pricing"
             variant="soft"
             size="lg"
             className="w-full border border-navy/10 sm:w-auto"
           >
-            <Calculator aria-hidden className="size-[18px] text-primary" />
+            <Tag aria-hidden className="size-[18px] text-primary" />
             {content.secondary}
           </ScrollLink>
         </Reveal>

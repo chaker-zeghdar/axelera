@@ -8,7 +8,7 @@ import { WaitlistForm } from "./WaitlistForm";
 export function EarlyAccess({ content }: { content: EarlyAccessContent }) {
   const card = content.card;
   return (
-    <section id="pricing" aria-labelledby="early-title" className="relative py-16 sm:py-24">
+    <section id="early-access" aria-labelledby="early-title" className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-3 sm:px-8">
         <Reveal className="relative isolate overflow-hidden rounded-[36px] p-6 text-white shadow-lift sm:p-10 lg:p-14">
           <div

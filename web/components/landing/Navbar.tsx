@@ -11,9 +11,57 @@ import type { NavContent, SectionId } from "@/content/landing";
 import { cn } from "@/lib/cn";
 import { easeBrand } from "@/lib/motion";
 import { useScrollToSection } from "@/lib/useScrollToSection";
+import { useHasSession } from "@/hooks/useHasSession";
 
 const SCROLL_THRESHOLD = 40;
-const CTA_TARGET: SectionId = "pricing";
+
+/** Sign in + Start free, or Open dashboard when a session exists. */
+function AuthActions({
+  content,
+  signedIn,
+  stacked = false,
+}: {
+  content: NavContent;
+  signedIn: boolean | null;
+  stacked?: boolean;
+}) {
+  if (signedIn) {
+    return (
+      <Button
+        href="/app"
+        variant="navy"
+        size={stacked ? "lg" : "sm"}
+        className={stacked ? "w-full" : "h-11"}
+      >
+        {content.openDashboard}
+      </Button>
+    );
+  }
+  return (
+    <>
+      {stacked ? (
+        <Button href="/login" variant="soft" size="lg" className="w-full">
+          {content.signIn}
+        </Button>
+      ) : (
+        <a
+          href="/login"
+          className="rounded-full px-3.5 py-2 text-sm font-bold text-navy/80 transition-colors hover:text-navy"
+        >
+          {content.signIn}
+        </a>
+      )}
+      <Button
+        href="/signup"
+        variant="navy"
+        size={stacked ? "lg" : "sm"}
+        className={stacked ? "w-full" : "h-11"}
+      >
+        {content.startFree}
+      </Button>
+    </>
+  );
+}
 
 /** Tracks which section is in the middle band of the viewport. */
 function useActiveSection(ids: SectionId[]): SectionId | null {
@@ -59,6 +107,7 @@ export function Navbar({ content }: { content: NavContent }) {
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
   const wasOpen = useRef(false);
 
+  const signedIn = useHasSession();
   const ids = useMemo(() => content.links.map((l) => l.id), [content.links]);
   const active = useActiveSection(ids);
 
@@ -176,16 +225,8 @@ export function Navbar({ content }: { content: NavContent }) {
           </ul>
 
           <div className="flex items-center gap-1.5">
-            <span className="hidden md:inline-flex">
-              <Button
-                href={`#${CTA_TARGET}`}
-                onClick={(e) => handleNav(e, CTA_TARGET)}
-                variant="navy"
-                size="sm"
-                className="h-11"
-              >
-                {content.cta}
-              </Button>
+            <span className="hidden items-center gap-1 md:inline-flex">
+              <AuthActions content={content} signedIn={signedIn} />
             </span>
             <button
               ref={toggleRef}
@@ -248,15 +289,9 @@ export function Navbar({ content }: { content: NavContent }) {
                   </li>
                 ))}
               </ul>
-              <Button
-                href={`#${CTA_TARGET}`}
-                onClick={(e) => handleNav(e, CTA_TARGET)}
-                variant="navy"
-                size="lg"
-                className="mt-2 w-full"
-              >
-                {content.cta}
-              </Button>
+              <div className="mt-2 flex flex-col gap-2">
+                <AuthActions content={content} signedIn={signedIn} stacked />
+              </div>
             </motion.div>
           </>
         )}

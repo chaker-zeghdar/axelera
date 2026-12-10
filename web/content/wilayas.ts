@@ -1,4 +1,7 @@
-/** The 58 wilayas of Algeria (French transliteration), in official code order. */
+/**
+ * The 69 wilayas of Algeria (French transliteration): the 58 official codes in order,
+ * then the 11 created in 2026 (same names as supabase/migrations/0001_init.sql).
+ */
 export const WILAYAS: readonly string[] = [
   "Adrar",
   "Chlef",
@@ -58,4 +61,15 @@ export const WILAYAS: readonly string[] = [
   "Djanet",
   "El M'Ghair",
   "El Meniaa",
+  "Aflou",
+  "Barika",
+  "El Kantara",
+  "Bir El Ater",
+  "El Aricha",
+  "Ksar Chellala",
+  "Aïn Oussara",
+  "Messaad",
+  "Ksar El Boukhari",
+  "Bou Saâda",
+  "El Abiodh Sidi Cheikh",
 ];

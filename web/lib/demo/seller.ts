@@ -443,7 +443,7 @@ export const demoIndexJobs: IndexJob[] = [
     id: 2,
     user_id: DEMO_USER_ID,
     source: "meta",
-    keywords: ["livraison 58 wilaya", "paiement à la livraison"],
+    keywords: ["livraison toutes les wilayas", "paiement à la livraison"],
     hashtags: [],
     profiles: [],
     country: "DZ",

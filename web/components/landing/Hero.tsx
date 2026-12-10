@@ -161,8 +161,7 @@ export function Hero({ content }: { content: HeroContent }) {
             variants={reduce ? fadeIn : blurIn}
           >
             <Button
-              href="#calculator"
-              onClick={go("calculator")}
+              href="/signup"
               variant="white"
               size="lg"
               magnetic
@@ -187,6 +186,13 @@ export function Hero({ content }: { content: HeroContent }) {
               {content.secondaryCta}
             </Button>
           </motion.div>
+
+          <motion.p
+            className="mt-4 text-sm font-bold text-white/85"
+            variants={reduce ? fadeIn : blurIn}
+          >
+            {content.ctaNote}
+          </motion.p>
 
           <FloatingTagsCompact tags={content.tags} />
         </motion.div>

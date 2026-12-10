@@ -4,6 +4,16 @@ import { demoRead, demoWrite } from "@/lib/demo/store";
 import { DEMO_EMAIL } from "@/lib/demo/seller";
 import { DataError, isDemoMode, requireUserId, row, sb } from "./core";
 
+/**
+ * Whether this browser holds a Supabase session (read locally, no network call).
+ * Demo mode has no auth, so the landing page always shows the signed-out actions.
+ */
+export async function hasSession(): Promise<boolean> {
+  if (isDemoMode) return false;
+  const { data } = await sb().auth.getSession();
+  return data.session !== null;
+}
+
 /** The signed-in user and their profile, or null when signed out. */
 export async function getViewer(): Promise<Viewer | null> {
   if (isDemoMode) {

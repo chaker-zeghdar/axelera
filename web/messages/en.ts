@@ -438,6 +438,7 @@ export const en: Messages = {
       title: "Creatives",
       intro: "TikTok videos and Meta ads linked to this product.",
       empty: "No videos or ads linked for this source.",
+      none: "No creatives linked yet: run a photo search and save it as this product.",
       count: (n) => `${n} creative${n === 1 ? "" : "s"}`,
     },
     stores: {
