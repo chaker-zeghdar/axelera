@@ -31,7 +31,9 @@ export interface NavLink {
 export interface NavContent {
   homeLabel: string;
   links: NavLink[];
-  cta: string;
+  signIn: string;
+  startFree: string;
+  openDashboard: string;
   openMenu: string;
   closeMenu: string;
   primaryNavLabel: string;
@@ -63,6 +65,8 @@ export interface HeroContent {
   brandLine: string;
   primaryCta: string;
   secondaryCta: string;
+  /** Small line under the hero buttons. */
+  ctaNote: string;
   tags: HeroTag[];
   illustrative: string;
   dashboard: {
@@ -127,7 +131,9 @@ const en: LandingContent = {
       { id: "pricing", label: "Pricing" },
       { id: "faq", label: "FAQ" },
     ],
-    cta: "Get early access",
+    signIn: "Sign in",
+    startFree: "Start free",
+    openDashboard: "Open dashboard",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     primaryNavLabel: "Primary",
@@ -139,8 +145,9 @@ const en: LandingContent = {
     highlight: "delivered",
     sub: "AXELERA ranks products by what Algerian buyers actually accept at the door, shows you where to buy them, and writes your ad in Darija.",
     brandLine: "Intelligence. Accelerated.",
-    primaryCta: "Find my next winning product",
+    primaryCta: "Start free",
     secondaryCta: "See how it works",
+    ctaNote: "Free during the beta · No card needed",
     tags: [
       { label: "#DeliveredRate", rotate: -8 },
       { label: "#Oran", rotate: 6, mobile: true },
@@ -595,8 +602,8 @@ const en: LandingContent = {
     title: "Your next winning product is already being delivered somewhere. Find it first.",
     highlight: "Find it first.",
     sub: "Join the beta. It's free while we build it with you.",
-    primary: "Get early access",
-    secondary: "Try the calculator",
+    primary: "Start free",
+    secondary: "See pricing",
   },
 
   footer: {
