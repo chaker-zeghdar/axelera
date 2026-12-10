@@ -7,7 +7,8 @@ import { Field, inputClasses } from "@/components/app/forms/Field";
 import { useLocale } from "@/components/app/providers/LocaleProvider";
 import { WilayaSelect } from "@/components/app/WilayaSelect";
 import { Button } from "@/components/ui/Button";
-import { useLogOutcome } from "@/hooks/useProductPage";
+import { ProductPicker } from "@/components/app/ProductPicker";
+import { useLogOutcome, useUpdateOutcome } from "@/hooks/useOutcomes";
 import { isolate } from "@/lib/bidi";
 import { cn } from "@/lib/cn";
 import type { OutcomeInput } from "@/lib/data/outcomes";
@@ -15,33 +16,44 @@ import {
   deliveredRatePreview,
   emptyOutcomeValues,
   outcomeSchema,
+  outcomeValuesFromLog,
   type OutcomeFormValues,
 } from "@/lib/forms/outcomeSchema";
 import { zodResolver } from "@/lib/forms/zodResolver";
 import { formatRate } from "@/lib/money";
-import { CHANNELS } from "@/lib/types";
+import { CHANNELS, type OutcomeLog } from "@/lib/types";
 
 /**
  * "Log results" (prompt §5.6), shared by the product page and the Results page.
- * Validation mirrors the outcome_logs checks; a live delivered-rate preview shows while typing.
+ * With `product`, the product is fixed (product page); without it, a search select picks one.
+ * With `log`, the form edits that log. Validation mirrors the outcome_logs checks, and a
+ * live delivered-rate preview shows while typing.
  */
 export function OutcomeForm({
-  productId,
-  productName,
+  product,
+  log,
+  logProductName = "",
   defaultWilayaId,
   onSaved,
   onCancel,
 }: {
-  productId: string;
-  productName: string;
+  product?: { id: string; name: string };
+  log?: OutcomeLog;
+  /** The edited log's product name (shown in the picker). */
+  logProductName?: string;
   defaultWilayaId: number | null;
   onSaved: () => void;
   onCancel: () => void;
 }) {
   const { t } = useLocale();
   const o = t.outcome;
-  const save = useLogOutcome();
-  const [defaults] = useState(() => emptyOutcomeValues(productId, defaultWilayaId));
+  const create = useLogOutcome();
+  const update = useUpdateOutcome();
+  const saving = log ? update.isPending : create.isPending;
+  const [defaults] = useState(() =>
+    log ? outcomeValuesFromLog(log) : emptyOutcomeValues(product?.id ?? "", defaultWilayaId),
+  );
+  const [pickedName, setPickedName] = useState(log ? logProductName : "");
   const {
     register,
     handleSubmit,
@@ -63,14 +75,17 @@ export function OutcomeForm({
   const pending =
     rate === null ? null : toNumber(orders) - toNumber(delivered) - toNumber(returned);
 
+  const callbacks = (message: string) => ({
+    onSuccess: () => {
+      toast.success(message);
+      onSaved();
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
   const onSubmit = handleSubmit((input) =>
-    save.mutate(input, {
-      onSuccess: () => {
-        toast.success(o.saved);
-        onSaved();
-      },
-      onError: (e) => toast.error(e.message),
-    }),
+    log
+      ? update.mutate({ id: log.id, input }, callbacks(o.updated))
+      : create.mutate(input, callbacks(o.saved)),
   );
 
   const count = (name: "orders_total" | "delivered" | "returned", label: string) => (
@@ -97,12 +112,31 @@ export function OutcomeForm({
 
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
-      <div>
-        <p className="mb-1.5 text-sm font-bold text-navy">{o.product}</p>
-        <p dir="auto" className="rounded-[16px] bg-light px-4 py-3 text-start font-bold text-navy">
-          {productName}
-        </p>
-      </div>
+      {product ? (
+        <div>
+          <p className="mb-1.5 text-sm font-bold text-navy">{o.product}</p>
+          <p className="rounded-[16px] bg-light px-4 py-3 text-start font-bold text-navy">
+            <bdi>{product.name}</bdi>
+          </p>
+        </div>
+      ) : (
+        <Controller
+          control={control}
+          name="product_id"
+          render={({ field }) => (
+            <ProductPicker
+              label={o.product}
+              value={field.value}
+              valueName={pickedName}
+              onChange={(id, name) => {
+                field.onChange(id);
+                setPickedName(name);
+              }}
+              error={errors.product_id?.message}
+            />
+          )}
+        />
+      )}
 
       <div>
         <Controller
@@ -183,8 +217,8 @@ export function OutcomeForm({
         <Button type="button" variant="soft" size="sm" onClick={onCancel}>
           {t.common.cancel}
         </Button>
-        <Button type="submit" variant="primary" size="sm" disabled={save.isPending}>
-          {save.isPending ? o.submitting : o.submit}
+        <Button type="submit" variant="primary" size="sm" disabled={saving}>
+          {saving ? o.submitting : o.submit}
         </Button>
       </div>
     </form>

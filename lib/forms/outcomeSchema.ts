@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { OutcomeInput } from "@/lib/data/outcomes";
-import { CHANNELS, type Channel } from "@/lib/types";
+import { CHANNELS, type Channel, type OutcomeLog } from "@/lib/types";
 import type { Messages } from "@/messages";
 
 /**
@@ -144,4 +144,24 @@ export function deliveredRatePreview(ordersTotal: string, delivered: string): nu
   if (!Number.isInteger(orders) || !Number.isInteger(done)) return null;
   if (orders <= 0 || done < 0 || done > orders) return null;
   return done / orders;
+}
+
+/** An existing log as form text, for "Edit". */
+export function outcomeValuesFromLog(log: OutcomeLog): OutcomeFormValues {
+  const text = (n: number | null) => (n === null ? "" : String(n));
+  return {
+    product_id: log.product_id,
+    wilaya_id: log.wilaya_id,
+    period_start: log.period_start,
+    period_end: log.period_end,
+    orders_total: String(log.orders_total),
+    delivered: String(log.delivered),
+    returned: String(log.returned),
+    sell_price_da: text(log.sell_price_da),
+    buy_price_da: text(log.buy_price_da),
+    ad_spend_da: text(log.ad_spend_da),
+    delivery_fee_da: text(log.delivery_fee_da),
+    return_fee_da: text(log.return_fee_da),
+    channel: log.channel ?? "",
+  };
 }

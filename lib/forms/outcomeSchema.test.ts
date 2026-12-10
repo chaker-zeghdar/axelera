@@ -5,6 +5,7 @@ import {
   emptyOutcomeValues,
   lastSevenDays,
   outcomeSchema,
+  outcomeValuesFromLog,
   type OutcomeFormValues,
 } from "./outcomeSchema";
 
@@ -85,6 +86,33 @@ describe("outcome form schema (mirrors outcome_logs checks)", () => {
 });
 
 describe("outcome form helpers", () => {
+  it("round-trips an existing log through the form for Edit", () => {
+    const log = {
+      id: 9,
+      user_id: "u",
+      product_id: "p-1",
+      wilaya_id: 31,
+      period_start: "2026-11-01",
+      period_end: "2026-11-07",
+      orders_total: 40,
+      delivered: 31,
+      returned: 6,
+      sell_price_da: 3900,
+      buy_price_da: null,
+      ad_spend_da: 12000,
+      delivery_fee_da: null,
+      return_fee_da: null,
+      channel: "facebook" as const,
+      is_demo: true,
+      created_at: "2026-11-08T10:00:00Z",
+    };
+    const values = outcomeValuesFromLog(log);
+    expect(values.orders_total).toBe("40");
+    expect(values.buy_price_da).toBe("");
+    const { id: _id, user_id: _u, is_demo: _d, created_at: _c, ...input } = log;
+    expect(schema.parse(values)).toEqual(input);
+  });
+
   it("defaults to the last 7 days, today included", () => {
     expect(lastSevenDays(new Date(2026, 0, 3))).toEqual({ start: "2025-12-28", end: "2026-01-03" });
   });

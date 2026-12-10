@@ -2,7 +2,7 @@
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getProductCreatives, type CreativeSort } from "@/lib/data/creatives";
-import { getOutcomeLogs, logOutcome, type OutcomeInput } from "@/lib/data/outcomes";
+import { getOutcomeLogs } from "@/lib/data/outcomes";
 import { getProductScores, getProductSearchRef, setWatched } from "@/lib/data/products";
 import {
   getAdKits,
@@ -52,7 +52,10 @@ export function useWatchProduct(productId: string) {
   return useMutation({
     mutationFn: (input: { watched: boolean; wilayaId: number | null }) =>
       setWatched(productId, input.watched, input.wilayaId),
-    onSuccess: () => client.invalidateQueries({ queryKey: qk.productsAll }),
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: qk.productsAll });
+      void client.invalidateQueries({ queryKey: ["watchlist"] });
+    },
   });
 }
 
@@ -165,13 +168,5 @@ export function useProductOutcomes(productId: string) {
   return useQuery({
     queryKey: qk.outcomeLogs({ productId }),
     queryFn: () => getOutcomeLogs({ productId }),
-  });
-}
-
-export function useLogOutcome() {
-  const client = useQueryClient();
-  return useMutation({
-    mutationFn: (input: OutcomeInput) => logOutcome(input),
-    onSuccess: () => client.invalidateQueries({ queryKey: qk.outcomeLogsAll }),
   });
 }

@@ -21,7 +21,7 @@ sitemap URLs are absolute and correct. It defaults to `http://localhost:3000`.
 The Open Graph image fetches Comfortaa from Google Fonts **once at build time**, the same way
 `next/font` does. Offline builds still work: the image falls back to the default font.
 
-## Dashboard (`/app`, in progress: steps 1–4 of 7)
+## Dashboard (`/app`, in progress: steps 1–5 of 7)
 
 The seller dashboard lives in the same app. Copy `.env.example` to `.env.local`.
 
@@ -56,6 +56,16 @@ Done so far:
   (`components/app/OutcomeForm.tsx`, validated by `lib/forms/outcomeSchema.ts` against the
   `outcome_logs` checks). Stores and China suppliers need a photo search of the product to
   ask the worker; without one, cached results show with a link to search.
+- **Overview** (`/app`): greeting with the best opportunity in your wilaya, 4 KPI tiles
+  (watchlist, your delivered rate, photo searches this month, spend vs budget), your top 6
+  products, quick actions, the latest alerts and your delivered rate per week.
+- **Winning products** (`/app/products`): category chips, minimum score, "only real seller
+  data" (`sample_orders > 0`), 4 sorts, grid or table (table from 768 px; it shows the sample
+  size and a watch star). The wilaya is the one in the top bar.
+- **Results** (`/app/results`): log, edit and delete your results (the same form, with a
+  product picker), filter by product, wilaya and period, delivered rate per week (line) and
+  orders by wilaya (bar), both drawn with recharts from `lib/outcomeStats.ts` and each with a
+  screen-reader table. `/app/results?log=1` opens the form directly.
 
 Layers, from the database up:
 

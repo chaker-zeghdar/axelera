@@ -14,6 +14,21 @@ import { demoCreatives } from "./creatives";
 import { DataError, isDemoMode, requireUserId, row, rows, sb } from "./core";
 
 /** Your photo searches, newest first, with how many results each found. */
+/** How many photo searches you ran since a date (ISO): "Searches this month". */
+export async function getSearchCountSince(sinceIso: string): Promise<number> {
+  if (isDemoMode) {
+    return demoRead(
+      (db) => db.searches.filter((s) => Date.parse(s.created_at) >= Date.parse(sinceIso)).length,
+    );
+  }
+  const { count, error } = await sb()
+    .from("searches")
+    .select("id", { count: "exact", head: true })
+    .gte("created_at", sinceIso);
+  rows({ data: null, error }); // throws a DataError when the count failed
+  return count ?? 0;
+}
+
 export async function getSearches(limit = 30): Promise<SearchWithCount[]> {
   if (isDemoMode) {
     return demoRead((db) =>

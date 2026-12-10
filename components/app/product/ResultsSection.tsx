@@ -2,6 +2,7 @@
 
 import { Plus } from "lucide-react";
 import { useState } from "react";
+import { DeliveredRateChip } from "@/components/app/DeliveredRateChip";
 import { EmptyState } from "@/components/app/EmptyState";
 import { ErrorState } from "@/components/app/ErrorState";
 import { IllustrativeTag } from "@/components/app/IllustrativeTag";
@@ -14,28 +15,9 @@ import { Button } from "@/components/ui/Button";
 import { useProductOutcomes } from "@/hooks/useProductPage";
 import { useWilayas } from "@/hooks/useReference";
 import { isolate } from "@/lib/bidi";
-import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/dates";
 import { formatDA, formatRate } from "@/lib/money";
 import { ProductSection } from "./Section";
-
-/** Delivered-rate chip: the number is always written, colour only reinforces it. */
-export function DeliveredRateChip({ rate }: { rate: number }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex min-w-[3.25rem] justify-center rounded-full px-2 py-0.5 text-xs font-bold tabular-nums",
-        rate >= 0.8
-          ? "bg-deep text-white"
-          : rate >= 0.6
-            ? "border-[1.5px] border-deep text-deep"
-            : "bg-slate-100 text-slate-700",
-      )}
-    >
-      {isolate(formatRate(rate))}
-    </span>
-  );
-}
 
 /** Section 8: your logged results for this product, and "Log results". */
 export function ResultsSection({
@@ -196,8 +178,7 @@ export function ResultsSection({
         size="lg"
       >
         <OutcomeForm
-          productId={productId}
-          productName={productName}
+          product={{ id: productId, name: productName }}
           defaultWilayaId={wilayaId}
           onSaved={() => setOpen(false)}
           onCancel={() => setOpen(false)}

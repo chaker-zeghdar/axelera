@@ -1,5 +1,5 @@
-import { OverviewPreview } from "@/components/app/overview/OverviewPreview";
+import { OverviewPage } from "@/components/app/overview/OverviewPage";
 
-export default function OverviewPage() {
-  return <OverviewPreview />;
+export default function Overview() {
+  return <OverviewPage />;
 }

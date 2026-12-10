@@ -84,6 +84,18 @@ export async function setAdKitFavorite(id: number, favorite: boolean): Promise<v
 
 // ---------------------------------------------------------------- Watchlist
 
+/** How many products you watch (Overview KPI). */
+export async function getWatchlistCount(): Promise<number> {
+  if (isDemoMode) {
+    return demoRead((db) => db.watchlist.filter((w) => w.user_id === db.profile.id).length);
+  }
+  const { count, error } = await sb()
+    .from("watchlist")
+    .select("product_id", { count: "exact", head: true });
+  rows({ data: null, error }); // throws a DataError when the count failed
+  return count ?? 0;
+}
+
 /** Watched products with their current score for the wilaya. */
 export async function getWatchlist(wilayaId: number | null): Promise<WatchlistItem[]> {
   const entries = isDemoMode

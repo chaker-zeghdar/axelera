@@ -36,5 +36,7 @@ export const qk = {
   adKits: (id: string) => ["ad-kits", id] as const,
   adKitCosts: (ids: number[]) => ["ad-kit-costs", ids] as const,
   outcomeLogsAll: ["outcome-logs"] as const,
+  watchlistCount: ["watchlist", "count"] as const,
+  searchCountSince: (iso: string) => ["searches", "count", iso] as const,
   outcomeLogs: (filters: OutcomeFilters) => ["outcome-logs", filters] as const,
 };
