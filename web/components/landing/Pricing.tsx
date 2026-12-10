@@ -204,10 +204,14 @@ export function Pricing({ locale }: { locale: Locale }) {
               aria-labelledby="plan-pro"
               className="relative isolate flex w-full flex-col overflow-hidden rounded-card p-7 text-white shadow-lift transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-9"
             >
+              {/* Deep → navy (not the full brand gradient): small white text stays above 4.5:1. */}
               <div
                 aria-hidden
                 className="absolute inset-0 -z-10"
-                style={{ background: "var(--gradient-brand)" }}
+                style={{
+                  background:
+                    "radial-gradient(70% 55% at 100% 0%, rgba(8,127,209,.45), transparent 70%), linear-gradient(150deg, var(--deep) 0%, var(--navy) 100%)",
+                }}
               />
               <MotionLines
                 className="absolute -end-16 top-0 -z-10 h-full w-[360px]"

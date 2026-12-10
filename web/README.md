@@ -9,7 +9,7 @@ Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · Mo
 npm install
 npm run dev          # http://localhost:3000
 npm run build && npm start
-npm test             # Vitest: profit maths, waitlist validation, demo data vs schema
+npm test             # Vitest: profit and pricing maths, waitlist and sign-up params, demo data vs schema
 npm run lint         # ESLint (Prettier-compatible)
 npm run typecheck
 npm run format       # Prettier (format:check in CI)
@@ -108,12 +108,13 @@ app/
   opengraph-image.tsx   1200×630 OG image (navy gradient, logo, tagline), prerendered
   icon.svg              favicon
   robots.ts, sitemap.ts
-  api/waitlist/         POST endpoint for the early-access form
+  api/waitlist/         POST endpoint for the waitlist forms (general and wholesaler lists)
 components/
   brand/                Logo (+ LogoMark), MotionLines
   ui/                   Button, Magnetic, Pill, IllustrativeTag, Card, Reveal, CountUp,
                         ScoreRing, AnimatedNumber, SectionHeading, Icon, ScrollLink
-  landing/              one file per section, in page order
+  landing/              one file per section, in page order (Pricing.tsx + PricingExtras.tsx:
+                        wholesaler band and "Not ready yet?" waitlist block)
   landing/hero/         dashboard mock, satellites, parcels, floating tags, background
   landing/features/     the six bento cards
   landing/calculator/   slider + number field
@@ -121,11 +122,14 @@ components/
   providers/            SmoothScroll (Lenis + Motion reduced-motion config)
 content/
   landing.ts            all page copy, typed, grouped by locale
+  pricing.ts            pricing section copy and plan feature lists, typed
   samples.ts            Darija / Arabic / French ad samples
   wilayas.ts            the 69 wilayas
 lib/
   profit.ts (+ test)    COD profit maths used by the calculator
   waitlist.ts (+ test)  shared zod schema for the form and the API
+  pricing.ts (+ test)   Pro prices, yearly saving, monthly equivalent, DA formatting, sign-up links
+  signupPlan.ts (+ test) reads ?plan / ?billing on /signup (unknown values ignored)
   motion.ts             shared variants (blurIn, fadeIn, stagger, tilt constants)
   i18n.ts               locales + text direction (RTL-ready for `ar`)
   format.ts             deterministic DA / % formatting (no hydration mismatches)
@@ -151,12 +155,40 @@ price, otherwise **worth testing**. These are assumptions to agree on with the t
 
 `POST /api/waitlist` validates with the same schema as the form: email (required),
 Algerian mobile `05/06/07` + 8 digits (optional), wilaya from the list (optional), plus a
-honeypot field. It always answers `201` for valid input, so it never reveals whether an
+honeypot field, and `source`: `"landing"` (default) or `"wholesaler"` (the "Join the
+wholesaler list" dialog). One entry is kept per email and list. It always answers `201` for valid input, so it never reveals whether an
 email is already registered.
 
 **Placeholder storage:** entries go to `data/waitlist.json` (gitignored). That only works on
 a server with a writable disk, not on serverless hosting. Swap in the real backend
 (database / CRM) before launch: see the TODO in `app/api/waitlist/route.ts`.
+
+## Pricing (beta, no payment)
+
+The pricing section (`#pricing`) follows `LANDING_PRICING_PROMPT.md`:
+
+- **Free:** 0 DA, forever. **Pro:** 4,990 DA / month or 55,000 DA / year. The page shows
+  "Save 4 880 DA" (12 × 4,990 − 55,000) and "≈ 4 583 DA per month, billed yearly"
+  (55,000 / 12, rounded down). Both are computed in `lib/pricing.ts` and tested.
+- **Beta:** nothing is charged. The Pro price is struck through with "Free during beta".
+  There is no payment form, no card field and no checkout.
+- Plan buttons go to `/signup?plan=free` or `/signup?plan=pro&billing=monthly|yearly`. The
+  sign-up page only shows a line about the plan; `profiles.plan` stays `beta` and is never
+  written from the browser.
+- **Wholesaler marketplace:** shown as **Coming soon** (5 % only on completed sales). Its
+  button only adds the visitor to the wholesaler waitlist.
+- The ribbon on Pro says **Recommended**, a design label, not a usage claim.
+
+**To confirm with the team:** the Free-plan limits are a proposal
+(`// TODO: confirm with the team` in `content/pricing.ts`):
+
+- Winning products list: top 10 per category
+- 5 photo searches per month
+- 10 AI operations per month
+- 1 watchlist product
+
+**Placeholder:** the "Contact the team" email (`contactEmail` in `lib/site.ts`,
+`// TODO: real contact email`).
 
 ## Illustrative content and placeholders
 
@@ -186,11 +218,10 @@ third-party logos.
   `// TODO: review by a native Algerian speaker`.
 - Comparison table: our own assessment of "global ad-spy tools" and "guesswork", with no
   named competitors. The team should agree on each tick and "partial".
-- FAQ and early-access promises ("no card needed", "cancel anytime", "your data stays
-  anonymised", the data sources and the privacy answer): product commitments the team
-  must confirm are true.
-- Pricing is **not decided**. The page only says "free during the beta" and "pricing in DA
-  later".
+- FAQ and pricing promises ("no card needed", "we'll tell you before any charge", "your
+  data stays anonymised", the data sources and the privacy answer): product commitments
+  the team must confirm are true.
+- The Free-plan limits (see Pricing above).
 
 **Placeholders**
 
@@ -227,9 +258,11 @@ third-party logos.
 
 |         | Performance | Accessibility | Best practices | SEO |
 | ------- | ----------- | ------------- | -------------- | --- |
-| Desktop | 95          | 100           | 100            | 100 |
-| Mobile  | 67          | 100           | 100            | 100 |
+| Desktop | 98          | 100           | 100            | 100 |
+| Mobile  | 71          | 100           | 100            | 100 |
 
-Mobile performance is limited by Total Blocking Time (about 0.8–1.3 s), which is mostly the
-cost of hydrating a motion-heavy page on a throttled phone CPU. CLS is 0 and LCP equals FCP
-with real throttling.
+Measured after the pricing update (mobile ranged 66–71 over five runs). Mobile performance
+is still below 90: Total Blocking Time is about 0.45–0.65 s (down from 0.8–1.3 s), mostly the
+cost of hydrating a motion-heavy page on a throttled phone CPU, and Lighthouse's simulated
+LCP is about 4.7 s (the hero paragraph, all render delay). CLS is 0. The Supabase client is
+not in the landing page's initial scripts: the signed-in check loads it after hydration.
