@@ -22,9 +22,12 @@ export function Audience({ content }: { content: AudienceContent }) {
                     <h3 className="text-[17px] leading-snug text-navy">{card.title}</h3>
                     <p className="mt-0.5 text-[15px] text-navy/70">{card.text}</p>
                   </div>
-                  <span aria-hidden="true" className="text-sm font-bold text-navy/30">
-                    0{i + 1}
-                  </span>
+                  {/* Decorative index, drawn by CSS so it stays out of the accessibility tree. */}
+                  <span
+                    aria-hidden="true"
+                    data-index={`0${i + 1}`}
+                    className="text-sm font-bold text-navy/30 after:content-[attr(data-index)]"
+                  />
                 </div>
               </RevealItem>
             ))}

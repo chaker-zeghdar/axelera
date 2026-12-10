@@ -21,6 +21,22 @@ export const blurIn: Variants = {
   }),
 };
 
+/**
+ * Like blurIn, but the element is painted from the first frame (soft and faint, never
+ * invisible). Use it for the largest above-the-fold text, so LCP is not held back by
+ * the entrance animation.
+ */
+export const focusIn: Variants = {
+  hidden: { opacity: 0.3, y: 10, filter: "blur(8px)" },
+  visible: (delay: number = 0) => ({
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { ...transitionBrand, delay },
+    transitionEnd: { filter: "none" },
+  }),
+};
+
 /** Reduced-motion fallback: a simple fade, no movement or blur. */
 export const fadeIn: Variants = {
   hidden: { opacity: 0 },

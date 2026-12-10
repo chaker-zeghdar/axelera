@@ -7,7 +7,15 @@ import type { MouseEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Pill";
 import type { HeroContent } from "@/content/landing";
-import { blurIn, easeBrand, fadeIn, stagger, TILT_FROM_DEG, TILT_PERSPECTIVE } from "@/lib/motion";
+import {
+  blurIn,
+  easeBrand,
+  fadeIn,
+  focusIn,
+  stagger,
+  TILT_FROM_DEG,
+  TILT_PERSPECTIVE,
+} from "@/lib/motion";
 import { useScrollToSection } from "@/lib/useScrollToSection";
 import { DashboardMock } from "./hero/DashboardMock";
 import { Floating } from "./hero/Floating";
@@ -143,7 +151,7 @@ export function Hero({ content }: { content: HeroContent }) {
 
           <motion.p
             className="mt-7 max-w-[560px] text-base leading-[1.7] text-white/90 sm:text-lg"
-            variants={reduce ? fadeIn : blurIn}
+            variants={reduce ? fadeIn : focusIn}
           >
             {content.sub} <span className="font-bold text-white">{content.brandLine}</span>
           </motion.p>

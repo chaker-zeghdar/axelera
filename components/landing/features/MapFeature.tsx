@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { IllustrativeTag } from "@/components/ui/Tag";
 import type { FeaturesContent } from "@/content/types";
-import { ALGERIA_DOTS, MAP_HEIGHT, MAP_WIDTH, project } from "@/lib/algeriaDots";
+import { ALGERIA_DOT_PATHS, MAP_HEIGHT, MAP_WIDTH, project } from "@/lib/algeriaDots";
 import { cn } from "@/lib/cn";
 import { BentoCard } from "./BentoCard";
 
@@ -30,14 +30,14 @@ export function MapFeature({
             className="absolute inset-0 h-full w-full"
             aria-hidden="true"
           >
-            {ALGERIA_DOTS.map((d) => (
-              <circle
-                key={`${d.x}-${d.y}`}
-                cx={d.x}
-                cy={d.y}
-                r={2.3}
-                fill="#5bb4f5"
-                opacity={0.16 + d.weight * 0.34}
+            {ALGERIA_DOT_PATHS.map((band) => (
+              <path
+                key={band.opacity}
+                d={band.d}
+                stroke="#5bb4f5"
+                strokeWidth={4.6}
+                strokeLinecap="round"
+                opacity={band.opacity}
               />
             ))}
           </svg>

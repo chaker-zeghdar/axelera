@@ -30,7 +30,6 @@ export function Features({
   const { scrollYProgress } = useScroll({ target: gridRef, offset: ["start end", "start 0.3"] });
   const rotateX = useTransform(scrollYProgress, [0, 1], [tilt ? 25 : 0, 0]);
   const y = useTransform(scrollYProgress, [0, 1], [tilt ? 60 : 0, 0]);
-  const opacity = useTransform(scrollYProgress, [0, 0.4], [tilt ? 0.4 : 1, 1]);
 
   return (
     <section
@@ -44,7 +43,7 @@ export function Features({
         <div className="mt-14 lg:mt-20" style={{ perspective: TILT_PERSPECTIVE }}>
           <motion.div
             ref={gridRef}
-            style={{ rotateX, y, opacity, transformOrigin: "50% 0%" }}
+            style={{ rotateX, y, transformOrigin: "50% 0%" }}
             className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6"
           >
             <ScoreFeature content={content.score} illustrative={illustrative} />

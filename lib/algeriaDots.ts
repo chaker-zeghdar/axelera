@@ -90,3 +90,25 @@ export const ALGERIA_DOTS: MapDot[] = (() => {
   }
   return dots;
 })();
+
+/** Number of opacity bands the dots are grouped into (north = denser, more opaque). */
+const BANDS = 6;
+
+/**
+ * The dot map as a handful of paths, one per opacity band: each dot is a zero-length
+ * segment drawn with a round cap. Same picture as ~600 <circle>s, far less DOM to
+ * render and hydrate. Draw with stroke-width = 2 × dot radius, stroke-linecap="round".
+ */
+export const ALGERIA_DOT_PATHS: { opacity: number; d: string }[] = (() => {
+  const bands: string[][] = Array.from({ length: BANDS }, () => []);
+  for (const dot of ALGERIA_DOTS) {
+    const band = Math.min(BANDS - 1, Math.floor(dot.weight * BANDS));
+    bands[band].push(`M${dot.x} ${dot.y}h0`);
+  }
+  return bands
+    .map((segments, band) => ({
+      opacity: Math.round((0.16 + ((band + 0.5) / BANDS) * 0.34) * 100) / 100,
+      d: segments.join(""),
+    }))
+    .filter((band) => band.d.length > 0);
+})();
