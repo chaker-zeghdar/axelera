@@ -22,7 +22,10 @@ export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
   const title = t.nav[activeNavKey(pathname)];
 
   return (
-    <header className="sticky top-0 z-30 border-b border-navy/[0.06] bg-soft-white/85 backdrop-blur-md">
+    <header
+      data-app-topbar
+      className="sticky top-0 z-30 border-b border-navy/[0.06] bg-soft-white/85 backdrop-blur-md"
+    >
       <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3.5 sm:h-[72px] sm:flex-nowrap sm:px-6 sm:py-0 lg:px-8">
         <button
           type="button"
@@ -39,7 +42,7 @@ export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
 
         <span aria-hidden className="flex-1 sm:hidden" />
 
-        <GlobalSearch className="hidden w-[min(320px,30vw)] md:block" />
+        <GlobalSearch className="hidden w-[min(320px,26vw)] md:block" />
 
         <button
           type="button"

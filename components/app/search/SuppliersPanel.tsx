@@ -1,7 +1,7 @@
 "use client";
 
-import { BadgeCheck, MapPin, Search as SearchIcon, Star } from "lucide-react";
-import { useState } from "react";
+import { BadgeCheck, MapPin, Pin, Search as SearchIcon, Star } from "lucide-react";
+import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { BudgetBanner } from "@/components/app/BudgetBanner";
 import { EmptyState } from "@/components/app/EmptyState";
@@ -20,6 +20,7 @@ import {
   useSupplierOffers,
 } from "@/hooks/useSearch";
 import { isolate } from "@/lib/bidi";
+import { cn } from "@/lib/cn";
 import { WorkerError } from "@/lib/data/worker";
 import { isDemoMode } from "@/lib/env";
 import { formatCompact, formatPercentScore, formatSupplierPrice, formatUSD } from "@/lib/money";
@@ -34,9 +35,12 @@ export function SupplierOfferCard({
   onDetails,
   onKeep,
   keeping,
+  preferred = false,
 }: {
   offer: SupplierOffer;
   kept: boolean;
+  /** Your preferred supplier for the product: pinned first and marked. */
+  preferred?: boolean;
   onDetails: () => void;
   onKeep: () => void;
   keeping: boolean;
@@ -54,7 +58,18 @@ export function SupplierOfferCard({
         : formatSupplierPrice(offer.price_usd, rate);
 
   return (
-    <article className="flex h-full flex-col rounded-[22px] bg-white p-4 shadow-soft transition duration-300 ease-brand hover:-translate-y-0.5">
+    <article
+      className={cn(
+        "flex h-full flex-col rounded-[22px] bg-white p-4 shadow-soft transition duration-300 ease-brand hover:-translate-y-0.5",
+        preferred && "ring-2 ring-deep",
+      )}
+    >
+      {preferred ? (
+        <p className="mb-3 inline-flex w-fit items-center gap-1 rounded-full bg-deep px-2.5 py-0.5 text-[11px] font-bold text-white">
+          <Pin className="size-3" aria-hidden />
+          {s.preferred}
+        </p>
+      ) : null}
       <div className="flex gap-3">
         <StorageImage
           src={offer.images?.[0] ?? null}
@@ -145,12 +160,15 @@ export function SuppliersPanel({
   imageHash,
   productId,
   onNeedProduct,
+  noSearch,
 }: {
-  searchId: number;
-  imageHash: string;
+  searchId: number | null;
+  imageHash: string | null;
   productId: string | null;
   /** Called when "Keep" needs a product first (opens "Save as product"). */
-  onNeedProduct: () => void;
+  onNeedProduct?: () => void;
+  /** Shown when there is no search to ask the worker with (product page). */
+  noSearch?: ReactNode;
 }) {
   const { t } = useLocale();
   const s = t.search.suppliers;
@@ -161,6 +179,8 @@ export function SuppliersPanel({
   const keep = useKeepSupplier();
   const kept = useProductSuppliers(productId);
   const keptIds = new Set((kept.data ?? []).map((k) => k.supplier_offer_id));
+  // The preferred kept offer first, then the rest in the site's order.
+  const preferredId = (kept.data ?? []).find((k) => k.is_preferred)?.supplier_offer_id ?? null;
   const budget = find.error instanceof WorkerError && find.error.isBudgetReached;
 
   const run = () =>
@@ -173,7 +193,7 @@ export function SuppliersPanel({
   const onKeep = (offer: SupplierOffer) => {
     if (!productId) {
       toast.info(s.needsProduct);
-      onNeedProduct();
+      onNeedProduct?.();
       return;
     }
     keep.mutate(
@@ -186,13 +206,17 @@ export function SuppliersPanel({
   };
 
   const all = offers.data ?? [];
-  const forSite = all.filter((o) => o.site === site);
-  const findButton = (label: string) => (
-    <Button type="button" variant="primary" size="sm" onClick={run} disabled={find.isPending}>
-      <SearchIcon className="size-4" aria-hidden />
-      {find.isPending ? s.finding : label}
-    </Button>
-  );
+  const forSite = all
+    .filter((o) => o.site === site)
+    .sort((a, b) => Number(b.id === preferredId) - Number(a.id === preferredId));
+  const canFind = searchId !== null;
+  const findButton = (label: string) =>
+    canFind ? (
+      <Button type="button" variant="primary" size="sm" onClick={run} disabled={find.isPending}>
+        <SearchIcon className="size-4" aria-hidden />
+        {find.isPending ? s.finding : label}
+      </Button>
+    ) : null;
 
   return (
     <div className="flex flex-col gap-4">
@@ -202,12 +226,16 @@ export function SuppliersPanel({
       </div>
       {budget ? <BudgetBanner /> : null}
 
-      {offers.isPending || find.isPending ? (
+      {(offers.isPending && imageHash) || find.isPending ? (
         <CardGridSkeleton count={3} />
       ) : offers.isError ? (
         <ErrorState onRetry={() => void offers.refetch()} />
       ) : all.length === 0 ? (
-        <EmptyState title={s.none} action={findButton(s.find)} />
+        canFind ? (
+          <EmptyState title={s.none} action={findButton(s.find)} />
+        ) : (
+          <EmptyState title={s.emptyAll} action={noSearch} />
+        )
       ) : (
         <div>
           <Tabs
@@ -237,6 +265,7 @@ export function SuppliersPanel({
                     <SupplierOfferCard
                       offer={offer}
                       kept={keptIds.has(offer.id)}
+                      preferred={offer.id === preferredId}
                       keeping={keep.isPending && keep.variables?.supplierOfferId === offer.id}
                       onDetails={() => setDetails(offer)}
                       onKeep={() => onKeep(offer)}

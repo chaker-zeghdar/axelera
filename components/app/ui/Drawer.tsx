@@ -95,12 +95,15 @@ export function Modal({
   title,
   description,
   children,
+  size = "md",
 }: {
   open: boolean;
   onClose: () => void;
   title: string;
   description?: string;
   children: ReactNode;
+  /** md: short confirmations and forms; lg: longer forms (log results). */
+  size?: "md" | "lg";
 }) {
   const { t, dir } = useLocale();
   const ref = useModalDialog(open);
@@ -118,7 +121,8 @@ export function Modal({
         if (e.target === e.currentTarget) onClose();
       }}
       className={cn(
-        "m-auto w-[min(480px,calc(100vw-2rem))] rounded-[28px] bg-white p-0 text-navy shadow-lift",
+        "m-auto max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-[28px] bg-white p-0 text-navy shadow-lift",
+        size === "lg" ? "w-[min(640px,calc(100vw-2rem))]" : "w-[min(480px,calc(100vw-2rem))]",
         "scale-100 opacity-100 transition-[scale,opacity,display,overlay] duration-200 ease-brand",
         "backdrop:bg-navy/40 backdrop:backdrop-blur-sm starting:scale-95 starting:opacity-0",
       )}

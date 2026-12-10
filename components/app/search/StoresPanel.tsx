@@ -1,7 +1,7 @@
 "use client";
 
 import { ExternalLink, Search as SearchIcon } from "lucide-react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { BudgetBanner } from "@/components/app/BudgetBanner";
 import { EmptyState } from "@/components/app/EmptyState";
@@ -64,8 +64,20 @@ export function StoreResultRow({ store }: { store: StoreResult }) {
   );
 }
 
-/** "Find online stores": cached results for the photo and country, or ask the worker. */
-export function StoresPanel({ searchId, imageHash }: { searchId: number; imageHash: string }) {
+/**
+ * "Find online stores": cached results for the photo and country, or ask the worker.
+ * Without a search (a product opened from the catalogue), only cached results show, and
+ * `noSearch` says how to get more.
+ */
+export function StoresPanel({
+  searchId,
+  imageHash,
+  noSearch,
+}: {
+  searchId: number | null;
+  imageHash: string | null;
+  noSearch?: ReactNode;
+}) {
   const { t, localeTag } = useLocale();
   const s = t.search.stores;
   const [country, setCountry] = useState<Country>("dz");
@@ -80,12 +92,14 @@ export function StoresPanel({ searchId, imageHash }: { searchId: number; imageHa
       },
     });
 
-  const findButton = (label: string) => (
-    <Button type="button" variant="primary" size="sm" onClick={run} disabled={find.isPending}>
-      <SearchIcon className="size-4" aria-hidden />
-      {find.isPending ? s.finding : label}
-    </Button>
-  );
+  const canFind = searchId !== null;
+  const findButton = (label: string) =>
+    canFind ? (
+      <Button type="button" variant="primary" size="sm" onClick={run} disabled={find.isPending}>
+        <SearchIcon className="size-4" aria-hidden />
+        {find.isPending ? s.finding : label}
+      </Button>
+    ) : null;
 
   const list = stores.data ?? [];
   const fetchedAt = list[0]?.fetched_at;
@@ -115,10 +129,12 @@ export function StoresPanel({ searchId, imageHash }: { searchId: number; imageHa
 
       {budget ? <BudgetBanner /> : null}
 
-      {stores.isPending || find.isPending ? (
+      {(stores.isPending && imageHash) || find.isPending ? (
         <ListSkeleton rows={4} />
       ) : stores.isError ? (
         <ErrorState onRetry={() => void stores.refetch()} />
+      ) : list.length === 0 && !canFind ? (
+        <EmptyState title={s.empty} action={noSearch} />
       ) : list.length === 0 ? (
         <EmptyState
           title={find.isSuccess ? s.empty : s.none}

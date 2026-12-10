@@ -1,4 +1,7 @@
+import type { CreativeSort } from "@/lib/data/creatives";
+import type { OutcomeFilters } from "@/lib/data/outcomes";
 import type { ProductFilters } from "@/lib/data/products";
+import type { SourceFilter } from "@/lib/types";
 
 /** One place for React Query keys, so invalidation after a mutation stays consistent. */
 export const qk = {
@@ -21,4 +24,17 @@ export const qk = {
   storeResults: (hash: string, country: string) => ["store-results", hash, country] as const,
   supplierOffers: (hash: string) => ["supplier-offers", hash] as const,
   offerDetails: (url: string) => ["offer-details", url] as const,
+  productScores: (id: string) => ["product-scores", id] as const,
+  productCreatives: (id: string, source: SourceFilter, sort: CreativeSort) =>
+    ["product-creatives", id, source, sort] as const,
+  productSearchRef: (id: string) => ["product-search-ref", id] as const,
+  /** Prefix of both kept-supplier queries below, so one invalidation refreshes both. */
+  productSuppliers: (id: string) => ["product-suppliers", id] as const,
+  keptSuppliers: (id: string) => ["product-suppliers", id, "full"] as const,
+  localPrices: (id: string) => ["local-prices", id] as const,
+  profitCalcs: (id: string) => ["profit-calcs", id] as const,
+  adKits: (id: string) => ["ad-kits", id] as const,
+  adKitCosts: (ids: number[]) => ["ad-kit-costs", ids] as const,
+  outcomeLogsAll: ["outcome-logs"] as const,
+  outcomeLogs: (filters: OutcomeFilters) => ["outcome-logs", filters] as const,
 };

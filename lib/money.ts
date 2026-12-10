@@ -53,3 +53,13 @@ export function formatPercentScore(score: number, localeTag: string): string {
     score,
   );
 }
+
+/** Small API costs keep their precision: 0.006 → "$0.006", 0.25 → "$0.25". */
+export function formatUsdCost(amount: number): string {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 4,
+  }).format(amount);
+}

@@ -241,6 +241,61 @@ export async function getProductSuppliers(productId: string): Promise<ProductSup
   );
 }
 
+/** A kept supplier with what it points to: a China offer, or a local supplier and its price. */
+export interface KeptSupplier extends ProductSupplier {
+  offer: SupplierOffer | null;
+  local: LocalSupplier | null;
+  /** The local supplier's latest price for this product, if any. */
+  localPrice: LocalSupplierPrice | null;
+}
+
+/** Your kept suppliers for a product, preferred first, with their details. */
+export async function getKeptSuppliers(productId: string): Promise<KeptSupplier[]> {
+  if (isDemoMode) {
+    return demoRead((db) =>
+      db.product_suppliers
+        .filter((p) => p.product_id === productId && p.user_id === db.profile.id)
+        .sort((a, b) => Number(b.is_preferred) - Number(a.is_preferred))
+        .map((p) => ({
+          ...p,
+          offer: db.supplier_offers.find((o) => o.id === p.supplier_offer_id) ?? null,
+          local: db.local_suppliers.find((l) => l.id === p.local_supplier_id) ?? null,
+          localPrice: latestPrice(
+            db.local_supplier_prices.filter(
+              (lp) => lp.product_id === productId && lp.local_supplier_id === p.local_supplier_id,
+            ),
+          ),
+        })),
+    );
+  }
+  const kept = rows<(ProductSupplier & { offer: SupplierOffer | null; local: LocalSupplier | null })[]>(
+    await sb()
+      .from("product_suppliers")
+      .select("*, offer:supplier_offers(*), local:local_suppliers(*)")
+      .eq("product_id", productId)
+      .order("is_preferred", { ascending: false })
+      .order("created_at"),
+  );
+  const localIds = kept.flatMap((k) => (k.local_supplier_id ? [k.local_supplier_id] : []));
+  const prices = localIds.length
+    ? rows<LocalSupplierPrice[]>(
+        await sb()
+          .from("local_supplier_prices")
+          .select("*")
+          .eq("product_id", productId)
+          .in("local_supplier_id", localIds),
+      )
+    : [];
+  return kept.map((k) => ({
+    ...k,
+    localPrice: latestPrice(prices.filter((p) => p.local_supplier_id === k.local_supplier_id)),
+  }));
+}
+
+function latestPrice(prices: LocalSupplierPrice[]): LocalSupplierPrice | null {
+  return [...prices].sort((a, b) => b.observed_at.localeCompare(a.observed_at))[0] ?? null;
+}
+
 export type KeepSupplierInput = { productId: string; preferred?: boolean; note?: string } & (
   | { supplierOfferId: number; localSupplierId?: never }
   | { localSupplierId: string; supplierOfferId?: never }

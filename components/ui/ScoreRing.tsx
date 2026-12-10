@@ -13,10 +13,19 @@ interface ScoreRingProps {
   /** Seconds before the ring starts filling. */
   delay?: number;
   label?: string;
+  /** Full accessible name, replacing the English "label: N out of 100" (dashboard i18n). */
+  ariaLabel?: string;
 }
 
 /** Circular gauge (0–100) that fills and counts up when it enters the view. */
-export function ScoreRing({ value, size = 76, stroke = 7, delay = 0, label }: ScoreRingProps) {
+export function ScoreRing({
+  value,
+  size = 76,
+  stroke = 7,
+  delay = 0,
+  label,
+  ariaLabel,
+}: ScoreRingProps) {
   const reduce = useReducedMotionSafe();
   const gradientId = `ring-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const r = (size - stroke) / 2;
@@ -30,7 +39,7 @@ export function ScoreRing({ value, size = 76, stroke = 7, delay = 0, label }: Sc
         viewBox={`0 0 ${size} ${size}`}
         className="-rotate-90"
         role="img"
-        aria-label={label ? `${label}: ${value} out of 100` : `${value} out of 100`}
+        aria-label={ariaLabel ?? (label ? `${label}: ${value} out of 100` : `${value} out of 100`)}
       >
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">

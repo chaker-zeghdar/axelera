@@ -117,3 +117,20 @@ export async function getIndexJobs(limit = 30): Promise<IndexJob[]> {
     await sb().from("index_jobs").select("*").order("created_at", { ascending: false }).limit(limit),
   );
 }
+
+/** What each ad kit generation cost (api_usage rows with ref `ad_kit:<id>`), by kit id. */
+export async function getAdKitCosts(kitIds: number[]): Promise<Record<number, number>> {
+  if (kitIds.length === 0) return {};
+  const refs = kitIds.map((id) => `ad_kit:${id}`);
+  const usage = isDemoMode
+    ? await demoRead((db) => db.api_usage.filter((u) => u.ref !== null && refs.includes(u.ref)))
+    : rows<Pick<ApiUsage, "ref" | "cost_usd">[]>(
+        await sb().from("api_usage").select("ref, cost_usd").in("ref", refs),
+      );
+  const costs: Record<number, number> = {};
+  for (const u of usage) {
+    const id = Number(u.ref?.slice("ad_kit:".length));
+    if (Number.isFinite(id)) costs[id] = (costs[id] ?? 0) + Number(u.cost_usd);
+  }
+  return costs;
+}

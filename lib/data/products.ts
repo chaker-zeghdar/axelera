@@ -6,7 +6,7 @@ import type {
 } from "@/lib/types";
 import { demoRead, demoWrite } from "@/lib/demo/store";
 import { demoHashForProduct } from "@/lib/demo/sourcing";
-import { isDemoMode, likePattern, requireUserId, row, rows, sb } from "./core";
+import { DataError, isDemoMode, likePattern, requireUserId, row, rows, sb } from "./core";
 
 export const PRODUCT_SORTS = ["score", "delivered", "demand", "newest"] as const;
 export type ProductSort = (typeof PRODUCT_SORTS)[number];
@@ -128,7 +128,7 @@ export async function getProduct(id: string, wilayaId: number | null): Promise<P
         { wilayaId },
       ),
     );
-    if (!product) throw new Error("Product not found.");
+    if (!product) throw new DataError("Product not found.", "not_found");
     return product;
   }
 
@@ -202,6 +202,36 @@ export async function getProductImageHash(productId: string): Promise<string | n
     .limit(1)
     .maybeSingle();
   return rows<{ image_hash: string } | null>(result)?.image_hash ?? null;
+}
+
+/**
+ * Your latest photo search saved as this product (its id lets the page ask the worker
+ * for stores and suppliers), and the photo hash that keys those caches. In demo mode,
+ * seeded products without a search still have cached results under a demo hash.
+ */
+export async function getProductSearchRef(
+  productId: string,
+): Promise<{ searchId: number | null; imageHash: string | null }> {
+  if (isDemoMode) {
+    return demoRead((db) => {
+      const search = [...db.searches]
+        .filter((s) => s.product_id === productId)
+        .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0];
+      return {
+        searchId: search?.id ?? null,
+        imageHash: search?.image_hash ?? demoHashForProduct(productId),
+      };
+    });
+  }
+  const result = await sb()
+    .from("searches")
+    .select("id, image_hash")
+    .eq("product_id", productId)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  const search = rows<{ id: number; image_hash: string } | null>(result);
+  return { searchId: search?.id ?? null, imageHash: search?.image_hash ?? null };
 }
 
 // ---------------------------------------------------------------- Watchlist toggles live here too,

@@ -21,7 +21,7 @@ sitemap URLs are absolute and correct. It defaults to `http://localhost:3000`.
 The Open Graph image fetches Comfortaa from Google Fonts **once at build time**, the same way
 `next/font` does. Offline builds still work: the image falls back to the default font.
 
-## Dashboard (`/app`, in progress: steps 1–3 of 7)
+## Dashboard (`/app`, in progress: steps 1–4 of 7)
 
 The seller dashboard lives in the same app. Copy `.env.example` to `.env.local`.
 
@@ -46,6 +46,16 @@ Done so far:
   plays, days running), a detail drawer, online stores, suppliers (with full details and
   "Keep"), and "Save as product". In demo mode the photo's hash picks which demo product it
   "matches": the matching itself can't run without the worker.
+- **Product page** (`/app/products/[id]`): header (watch, page wilaya), a sticky section nav,
+  then 8 sections: score (ring, 4 parts, why, next step, sample size), by wilaya (sortable
+  table and a 69-tile delivered-rate grid; a click sets the page's wilaya), creatives, online
+  stores, suppliers (yours with the preferred one pinned, local wholesalers with WhatsApp,
+  China offers), profit (the landing page's `lib/profit.ts`, pre-filled by
+  `lib/productProfit.ts`, saved runs), ad kit (language, tone, typing animation, favourites,
+  cost per kit from `api_usage`) and your results with the shared "Log results" form
+  (`components/app/OutcomeForm.tsx`, validated by `lib/forms/outcomeSchema.ts` against the
+  `outcome_logs` checks). Stores and China suppliers need a photo search of the product to
+  ask the worker; without one, cached results show with a link to search.
 
 Layers, from the database up:
 

@@ -133,7 +133,7 @@ export function useDeleteSearch() {
 
 // ---------------------------------------------------------------- Online stores
 
-export function useStoreResults(imageHash: string | undefined, country: string) {
+export function useStoreResults(imageHash: string | undefined | null, country: string) {
   return useQuery({
     queryKey: qk.storeResults(imageHash ?? "", country),
     queryFn: () => getStoreResults(imageHash as string, country),
@@ -141,10 +141,10 @@ export function useStoreResults(imageHash: string | undefined, country: string) 
   });
 }
 
-export function useFindStores(searchId: number, imageHash: string | undefined) {
+export function useFindStores(searchId: number | null, imageHash: string | undefined | null) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (country: string) => findStores(searchId, country),
+    mutationFn: (country: string) => findStores(requireSearch(searchId), country),
     onSuccess: (stores, country) => {
       if (imageHash) client.setQueryData(qk.storeResults(imageHash, country), stores);
       void client.invalidateQueries({ queryKey: qk.spend });
@@ -152,9 +152,15 @@ export function useFindStores(searchId: number, imageHash: string | undefined) {
   });
 }
 
+/** The worker finds stores and suppliers from a search's photo; the panels hide "Find" without one. */
+function requireSearch(searchId: number | null): number {
+  if (searchId === null) throw new Error("A photo search is needed first.");
+  return searchId;
+}
+
 // ---------------------------------------------------------------- Suppliers
 
-export function useSupplierOffers(imageHash: string | undefined) {
+export function useSupplierOffers(imageHash: string | undefined | null) {
   return useQuery({
     queryKey: qk.supplierOffers(imageHash ?? ""),
     queryFn: () => getSupplierOffers(imageHash as string),
@@ -162,10 +168,10 @@ export function useSupplierOffers(imageHash: string | undefined) {
   });
 }
 
-export function useFindSuppliers(searchId: number, imageHash: string | undefined) {
+export function useFindSuppliers(searchId: number | null, imageHash: string | undefined | null) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (sites: SupplierSite[]) => findSuppliers(searchId, sites),
+    mutationFn: (sites: SupplierSite[]) => findSuppliers(requireSearch(searchId), sites),
     onSuccess: () => {
       if (imageHash) void client.invalidateQueries({ queryKey: qk.supplierOffers(imageHash) });
       void client.invalidateQueries({ queryKey: qk.spend });
@@ -193,7 +199,7 @@ export function useOfferDetails(productUrl: string | null) {
 
 export function useProductSuppliers(productId: string | null | undefined) {
   return useQuery({
-    queryKey: ["product-suppliers", productId ?? ""],
+    queryKey: qk.productSuppliers(productId ?? ""),
     queryFn: () => getProductSuppliers(productId as string),
     enabled: Boolean(productId),
   });
@@ -204,7 +210,7 @@ export function useKeepSupplier() {
   return useMutation({
     mutationFn: (input: KeepSupplierInput) => keepSupplier(input),
     onSuccess: (_, input) =>
-      client.invalidateQueries({ queryKey: ["product-suppliers", input.productId] }),
+      client.invalidateQueries({ queryKey: qk.productSuppliers(input.productId) }),
   });
 }
 

@@ -1,5 +1,5 @@
-import { ProductPreview } from "@/components/app/products/ProductPreview";
+import { ProductPage } from "@/components/app/product/ProductPage";
 
-export default function ProductPage() {
-  return <ProductPreview />;
+export default function ProductRoute() {
+  return <ProductPage />;
 }
