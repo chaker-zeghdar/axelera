@@ -13,9 +13,12 @@ export function TripLine({ partner }: { partner: ImportPartnerRow }) {
   const p = t.partners;
   const date = shortDate(partner.next_trip_date, localeTag);
   return (
-    <p className="inline-flex items-center gap-1.5 text-xs font-bold text-deep">
+    <p className="flex items-start gap-1.5 text-xs font-bold text-deep">
       <Plane
-        className={cn("size-3.5", partner.trip_status === "in_china" && "rotate-180")}
+        className={cn(
+          "mt-px size-3.5 shrink-0",
+          partner.trip_status === "in_china" && "-scale-x-100",
+        )}
         aria-hidden
       />
       {partner.trip_status === "in_china" ? p.inChina(date) : p.headingToChina(date)}
@@ -48,17 +51,27 @@ export function PartnerCard({
       )}
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h3 className="text-base font-bold text-navy">{partner.name}</h3>
+        <div className="min-w-0 flex-1">
+          <h3 className="flex flex-wrap items-center gap-2 text-base font-bold text-navy">
+            {partner.name}
+            {compact && partner.is_demo ? (
+              <span
+                className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-900"
+                title={p.exampleHint}
+              >
+                {p.example}
+              </span>
+            ) : null}
+          </h3>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-navy/70">
             {partner.city ? (
-              <span className="inline-flex items-center gap-1">
+              <span className="inline-flex items-center gap-1 whitespace-nowrap">
                 <MapPin className="size-3" aria-hidden />
                 {partner.city}
               </span>
             ) : null}
             {partner.rating != null ? (
-              <span className="inline-flex items-center gap-1">
+              <span className="inline-flex items-center gap-1 whitespace-nowrap">
                 <Star className="size-3 fill-current text-amber-500" aria-hidden />
                 {partner.rating.toFixed(1)} ·{" "}
                 {p.orders(partner.orders_done.toLocaleString(localeTag))}
@@ -73,14 +86,18 @@ export function PartnerCard({
           {p.perKg(partner.price_per_kg_da.toLocaleString(localeTag))}
         </p>
       </div>
-      <div className="mt-3">
+      <div className={compact ? "mt-2" : "mt-3"}>
         <TripLine partner={partner} />
       </div>
-      <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-navy/75">
+      <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-navy/75">
         {partner.transit_days_min != null && partner.transit_days_max != null ? (
-          <li>{p.transit(partner.transit_days_min, partner.transit_days_max)}</li>
+          <li className="whitespace-nowrap">
+            {p.transit(partner.transit_days_min, partner.transit_days_max)}
+          </li>
         ) : null}
-        <li>{p.minWeight(partner.min_weight_kg.toLocaleString(localeTag))}</li>
+        <li className="whitespace-nowrap">
+          {p.minWeight(partner.min_weight_kg.toLocaleString(localeTag))}
+        </li>
       </ul>
       {!compact ? (
         <>
@@ -101,7 +118,7 @@ export function PartnerCard({
           ) : null}
         </>
       ) : null}
-      {partner.is_demo ? (
+      {!compact && partner.is_demo ? (
         <p
           className="mt-3 w-fit rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-900"
           title={p.exampleHint}

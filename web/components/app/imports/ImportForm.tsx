@@ -90,7 +90,7 @@ export function ImportForm({
 
       <fieldset>
         <legend className="mb-2 text-sm font-bold text-navy">{m.choose}</legend>
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="flex flex-col gap-2.5">
           {list.map((partner) => (
             <label key={partner.id} className="cursor-pointer">
               <input
