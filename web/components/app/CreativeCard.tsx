@@ -32,12 +32,23 @@ export function SourceLabel({
   );
 }
 
-/** The image to show for a creative: the matched frame, else its first stored media. */
+/**
+ * The image to show for a creative: the matched frame, else a stored ad image, else the
+ * item's first frame. The worker names frames `<item id>_<n>.jpg` and every item has
+ * `_0` (its cover, or its first frame), so TikTok videos, which keep no media, still
+ * get a picture.
+ */
 export function creativeThumb(creative: Creative, frame: Frame | null) {
   if (frame?.thumb_path) return { bucket: "thumbs" as const, path: frame.thumb_path };
-  const media = creative.media.find((m) => m.kind !== "video") ?? creative.media[0];
+  const media = creative.media.find((m) => m.kind !== "video");
   if (media) return { bucket: "ad-media" as const, path: media.stored_path };
-  return { bucket: "thumbs" as const, path: null };
+  if (isDemoMode) {
+    const any = creative.media[0];
+    return any
+      ? { bucket: "ad-media" as const, path: any.stored_path }
+      : { bucket: "thumbs" as const, path: null };
+  }
+  return { bucket: "thumbs" as const, path: `${creative.id}_0.jpg` };
 }
 
 /**
