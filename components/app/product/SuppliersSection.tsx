@@ -1,11 +1,12 @@
 "use client";
 
-import { BadgeCheck, MapPin, MessageCircle, Pin, Star, Trash2 } from "lucide-react";
+import { BadgeCheck, MapPin, Pin, Star, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/app/EmptyState";
 import { ErrorState } from "@/components/app/ErrorState";
 import { IllustrativeTag } from "@/components/app/IllustrativeTag";
+import { WhatsAppButton } from "@/components/app/LocalSupplierCard";
 import { CardGridSkeleton, ListSkeleton } from "@/components/app/PageSkeletons";
 import { useLocale } from "@/components/app/providers/LocaleProvider";
 import { SITE_LABELS } from "@/components/app/search/sites";
@@ -26,40 +27,11 @@ import type { KeptSupplier } from "@/lib/data/sourcing";
 import { formatDate } from "@/lib/dates";
 import { isDemoMode } from "@/lib/env";
 import { formatDA, formatSupplierPrice } from "@/lib/money";
-import type { LocalSupplier, LocalSupplierPriceWithSupplier } from "@/lib/types";
-import { whatsappLink } from "@/lib/whatsapp";
+import type { LocalSupplierPriceWithSupplier } from "@/lib/types";
 import { PhotoSearchLink } from "./StoresSection";
 import { ProductSection } from "./Section";
 
 type Tab = "local" | "china";
-
-function WhatsAppButton({
-  supplier,
-  compact = false,
-}: {
-  supplier: LocalSupplier;
-  compact?: boolean;
-}) {
-  const { t } = useLocale();
-  const s = t.product.suppliers;
-  const href = whatsappLink(supplier.whatsapp ?? supplier.phone);
-  if (!href) return null;
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={s.whatsappLabel(supplier.name)}
-      className={cn(
-        "inline-flex h-10 items-center justify-center gap-2 rounded-full bg-emerald-700 text-sm font-bold text-white transition hover:bg-emerald-800",
-        compact ? "w-10" : "px-4",
-      )}
-    >
-      <MessageCircle className="size-4" aria-hidden />
-      {compact ? null : s.whatsapp}
-    </a>
-  );
-}
 
 /** Section 5: your kept suppliers (preferred pinned first), then Local and China tabs. */
 export function SuppliersSection({ productId }: { productId: string }) {

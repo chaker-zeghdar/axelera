@@ -17,6 +17,7 @@ import { StorageImage } from "@/components/app/StorageImage";
 import { Segmented } from "@/components/app/ui/Segmented";
 import { WatchStar } from "@/components/app/WatchStar";
 import { wilayaLabel } from "@/components/app/WilayaSelect";
+import { Switch } from "@/components/app/ui/Switch";
 import { Button } from "@/components/ui/Button";
 import { useProducts } from "@/hooks/useProducts";
 import { useCategories, useWilayas } from "@/hooks/useReference";
@@ -123,20 +124,11 @@ export function ProductsPage() {
                 style={{ ["--fill" as string]: `${(minScore / 90) * 100}%` }}
               />
             </label>
-            <label className="inline-flex min-h-10 cursor-pointer items-center gap-2.5 text-sm font-bold text-navy">
-              <input
-                type="checkbox"
-                role="switch"
-                checked={withSellerData}
-                onChange={(e) => setWithSellerData(e.target.checked)}
-                className="peer sr-only"
-              />
-              <span
-                aria-hidden
-                className="relative h-6 w-11 shrink-0 rounded-full bg-navy/20 transition peer-checked:bg-deep peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent after:absolute after:start-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5"
-              />
-              {c.filters.sellerData}
-            </label>
+            <Switch
+              checked={withSellerData}
+              onChange={setWithSellerData}
+              label={c.filters.sellerData}
+            />
           </div>
           {filtered ? (
             <Button type="button" variant="soft" size="sm" onClick={clear}>

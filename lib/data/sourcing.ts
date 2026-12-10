@@ -75,6 +75,12 @@ export interface LocalSupplierFilters {
   pendingOnly?: boolean;
 }
 
+/**
+ * Without a delete policy on local_suppliers, an admin's "Reject" writes this note
+ * (see reviewLocalSupplier); such rows are left out of every list.
+ */
+export const REJECTED_NOTE = "Rejected by an admin";
+
 /** Verified suppliers plus your own pending ones (RLS decides; admins see all). */
 export async function getLocalSuppliers(filters: LocalSupplierFilters = {}): Promise<LocalSupplier[]> {
   if (isDemoMode) {
@@ -84,6 +90,7 @@ export async function getLocalSuppliers(filters: LocalSupplierFilters = {}): Pro
         .filter((s) => !filters.wilayaId || s.wilaya_id === filters.wilayaId)
         .filter((s) => !filters.categoryId || s.category_ids.includes(filters.categoryId))
         .filter((s) => !filters.pendingOnly || !s.verified)
+        .filter((s) => s.notes !== REJECTED_NOTE)
         .sort((a, b) => Number(b.verified) - Number(a.verified) || a.name.localeCompare(b.name)),
     );
   }
@@ -91,7 +98,7 @@ export async function getLocalSuppliers(filters: LocalSupplierFilters = {}): Pro
   if (filters.wilayaId) query = query.eq("wilaya_id", filters.wilayaId);
   if (filters.categoryId) query = query.contains("category_ids", [filters.categoryId]);
   if (filters.pendingOnly) query = query.eq("verified", false);
-  return rows<LocalSupplier[]>(await query);
+  return rows<LocalSupplier[]>(await query).filter((s) => s.notes !== REJECTED_NOTE);
 }
 
 /** Local prices for a product, each with its supplier, cheapest first. */
@@ -215,7 +222,7 @@ export async function reviewLocalSupplier(id: string, approve: boolean): Promise
     rows(
       await sb()
         .from("local_suppliers")
-        .update({ notes: "Rejected by an admin" })
+        .update({ notes: REJECTED_NOTE })
         .eq("id", id),
     );
   }

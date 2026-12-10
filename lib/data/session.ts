@@ -38,6 +38,23 @@ export async function updateProfile(changes: ProfileUpdate): Promise<Profile> {
   );
 }
 
+/** Admin: display names for user ids (RLS lets admins read every profile). */
+export async function getProfileNames(ids: string[]): Promise<Record<string, string | null>> {
+  if (ids.length === 0) return {};
+  if (isDemoMode) {
+    return demoRead((db) =>
+      Object.fromEntries(
+        ids.filter((id) => id === db.profile.id).map((id) => [id, db.profile.full_name]),
+      ),
+    );
+  }
+  const list = row<Pick<Profile, "id" | "full_name">[]>(
+    await sb().from("profiles").select("id, full_name").in("id", ids),
+    "Profiles",
+  );
+  return Object.fromEntries(list.map((p) => [p.id, p.full_name]));
+}
+
 export async function signOut(): Promise<void> {
   if (isDemoMode) return;
   const { error } = await sb().auth.signOut();

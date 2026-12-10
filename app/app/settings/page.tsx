@@ -1,5 +1,5 @@
-import { PagePlaceholder } from "@/components/app/PagePlaceholder";
+import { SettingsPage } from "@/components/app/settings/SettingsPage";
 
 export default function Page() {
-  return <PagePlaceholder page="settings" />;
+  return <SettingsPage />;
 }

@@ -1,5 +1,5 @@
-import { PagePlaceholder } from "@/components/app/PagePlaceholder";
+import { SuppliersPage } from "@/components/app/suppliers/SuppliersPage";
 
 export default function Page() {
-  return <PagePlaceholder page="suppliers" />;
+  return <SuppliersPage />;
 }

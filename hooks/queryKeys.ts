@@ -1,5 +1,6 @@
 import type { CreativeSort } from "@/lib/data/creatives";
 import type { OutcomeFilters } from "@/lib/data/outcomes";
+import type { LocalSupplierFilters } from "@/lib/data/sourcing";
 import type { ProductFilters } from "@/lib/data/products";
 import type { SourceFilter } from "@/lib/types";
 
@@ -39,4 +40,13 @@ export const qk = {
   watchlistCount: ["watchlist", "count"] as const,
   searchCountSince: (iso: string) => ["searches", "count", iso] as const,
   outcomeLogs: (filters: OutcomeFilters) => ["outcome-logs", filters] as const,
+  /** Prefix: watching or unwatching anywhere refreshes the list and the count. */
+  watchlistAll: ["watchlist"] as const,
+  watchlist: (wilayaId: number | null) => ["watchlist", "list", wilayaId] as const,
+  localSuppliersAll: ["local-suppliers"] as const,
+  localSuppliers: (filters: LocalSupplierFilters) => ["local-suppliers", filters] as const,
+  myUsage: (userId: string) => ["api-usage", "mine", userId] as const,
+  costs: (by: "provider" | "user") => ["api-usage", "costs", by] as const,
+  indexJobs: ["index-jobs"] as const,
+  profileNames: (ids: string[]) => ["profile-names", ids] as const,
 };

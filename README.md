@@ -21,7 +21,7 @@ sitemap URLs are absolute and correct. It defaults to `http://localhost:3000`.
 The Open Graph image fetches Comfortaa from Google Fonts **once at build time**, the same way
 `next/font` does. Offline builds still work: the image falls back to the default font.
 
-## Dashboard (`/app`, in progress: steps 1–5 of 7)
+## Dashboard (`/app`, in progress: steps 1–6 of 7)
 
 The seller dashboard lives in the same app. Copy `.env.example` to `.env.local`.
 
@@ -66,6 +66,20 @@ Done so far:
   product picker), filter by product, wilaya and period, delivered rate per week (line) and
   orders by wilaya (bar), both drawn with recharts from `lib/outcomeStats.ts` and each with a
   screen-reader table. `/app/results?log=1` opens the form directly.
+- **Watchlist** (`/app/watchlist`): watched products with score, change since your last
+  visit, delivered rate and an alerts switch; alerts with All / Unread and "Mark all as read".
+  The schema keeps no score history, so "last visit" is remembered per browser
+  (`lib/watchSeen.ts`, localStorage): a new device shows no change until its second visit.
+- **Suppliers** (`/app/suppliers`): verified local wholesalers plus your own pending ones,
+  filtered by wilaya and category; "Add a supplier" (`verified = false`) and "Add a price"
+  (`local_supplier_prices`), validated by `lib/forms/supplierSchema.ts`.
+- **Settings** (`/app/settings`): profile (name, language, home wilaya, categories), this
+  month's spend vs budget, calls by provider, your last 20 paid calls, sign out.
+- **Admin** (`/app/admin`, `role = 'admin'` only, otherwise 404): index jobs (form →
+  `POST /index-jobs`, live table), recompute scores (`POST /scores/refresh`), supplier review
+  and this month's costs by provider and by user. The migration has no delete policy on
+  `local_suppliers`, so outside demo mode "Reject" marks the row with a note and hides it
+  (`REJECTED_NOTE` in `lib/data/sourcing.ts`); an admin delete policy would be cleaner.
 
 Layers, from the database up:
 

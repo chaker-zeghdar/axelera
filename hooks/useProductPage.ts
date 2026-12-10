@@ -54,7 +54,7 @@ export function useWatchProduct(productId: string) {
       setWatched(productId, input.watched, input.wilayaId),
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: qk.productsAll });
-      void client.invalidateQueries({ queryKey: ["watchlist"] });
+      void client.invalidateQueries({ queryKey: qk.watchlistAll });
     },
   });
 }
