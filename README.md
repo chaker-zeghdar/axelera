@@ -26,7 +26,7 @@ The Open Graph image fetches Comfortaa from Google Fonts **once at build time**,
 ```
 app/
   layout.tsx            fonts (Comfortaa + IBM Plex Sans Arabic fallback), metadata, lang/dir
-  page.tsx              assembles the sections, each in its own Suspense boundary
+  page.tsx              assembles the sections
   globals.css           brand tokens (from the brand book), utilities, content-visibility
   opengraph-image.tsx   1200×630 OG image (navy gradient, logo, tagline), prerendered
   icon.svg              favicon
@@ -130,10 +130,9 @@ third-party logos.
   first invalid field and to the success message.
 - `prefers-reduced-motion`: no parallax, tilt, blur or idle float. Content fades in and
   anchor jumps are instant.
-- Small text meets WCAG AA contrast. Known exception: white text on the primary blue
-  (#087FD1) is 4.2:1, just under AA for small text (step chips, active tabs, the comparison
-  column header, primary buttons). Switching those to the `deep` token would fix it. That is
-  a brand decision.
+- Text meets WCAG AA contrast. Small white text sits on the `deep` token (#063C9B). The
+  primary blue (#087FD1) is used for large text, icons and accents only, because white on
+  primary is 4.2:1.
 
 ## Performance notes
 
@@ -142,3 +141,18 @@ third-party logos.
 - Idle animations run only while on screen, and blur-in reveals clear their `filter` when
   they finish. A leftover `blur(0px)` forces Chrome to re-layerize the page on every
   animation frame.
+- The hero paragraph (the LCP element) starts faint and blurred, never invisible, so it
+  counts as painted at first render.
+- Don't wrap sections in `<Suspense>`: React streams large boundaries out of order, so a
+  later section paints first and then shifts (CLS 1.0 on mobile).
+
+### Lighthouse (production build, localhost, Lighthouse 12)
+
+|         | Performance | Accessibility | Best practices | SEO |
+| ------- | ----------- | ------------- | -------------- | --- |
+| Desktop | 95          | 100           | 100            | 100 |
+| Mobile  | 67          | 100           | 100            | 100 |
+
+Mobile performance is limited by Total Blocking Time (about 0.8–1.3 s), which is mostly the
+cost of hydrating a motion-heavy page on a throttled phone CPU. CLS is 0 and LCP equals FCP
+with real throttling.
