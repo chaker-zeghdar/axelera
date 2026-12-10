@@ -122,7 +122,7 @@ components/
 content/
   landing.ts            all page copy, typed, grouped by locale
   samples.ts            Darija / Arabic / French ad samples
-  wilayas.ts            the 58 wilayas
+  wilayas.ts            the 69 wilayas
 lib/
   profit.ts (+ test)    COD profit maths used by the calculator
   waitlist.ts (+ test)  shared zod schema for the form and the API

@@ -445,6 +445,7 @@ export const fr = {
       title: "Créations",
       intro: "Les vidéos TikTok et pubs Meta liées à ce produit.",
       empty: "Aucune vidéo ni pub liée pour cette source.",
+      none: "Aucune création liée pour l'instant : lancez une recherche photo et enregistrez-la comme ce produit.",
       count: (n: number) => `${n} création${n > 1 ? "s" : ""}`,
     },
     stores: {

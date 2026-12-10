@@ -67,7 +67,7 @@ export function CreativesSection({ productId }: { productId: string }) {
       ) : creatives.isError ? (
         <ErrorState onRetry={() => void creatives.refetch()} />
       ) : list.length === 0 ? (
-        <EmptyState compact title={c.empty} />
+        <EmptyState compact title={source === "all" ? c.none : c.empty} />
       ) : (
         <motion.ul
           key={`${source}-${sort}`}

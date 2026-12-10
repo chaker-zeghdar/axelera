@@ -8,7 +8,7 @@ import { demoCoverPath, demoProductId, productSeeds } from "./catalog";
 import { dateAgo, daysAgo, seeded } from "./time";
 
 const TIKTOK_CAPTIONS = [
-  "Hada li kont tsa9si 3lih 😍 livraison 58 wilaya",
+  "Hada li kont tsa9si 3lih 😍 livraison toutes les wilayas",
   "Le produit que tout le monde demande cette semaine 🔥",
   "Jarrabtou b rouhi, wallah ykhdem 👌 #dz",
   "Paiement à la livraison partout en Algérie 📦",
