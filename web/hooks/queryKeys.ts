@@ -39,6 +39,9 @@ export const qk = {
   outcomeLogsAll: ["outcome-logs"] as const,
   watchlistCount: ["watchlist", "count"] as const,
   importRequests: ["import-requests"] as const,
+  importPartners: ["import-partners"] as const,
+  conversations: ["conversations"] as const,
+  conversation: (id: number) => ["conversations", id] as const,
   searchCountSince: (iso: string) => ["searches", "count", iso] as const,
   outcomeLogs: (filters: OutcomeFilters) => ["outcome-logs", filters] as const,
   /** Prefix: watching or unwatching anywhere refreshes the list and the count. */

@@ -1,6 +1,7 @@
 "use client";
 
 import { MessageCircle, Truck } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/app/EmptyState";
@@ -8,10 +9,8 @@ import { ErrorState } from "@/components/app/ErrorState";
 import { inputClasses } from "@/components/app/forms/Field";
 import { useLocale } from "@/components/app/providers/LocaleProvider";
 import { StorageImage } from "@/components/app/StorageImage";
-import { useImportRequests, useUpdateImportRequest } from "@/hooks/useImports";
-import { useAppSettings, useWilayas } from "@/hooks/useReference";
-import { useViewer } from "@/hooks/useViewer";
-import { importMessage, importWhatsappUrl } from "@/lib/data/imports";
+import { useConversations, useImportRequests, useUpdateImportRequest } from "@/hooks/useImports";
+import { useWilayas } from "@/hooks/useReference";
 import { IMPORT_STATUSES, type ImportRequest, type ImportStatus } from "@/lib/types";
 
 function RefField({
@@ -50,25 +49,16 @@ function RefField({
   );
 }
 
-/** "Your import requests": what was sent to the importer, with status and their order number. */
+/** "Your import requests": partner, status, the partner's order number, and the chat. */
 export function ImportRequestsSection() {
   const { t, localeTag } = useLocale();
   const m = t.imports;
   const requests = useImportRequests();
   const update = useUpdateImportRequest();
-  const partner = useAppSettings().data?.importPartner ?? null;
   const wilayas = useWilayas();
-  const viewer = useViewer();
-  if (!partner) return null;
-
-  const resend = (req: ImportRequest) => {
-    const wilaya = (wilayas.data ?? []).find((w) => w.id === req.wilaya_id) ?? null;
-    const url = importWhatsappUrl(
-      partner,
-      importMessage(req, wilaya, viewer.data?.profile.full_name ?? null),
-    );
-    if (url) window.open(url, "_blank", "noopener");
-  };
+  const conversations = useConversations();
+  const chatOf = (req: ImportRequest) =>
+    (conversations.data ?? []).find((c) => c.import_request_id === req.id)?.id ?? null;
 
   return (
     <section
@@ -79,7 +69,7 @@ export function ImportRequestsSection() {
         <Truck className="size-5 text-deep" aria-hidden />
         {m.section.title}
       </h2>
-      <p className="mt-1 max-w-2xl text-sm text-navy/75">{m.section.intro(partner.name)}</p>
+      <p className="mt-1 max-w-2xl text-sm text-navy/75">{m.section.intro}</p>
       <div className="mt-4">
         {requests.isPending ? null : requests.isError ? (
           <ErrorState onRetry={() => void requests.refetch()} />
@@ -89,6 +79,7 @@ export function ImportRequestsSection() {
           <ul className="flex flex-col gap-3">
             {(requests.data ?? []).map((req) => {
               const wilaya = (wilayas.data ?? []).find((w) => w.id === req.wilaya_id);
+              const chat = chatOf(req);
               return (
                 <li
                   key={req.id}
@@ -104,6 +95,9 @@ export function ImportRequestsSection() {
                       {req.color ? ` · ${req.color}` : ""}
                       {wilaya ? ` · ${wilaya.name_fr}` : ""} ·{" "}
                       {new Date(req.created_at).toLocaleDateString(localeTag)}
+                    </p>
+                    <p className="mt-0.5 text-xs font-bold text-navy/80">
+                      {m.section.partner(req.partner)}
                     </p>
                   </div>
                   <div className="grid grid-cols-2 gap-2 md:w-80">
@@ -129,14 +123,17 @@ export function ImportRequestsSection() {
                       placeholder={m.section.refPlaceholder}
                     />
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => resend(req)}
-                    className="inline-flex items-center gap-1.5 justify-self-start rounded-full px-3 py-2 text-xs font-bold text-deep hover:bg-white"
-                  >
-                    <MessageCircle className="size-4" aria-hidden />
-                    {m.section.resend}
-                  </button>
+                  {chat ? (
+                    <Link
+                      href={`/app/partners/chat/${chat}`}
+                      className="inline-flex items-center gap-1.5 justify-self-start rounded-full px-3 py-2 text-xs font-bold text-deep hover:bg-white"
+                    >
+                      <MessageCircle className="size-4" aria-hidden />
+                      {m.section.openChat}
+                    </Link>
+                  ) : (
+                    <span />
+                  )}
                 </li>
               );
             })}

@@ -93,6 +93,18 @@ export const IMPORT_STATUSES = [
 ] as const;
 export type ImportStatus = (typeof IMPORT_STATUSES)[number];
 export type ImportRequest = Narrow<Tables<"import_requests">, { status: ImportStatus }>;
+export const TRIP_STATUSES = ["in_china", "heading_to_china"] as const;
+export type TripStatus = (typeof TRIP_STATUSES)[number];
+export type ImportPartnerRow = Narrow<Tables<"import_partners">, { trip_status: TripStatus }>;
+export type PartnerConversation = Tables<"partner_conversations">;
+export type ChatSender = "user" | "partner";
+export type PartnerMessage = Narrow<Tables<"partner_messages">, { sender: ChatSender }>;
+/** A conversation with its partner, its import request and its latest message. */
+export type ConversationSummary = PartnerConversation & {
+  partner: ImportPartnerRow | null;
+  request: ImportRequest | null;
+  last: PartnerMessage | null;
+};
 export type Alert = Narrow<Tables<"alerts">, { kind: AlertKind }>;
 export type ApiUsage = Narrow<Tables<"api_usage">, { provider: Provider }>;
 export type MonthlySpend = Tables<"monthly_spend">;
@@ -166,16 +178,6 @@ export interface AppSettings {
   scoreWeights: { delivered: number; demand: number; margin: number; competition: number };
   likelyMatchThreshold: number;
   minSellersForStats: number;
-  /** The importer behind "Import with our partner" (app_settings.import_partner). */
-  importPartner: ImportPartner | null;
-}
-
-export interface ImportPartner {
-  name: string;
-  whatsapp: string;
-  website: string | null;
-  /** True while the number is a pitch placeholder. */
-  placeholder: boolean;
 }
 
 /** The signed-in user, as the dashboard sees it. */

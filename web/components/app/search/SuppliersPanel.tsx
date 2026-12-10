@@ -15,6 +15,7 @@ import { Modal } from "@/components/app/ui/Drawer";
 import { TabPanel, Tabs } from "@/components/app/ui/Segmented";
 import { Button } from "@/components/ui/Button";
 import { useAppSettings } from "@/hooks/useReference";
+import { useImportPartners } from "@/hooks/useImports";
 import {
   useFindSuppliers,
   useKeepSupplier,
@@ -186,7 +187,8 @@ export function SuppliersPanel({
   const [site, setSite] = useState<SupplierSite>("1688");
   const [details, setDetails] = useState<SupplierOffer | null>(null);
   const [importing, setImporting] = useState<SupplierOffer | null>(null);
-  const partner = useAppSettings().data?.importPartner ?? null;
+  const importPartners = useImportPartners();
+  const canImport = (importPartners.data ?? []).length > 0;
   const offers = useSupplierOffers(imageHash);
   const find = useFindSuppliers(searchId, imageHash);
   const keep = useKeepSupplier();
@@ -282,7 +284,7 @@ export function SuppliersPanel({
                       keeping={keep.isPending && keep.variables?.supplierOfferId === offer.id}
                       onDetails={() => setDetails(offer)}
                       onKeep={() => onKeep(offer)}
-                      onImport={partner ? () => setImporting(offer) : undefined}
+                      onImport={canImport ? () => setImporting(offer) : undefined}
                     />
                   </li>
                 ))}
@@ -296,7 +298,7 @@ export function SuppliersPanel({
       <Modal
         open={importing !== null}
         onClose={() => setImporting(null)}
-        title={partner ? t.imports.title(partner.name) : t.imports.button}
+        title={t.imports.title}
         size="lg"
       >
         {importing ? (

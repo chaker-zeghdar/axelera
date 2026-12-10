@@ -1,15 +1,17 @@
-import type { ImportPartner, ImportRequest, ImportStatus, SupplierOffer, Wilaya } from "@/lib/types";
-import { whatsappLink } from "@/lib/whatsapp";
+import type { ImportRequest, ImportStatus, SupplierOffer, Wilaya } from "@/lib/types";
 import { isDemoMode, requireUserId, row, rows, sb } from "./core";
 
 /**
- * "Import with our partner" (option 1): the request is saved here, then sent to the
- * importer on WhatsApp with a ready-made message. The seller updates the status.
+ * "Import with our partner": the seller picks a China supplier offer and an Algerian import
+ * partner; the request is saved here and a chat with the partner starts with a ready-made
+ * message (see lib/data/partners.ts). The seller updates the status.
  */
 
 export interface NewImportRequest {
   offer: SupplierOffer;
   productId: string | null;
+  partnerId: string;
+  partnerName: string;
   quantity: number;
   color: string;
   wilayaId: number | null;
@@ -17,11 +19,12 @@ export interface NewImportRequest {
 }
 
 // Demo mode keeps requests for the tab only.
-const demoRequests: ImportRequest[] = [];
+export const demoRequests: ImportRequest[] = [];
 
 export async function createImportRequest(input: NewImportRequest): Promise<ImportRequest> {
   const values = {
-    partner: "rabah_sourcing",
+    partner: input.partnerName,
+    partner_id: input.partnerId,
     supplier_offer_id: input.offer.id,
     product_id: input.productId,
     title: input.offer.title,
@@ -77,8 +80,7 @@ export async function updateImportRequest(
   rows(await sb().from("import_requests").update(patch).eq("id", id));
 }
 
-/** The WhatsApp message to the importer, in French (their site's language), built from the
- * saved request so it can be sent again later. */
+/** The first chat message to the partner, in French, built from the saved request. */
 export function importMessage(
   req: ImportRequest,
   wilaya: Wilaya | null,
@@ -94,7 +96,9 @@ export function importMessage(
     `Réf. AXELERA : AX-${req.id}`,
     "",
     `Produit : ${req.title ?? "—"}`,
-    req.product_url ? `Lien fournisseur${extra.site ? ` (${extra.site})` : ""} : ${req.product_url}` : null,
+    req.product_url
+      ? `Lien fournisseur${extra.site ? ` (${extra.site})` : ""} : ${req.product_url}`
+      : null,
     req.image_url ? `Photo : ${req.image_url}` : null,
     `Prix indicatif : ${price}${extra.moq ? ` · MOQ ${extra.moq}` : ""}`,
     `Quantité : ${req.quantity}`,
@@ -106,10 +110,4 @@ export function importMessage(
     "Merci de m'envoyer un devis (produit + frais de service + transport).",
   ];
   return lines.filter((l): l is string => l !== null).join("\n");
-}
-
-/** wa.me link with the message, or null when the partner's number is not usable. */
-export function importWhatsappUrl(partner: ImportPartner, message: string): string | null {
-  const base = whatsappLink(partner.whatsapp);
-  return base ? `${base}?text=${encodeURIComponent(message)}` : null;
 }

@@ -1221,11 +1221,166 @@ export type Database = {
           },
         ];
       };
+      import_partners: {
+        Row: {
+          id: string;
+          name: string;
+          city: string | null;
+          wilaya_id: number | null;
+          description: string | null;
+          price_per_kg_da: number;
+          trip_status: string;
+          next_trip_date: string;
+          return_date: string | null;
+          transit_days_min: number | null;
+          transit_days_max: number | null;
+          min_weight_kg: number;
+          services: string[];
+          languages: string[];
+          rating: number | null;
+          orders_done: number;
+          is_demo: boolean;
+          active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          city?: string | null;
+          wilaya_id?: number | null;
+          description?: string | null;
+          price_per_kg_da: number;
+          trip_status: string;
+          next_trip_date: string;
+          return_date?: string | null;
+          transit_days_min?: number | null;
+          transit_days_max?: number | null;
+          min_weight_kg?: number;
+          services?: string[];
+          languages?: string[];
+          rating?: number | null;
+          orders_done?: number;
+          is_demo?: boolean;
+          active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          city?: string | null;
+          wilaya_id?: number | null;
+          description?: string | null;
+          price_per_kg_da?: number;
+          trip_status?: string;
+          next_trip_date?: string;
+          return_date?: string | null;
+          transit_days_min?: number | null;
+          transit_days_max?: number | null;
+          min_weight_kg?: number;
+          services?: string[];
+          languages?: string[];
+          rating?: number | null;
+          orders_done?: number;
+          is_demo?: boolean;
+          active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "import_partners_wilaya_id_fkey";
+            columns: ["wilaya_id"];
+            isOneToOne: false;
+            referencedRelation: "wilayas";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      partner_conversations: {
+        Row: {
+          id: number;
+          user_id: string;
+          partner_id: string;
+          import_request_id: number | null;
+          created_at: string;
+          last_message_at: string;
+        };
+        Insert: {
+          id?: number;
+          user_id?: string;
+          partner_id: string;
+          import_request_id?: number | null;
+          created_at?: string;
+          last_message_at?: string;
+        };
+        Update: {
+          id?: number;
+          user_id?: string;
+          partner_id?: string;
+          import_request_id?: number | null;
+          created_at?: string;
+          last_message_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "partner_conversations_partner_id_fkey";
+            columns: ["partner_id"];
+            isOneToOne: false;
+            referencedRelation: "import_partners";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "partner_conversations_import_request_id_fkey";
+            columns: ["import_request_id"];
+            isOneToOne: false;
+            referencedRelation: "import_requests";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      partner_messages: {
+        Row: {
+          id: number;
+          conversation_id: number;
+          sender: string;
+          body: string;
+          created_at: string;
+          read_at: string | null;
+        };
+        Insert: {
+          id?: number;
+          conversation_id: number;
+          sender: string;
+          body: string;
+          created_at?: string;
+          read_at?: string | null;
+        };
+        Update: {
+          id?: number;
+          conversation_id?: number;
+          sender?: string;
+          body?: string;
+          created_at?: string;
+          read_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "partner_messages_conversation_id_fkey";
+            columns: ["conversation_id"];
+            isOneToOne: false;
+            referencedRelation: "partner_conversations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       import_requests: {
         Row: {
           id: number;
           user_id: string;
           partner: string;
+          partner_id: string | null;
           supplier_offer_id: number | null;
           product_id: string | null;
           title: string | null;
@@ -1245,6 +1400,7 @@ export type Database = {
           id?: number;
           user_id?: string;
           partner?: string;
+          partner_id?: string | null;
           supplier_offer_id?: number | null;
           product_id?: string | null;
           title?: string | null;
@@ -1264,6 +1420,7 @@ export type Database = {
           id?: number;
           user_id?: string;
           partner?: string;
+          partner_id?: string | null;
           supplier_offer_id?: number | null;
           product_id?: string | null;
           title?: string | null;
