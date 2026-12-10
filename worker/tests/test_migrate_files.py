@@ -30,9 +30,10 @@ def test_old_tiktok_record_without_source():
 
 def test_meta_market_goes_into_countries():
     dz = meta_row({"id": "meta_1", "market": "DZ", "countries": [], "created": "2026-05-04", "days": 4})
-    assert dz[7] == ["DZ"] and str(dz[3]) == "2026-05-04" and dz[5] == 4
+    assert dz[7] == ["DZ"] and dz[18] == "DZ" and str(dz[3]) == "2026-05-04" and dz[5] == 4
     world = meta_row({"id": "meta_2", "market": "ALL", "countries": []})
-    assert world[7] is None
+    assert world[7] is None and world[18] == "ALL"
+    assert meta_row({"id": "meta_old"})[18] == "ALL"  # ads indexed before regions existed
 
 
 def test_meta_cards_keep_storage_path():

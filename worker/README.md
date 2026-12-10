@@ -62,9 +62,11 @@ uv run python -m scripts.migrate_files --data /opt/product-finder/data          
 uv run python -m scripts.verify_migration --data /opt/product-finder/data a.jpg b.jpg c.jpg
 ```
 
-Safe to re-run: existing rows are skipped, files already in a bucket are not uploaded again.
+Needs migrations 0001–0004 (0004 adds the ad region: `meta_ad_details.market`, `searches.market`
+and a `market` argument for `match_frames`). Safe to re-run: existing rows are skipped, files already in a bucket are not uploaded again.
 It ends with a table of counts (files vs database). `verify_migration` embeds each photo once
-and checks that `match_frames` returns the same top 10, with the same scores, as the old app.
+and checks that `match_frames` returns the same top 10, with the same scores, as the old app;
+`--source meta --market DZ` checks a filtered search.
 
 ## Local test database
 

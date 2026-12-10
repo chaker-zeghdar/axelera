@@ -35,19 +35,27 @@ def embed(path: Path, key: str, model: str) -> list[float]:
     return [x / n for x in v]
 
 
-def old_top(q, vecs, rows, cols, frames, top_frames=200):
-    scores = ((sum(a * b for a, b in zip(q, vecs[i * cols:(i + 1) * cols])), i) for i in range(rows))
+def old_top(q, vecs, rows, cols, frames, videos, source="all", market=None, top_frames=200):
+    """pf/store.py search(): filters first, then the 200 best frames, best frame per item."""
+    def ok(v):
+        src = v.get("source", "tiktok")
+        if source != "all" and src != source:
+            return False
+        return not (market and src == "meta" and v.get("market", "ALL") != market)
+    keep = [ok(videos[f["video"]]) for f in frames]
+    scores = ((sum(a * b for a, b in zip(q, vecs[i * cols:(i + 1) * cols])), i) for i in range(rows) if keep[i])
     best = {}
     for s, i in heapq.nlargest(top_frames, scores):
         best.setdefault(frames[i]["video"], s)
     return sorted(best.items(), key=lambda kv: -kv[1])[:TOP]
 
 
-async def new_top(dsn, q):
+async def new_top(dsn, q, source="all", market=None):
     import psycopg
     async with await psycopg.AsyncConnection.connect(dsn, prepare_threshold=None) as conn:
-        cur = await conn.execute("select item_id, score from match_frames(%s::extensions.vector, 'all', %s, 300)",
-                                 (vector_literal(q), TOP))
+        cur = await conn.execute(
+            "select item_id, score from match_frames(%s::extensions.vector, %s, %s, 300, %s)",
+            (vector_literal(q), source, TOP, market))
         return [(r[0], float(r[1])) for r in await cur.fetchall()]
 
 
@@ -55,17 +63,21 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", type=Path, default=Path("/opt/product-finder/data"))
     ap.add_argument("--dsn")
+    ap.add_argument("--source", default="all", choices=["all", "tiktok", "meta"])
+    ap.add_argument("--market", help="DZ, ALL… (Meta ads only); default: all regions")
     ap.add_argument("photos", nargs="+", type=Path)
     a = ap.parse_args()
     from app.config import get_settings
     s = get_settings()
     dsn = a.dsn or s.supabase_db_url.get_secret_value()
     frames = json.loads((a.data / "frames.json").read_text())
+    videos = json.loads((a.data / "videos.json").read_text())
     vecs, rows, cols = read_npy(a.data / "vectors.npy")
     all_ok = True
     for photo in a.photos:
         q = embed(photo, s.jina_api_key.get_secret_value(), s.jina_model)
-        old, new = old_top(q, vecs, rows, cols, frames), asyncio.run(new_top(dsn, q))
+        old = old_top(q, vecs, rows, cols, frames, videos, a.source, a.market)
+        new = asyncio.run(new_top(dsn, q, a.source, a.market))
         same = len({k for k, _ in old} & {k for k, _ in new})
         # Rank by rank the scores must match; items with exactly equal scores (the same image
         # in two ads) may swap places.
@@ -73,7 +85,7 @@ def main() -> int:
         first = old[0][0] == new[0][0] or abs(old[0][1] - new[0][1]) < 1e-4
         ok = scores_match and same >= TOP - 1
         all_ok &= ok
-        print(f"{photo.name}: top-{TOP} overlap {same}/{TOP}, same #1: {first}"
+        print(f"[{a.source}/{a.market or 'any'}] {photo.name}: top-{TOP} overlap {same}/{TOP}, same #1: {first}"
               f" (old {old[0][1]:.4f} vs new {new[0][1]:.4f}) {'OK' if ok else 'DIFFERENT'}")
         if not ok:
             for (oi, os_), (ni, ns) in zip(old, new):

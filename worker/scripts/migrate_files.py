@@ -5,7 +5,8 @@
 Idempotent: rows that already exist are skipped (on conflict do nothing; frames and ad_media
 are only written for items that have none yet), uploads skip files already in the bucket.
 
-  videos.json            → items + tiktok_details / meta_ad_details (raw = the full record)
+  videos.json            → items + tiktok_details / meta_ad_details (raw = the full record;
+                           market DZ/ALL → meta_ad_details.market, needs migration 0004)
   media/*                → bucket ad-media      → ad_media.stored_path
   thumbs/*               → bucket thumbs        → frames.thumb_path
   frames.json+vectors.npy→ frames (row i of vectors.npy = frame i)
@@ -140,6 +141,7 @@ def meta_row(v: dict) -> tuple:
         v.get("title") or None, v.get("caption") or None, v.get("linkDescription") or None,
         v.get("link"), v.get("format"), v.get("pageUrl"), _int(v.get("pageLikes")),
         v.get("pageAvatar"), json.dumps(cards, ensure_ascii=False) if cards else None,
+        market or "ALL",
     )
 
 
@@ -233,8 +235,10 @@ SQL = {
                  values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) on conflict (item_id) do nothing""",
     "meta": """insert into meta_ad_details (item_id, ad_archive_id, is_active, start_date, end_date,
                days_running, platforms, countries, cta, title, caption, link_description, landing_url,
-               display_format, page_url, page_likes, page_avatar, cards)
-               values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) on conflict do nothing""",
+               display_format, page_url, page_likes, page_avatar, cards, market)
+               values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+               on conflict (item_id) do update set market = excluded.market
+               where meta_ad_details.market is null""",
     "media": """insert into ad_media (item_id, kind, original_url, stored_path, bytes, position)
                 values (%s,%s,%s,%s,%s,%s)""",
     "frames": """insert into frames (item_id, t_seconds, thumb_path, embedding) values (%s,%s,%s,%s)""",
