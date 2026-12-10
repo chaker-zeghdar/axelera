@@ -9,10 +9,7 @@ import { SpendBar } from "@/components/app/SpendBar";
 import { useMonthlySpend } from "@/hooks/useSpend";
 import { useViewer } from "@/hooks/useViewer";
 import { cn } from "@/lib/cn";
-import { LanguageSwitch } from "./LanguageSwitch";
 import { activeNavKey, NAV_ITEMS } from "./navItems";
-import { ProfileChip } from "./ProfileChip";
-import { SignOutButton } from "./SignOutButton";
 
 export const SIDEBAR_WIDTH = { expanded: 264, collapsed: 84 } as const;
 
@@ -70,22 +67,14 @@ export function NavList({
   );
 }
 
-/** Profile, language and monthly spend: the bottom of the sidebar and of the mobile sheet. */
+/**
+ * Bottom of the sidebar and of the mobile sheet. Language, profile and sign-out moved to
+ * the top bar; the spend bar stays until the AI-operations meter replaces it.
+ */
 export function SidebarFooter({ collapsed = false }: { collapsed?: boolean }) {
-  const { data: viewer } = useViewer();
   const { data: spend } = useMonthlySpend();
-  return (
-    <div className="flex flex-col gap-4">
-      {!collapsed ? (
-        <>
-          {spend ? <SpendBar spentUsd={spend.spentUsd} budgetUsd={spend.budgetUsd} onDark /> : null}
-          <LanguageSwitch onDark />
-        </>
-      ) : null}
-      <ProfileChip viewer={viewer} collapsed={collapsed} />
-      <SignOutButton collapsed={collapsed} />
-    </div>
-  );
+  if (collapsed || !spend) return null;
+  return <SpendBar spentUsd={spend.spentUsd} budgetUsd={spend.budgetUsd} onDark />;
 }
 
 /** Desktop sidebar (lg and up): navy, collapsible to icons, pinned to the start side. */

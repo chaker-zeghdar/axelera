@@ -51,6 +51,7 @@ export const fr = {
     openSearch: "Ouvrir la recherche",
     wilaya: "Wilaya",
     wilayaHint: "Appliquée aux scores partout",
+    breadcrumb: "Fil d'Ariane",
   },
   wilayaSelect: {
     placeholder: "Choisir une wilaya",
@@ -85,10 +86,17 @@ export const fr = {
     plan: { beta: "Bêta", free: "Gratuit", pro: "Pro", business: "Business" },
     admin: "Admin",
     signOut: "Se déconnecter",
+    menu: "Menu du compte",
+    betaBadge: "Bêta · fonctions Pro offertes",
+    settings: "Paramètres",
+    usage: "Consommation",
   },
   language: {
     label: "Langue",
     names: { fr: "FR", ar: "عربي", en: "EN" },
+    menu: "Changer de langue",
+    /** Short codes on the top-bar button. */
+    codes: { fr: "FR", ar: "ع", en: "EN" },
     full: { fr: "Français", ar: "العربية", en: "English" },
   },
   states: {

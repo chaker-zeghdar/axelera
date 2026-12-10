@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import { useLocale } from "@/components/app/providers/LocaleProvider";
 import { resetDemoDb } from "@/lib/demo/store";
 import { isDemoMode } from "@/lib/env";
+import { BreadcrumbProvider } from "./Breadcrumb";
 import { MobileNav } from "./MobileNav";
 import { Sidebar, SIDEBAR_WIDTH } from "./Sidebar";
 import { TopBar } from "./TopBar";
@@ -87,14 +88,16 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className="transition-[padding] duration-300 ease-brand lg:ps-[var(--sidebar-w)]">
         <DemoBanner />
-        <TopBar onOpenMenu={() => setMenuOpen(true)} />
-        <main
-          id="app-main"
-          tabIndex={-1}
-          className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8"
-        >
-          {children}
-        </main>
+        <BreadcrumbProvider>
+          <TopBar onOpenMenu={() => setMenuOpen(true)} />
+          <main
+            id="app-main"
+            tabIndex={-1}
+            className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8"
+          >
+            {children}
+          </main>
+        </BreadcrumbProvider>
       </div>
     </div>
   );

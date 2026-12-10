@@ -54,6 +54,7 @@ export const ar: Messages = {
     openSearch: "فتح البحث",
     wilaya: "الولاية",
     wilayaHint: "تُطبَّق على النتائج في كل مكان",
+    breadcrumb: "مسار التنقل",
   },
   // TODO: native review
   wilayaSelect: {
@@ -91,10 +92,18 @@ export const ar: Messages = {
     plan: { beta: "تجريبي", free: "مجاني", pro: "احترافي", business: "أعمال" },
     admin: "مسؤول",
     signOut: "تسجيل الخروج",
+    // TODO: native review
+    menu: "قائمة الحساب",
+    betaBadge: "تجريبي · ميزات Pro مجانية",
+    settings: "الإعدادات",
+    usage: "الاستهلاك",
   },
   language: {
     label: "اللغة", // TODO: native review
     names: { fr: "FR", ar: "عربي", en: "EN" },
+    menu: "تغيير اللغة",
+    /** Short codes on the top-bar button. */
+    codes: { fr: "FR", ar: "ع", en: "EN" },
     full: { fr: "Français", ar: "العربية", en: "English" },
   },
   // TODO: native review

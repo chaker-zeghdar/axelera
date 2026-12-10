@@ -1,15 +1,11 @@
 "use client";
 
-import { useQueryClient } from "@tanstack/react-query";
 import { LogOut } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { toast } from "sonner";
 import { useLocale } from "@/components/app/providers/LocaleProvider";
 import { cn } from "@/lib/cn";
-import { signOut } from "@/lib/data/session";
+import { useSignOut } from "./useSignOut";
 
-/** Signs out, drops every cached query, and goes to the sign-in page. */
+/** Sign-out button (Settings → Account). The top bar's profile menu has its own item. */
 export function SignOutButton({
   collapsed = false,
   onLight = false,
@@ -19,27 +15,12 @@ export function SignOutButton({
   onLight?: boolean;
 }) {
   const { t } = useLocale();
-  const router = useRouter();
-  const client = useQueryClient();
-  const [pending, setPending] = useState(false);
-
-  const onClick = async () => {
-    setPending(true);
-    try {
-      await signOut();
-      client.clear();
-      router.replace("/login");
-      router.refresh();
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : t.auth.errors.unknown);
-      setPending(false);
-    }
-  };
+  const { pending, run } = useSignOut();
 
   return (
     <button
       type="button"
-      onClick={onClick}
+      onClick={() => void run()}
       disabled={pending}
       aria-label={collapsed ? t.profile.signOut : undefined}
       title={collapsed ? t.profile.signOut : undefined}

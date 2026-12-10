@@ -199,7 +199,7 @@ function UsageCard({ userId }: { userId: string }) {
   const byProvider = sumCosts(month.data ?? [], "provider");
 
   return (
-    <section aria-labelledby="usage-title" className={CARD}>
+    <section id="usage" aria-labelledby="usage-title" className={cn(CARD, "scroll-mt-28")}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h2 id="usage-title" className="text-xl font-bold text-navy">
           {u.title}

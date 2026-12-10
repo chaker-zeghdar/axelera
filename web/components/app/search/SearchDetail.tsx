@@ -32,6 +32,7 @@ import { SearchHistory } from "./SearchHistory";
 import { StoresPanel } from "./StoresPanel";
 import { SuppliersPanel } from "./SuppliersPanel";
 import { stepForStatus, useSearchSteps } from "./useSearchSteps";
+import { useBreadcrumb } from "@/components/app/shell/Breadcrumb";
 
 type Tab = "matches" | "stores" | "suppliers";
 
@@ -118,6 +119,7 @@ export function SearchDetail({ id }: { id: number }) {
   const retry = useRetrySearch(id);
   const threshold = useAppSettings().data?.likelyMatchThreshold ?? 0.6;
   const viewer = useViewer();
+  useBreadcrumb(search.data ? formatDateTime(search.data.created_at, localeTag) : undefined);
   const [tab, setTab] = useState<Tab>("matches");
   const [open, setOpen] = useState<SearchResultWithCreative | null>(null);
   const [saving, setSaving] = useState(false);

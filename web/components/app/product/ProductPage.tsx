@@ -22,6 +22,7 @@ import { SectionNav } from "./SectionNav";
 import { StoresSection } from "./StoresSection";
 import { SuppliersSection } from "./SuppliersSection";
 import { WilayaSection } from "./WilayaSection";
+import { useBreadcrumb } from "@/components/app/shell/Breadcrumb";
 
 /** The product page (prompt §5.5): header, sticky section nav, then the 8 sections. */
 export function ProductPage() {
@@ -32,6 +33,7 @@ export function ProductPage() {
   const [picked, setPicked] = useState<{ id: number | null } | null>(null);
   const wilayaId = picked ? picked.id : global.wilayaId;
   const product = useProduct(id, wilayaId, global.ready);
+  useBreadcrumb(product.data?.name);
 
   const selectWilaya = (next: number | null) => {
     setPicked({ id: next });

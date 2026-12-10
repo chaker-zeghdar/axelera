@@ -49,6 +49,7 @@ export const en: Messages = {
     openSearch: "Open search",
     wilaya: "Wilaya",
     wilayaHint: "Applies to scores everywhere",
+    breadcrumb: "Breadcrumb",
   },
   wilayaSelect: {
     placeholder: "Choose a wilaya",
@@ -82,10 +83,17 @@ export const en: Messages = {
     plan: { beta: "Beta", free: "Free", pro: "Pro", business: "Business" },
     admin: "Admin",
     signOut: "Sign out",
+    menu: "Account menu",
+    betaBadge: "Beta · Pro features free",
+    settings: "Settings",
+    usage: "Usage",
   },
   language: {
     label: "Language",
     names: { fr: "FR", ar: "عربي", en: "EN" },
+    menu: "Change language",
+    /** Short codes on the top-bar button. */
+    codes: { fr: "FR", ar: "ع", en: "EN" },
     full: { fr: "Français", ar: "العربية", en: "English" },
   },
   states: {
