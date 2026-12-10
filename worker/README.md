@@ -15,7 +15,7 @@ It wraps the Product Finder code (scraping, embedding, parsing); only where the 
 | 4 | `/products/from-search`, `/ad-kit` | – |
 | 5 | Winning score, `/scores/refresh`, alerts, scheduler | – |
 | 6 | `/index-jobs` | – |
-| 7 | Deploy | – |
+| 7    | Deploy                                                                               | ✅ (VPS, systemd) |
 
 ## Setup
 
@@ -97,3 +97,34 @@ A supplier site that fails is skipped and not billed; the others are still retur
 Tests: `tests/integration/` runs every route against the local test database (real migrations,
 fake providers). `scripts/e2e_live.py` is the live check (creates and deletes a test user;
 costs about $0.05).
+
+## Production (VPS 172.239.6.118, since 2026-12-10)
+
+Both apps run on the VPS as systemd services under the `axelera` user; Caddy (already on the
+machine) serves the dashboard with HTTPS. The worker is **not public**: only the dashboard,
+on the same machine, calls it.
+
+| Part | Where | Service |
+|---|---|---|
+| Dashboard (Next.js) | `/opt/axelera-web`, `127.0.0.1:3000` → https://axelera.online | `axelera-web` |
+| Worker (FastAPI) | `/opt/axelera-worker`, `127.0.0.1:8000` | `axelera-worker` |
+| Caddy | `/etc/caddy/Caddyfile` (www and sslip.io redirect to axelera.online) | `caddy` |
+
+Env files (chmod 600, never committed): `/opt/axelera-worker/.env` and
+`/opt/axelera-web/.env.production.local` (`WORKER_URL=http://127.0.0.1:8000`, the same
+`WORKER_SHARED_SECRET`, `NEXT_PUBLIC_DEMO_MODE=false`, `SITE_URL=https://axelera.online`).
+
+Update from a checkout:
+
+```bash
+# worker
+rsync -az --exclude .venv --exclude .env --exclude __pycache__ worker/ root@VPS:/opt/axelera-worker/
+ssh root@VPS 'cd /opt/axelera-worker && ~/.local/bin/uv sync --no-dev && chown -R axelera: . && systemctl restart axelera-worker'
+# dashboard (NEXT_PUBLIC_* are baked in at build time)
+rsync -az --delete --exclude node_modules --exclude .next --exclude '.env*.local' web/ root@VPS:/opt/axelera-web/
+ssh root@VPS 'cd /opt/axelera-web && PATH=/opt/node/bin:$PATH npm ci && NODE_OPTIONS=--max-old-space-size=1536 npm run build && chown -R axelera: . && systemctl restart axelera-web'
+journalctl -u axelera-worker -f     # logs
+```
+
+The old Product Finder (`/opt/product-finder`, service `product-finder`) is stopped and
+disabled; its files stay on disk as a backup.
