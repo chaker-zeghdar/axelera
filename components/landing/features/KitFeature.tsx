@@ -68,7 +68,7 @@ export function KitFeature({
         <ArrowDown aria-hidden className="mx-auto size-4 text-navy/25" />
         <div className="rounded-tile bg-soft-white p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-[12px] font-bold text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-deep px-3 py-1 text-[12px] font-bold text-white">
               <Sparkles aria-hidden className="size-3.5" />
               {content.detected}: {content.product}
             </span>

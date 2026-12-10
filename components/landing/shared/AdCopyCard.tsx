@@ -128,7 +128,7 @@ export function AdCopyCard({
                 <motion.span
                   layoutId={`${baseId}-pill`}
                   aria-hidden="true"
-                  className="absolute inset-0 rounded-full bg-primary"
+                  className="absolute inset-0 rounded-full bg-deep"
                   transition={{ duration: 0.35, ease: easeBrand }}
                 />
               )}

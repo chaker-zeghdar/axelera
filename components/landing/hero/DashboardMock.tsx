@@ -61,7 +61,7 @@ export function DashboardMock({
                   key={item}
                   className={cn(
                     "flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-bold",
-                    i === 0 ? "bg-primary text-white" : "text-white/65",
+                    i === 0 ? "bg-deep text-white" : "text-white/65",
                   )}
                 >
                   <Icon className="size-4" aria-hidden />

@@ -39,7 +39,7 @@ function ChipGroup({
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-[13px] font-bold transition-colors duration-300",
               i === selected
-                ? "border-primary bg-primary text-white shadow-[0_10px_20px_-12px_rgba(8,127,209,.9)]"
+                ? "border-deep bg-deep text-white shadow-[0_10px_20px_-12px_rgba(8,127,209,.9)]"
                 : "border-navy/10 bg-white text-navy/70 hover:border-primary/40 hover:text-navy",
             )}
           >
@@ -95,7 +95,7 @@ function RankUI({
             <span
               className={cn(
                 "rounded-full px-2.5 py-1 text-[13px] font-bold",
-                i === 0 ? "bg-primary text-white" : "bg-white text-navy",
+                i === 0 ? "bg-deep text-white" : "bg-white text-navy",
               )}
             >
               {row.score}
@@ -213,7 +213,7 @@ export function HowItWorks({
                     </span>
                     <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
                       <div>
-                        <span className="label-caps inline-flex rounded-full bg-primary px-3 py-1 text-white">
+                        <span className="label-caps inline-flex rounded-full bg-deep px-3 py-1 text-white">
                           {content.stepLabel} {number}
                         </span>
                         <h3 className="mt-4 text-2xl text-navy sm:text-[1.75rem]">{step.title}</h3>

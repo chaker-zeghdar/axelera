@@ -7,7 +7,7 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const variants: Record<ButtonVariant, string> = {
   navy: "bg-navy text-white hover:bg-deep shadow-[0_14px_30px_-14px_rgba(16,27,115,.7)]",
-  primary: "bg-primary text-white hover:bg-deep shadow-[0_14px_30px_-14px_rgba(8,127,209,.8)]",
+  primary: "bg-deep text-white hover:bg-navy shadow-[0_14px_30px_-14px_rgba(8,127,209,.8)]",
   white: "bg-white text-navy hover:bg-light shadow-[0_18px_40px_-18px_rgba(16,27,115,.6)]",
   glass: "glass-dark text-white hover:bg-white/25",
   soft: "bg-light text-navy hover:bg-white",

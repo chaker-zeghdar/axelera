@@ -95,7 +95,7 @@ export function Comparison({ content }: { content: ComparisonContent }) {
                       scope="col"
                       className={cn(
                         "px-3 py-4 text-center text-[14px] font-bold",
-                        i === 0 ? "rounded-t-tile bg-primary text-white" : "text-navy/70",
+                        i === 0 ? "rounded-t-tile bg-deep text-white" : "text-navy/70",
                       )}
                     >
                       {i === 0 ? (
@@ -131,7 +131,7 @@ export function Comparison({ content }: { content: ComparisonContent }) {
                             "px-3 py-4 text-center",
                             i === 0
                               ? cn(
-                                  "bg-primary",
+                                  "bg-deep",
                                   last && "rounded-b-tile",
                                   !last && "border-b border-white/15",
                                 )

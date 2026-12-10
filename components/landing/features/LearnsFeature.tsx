@@ -40,7 +40,7 @@ export function LearnsFeature({
             <button
               type="button"
               onClick={() => record("delivered")}
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-white transition-colors hover:bg-deep"
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-deep px-4 text-sm font-bold text-white transition-colors hover:bg-navy"
             >
               <Check aria-hidden className="size-4" />
               {content.delivered}
