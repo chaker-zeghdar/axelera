@@ -10,7 +10,7 @@ It wraps the Product Finder code (scraping, embedding, parsing); only where the 
 | Step | What | State |
 |---|---|---|
 | 1 | Skeleton: config, db pool, auth, budget, rate limit, error format, `/health`, Docker | ✅ |
-| 2 | `scripts/migrate_files.py` (VPS files → Supabase) | – |
+| 2    | `scripts/migrate_files.py` (VPS files → Supabase)                                    | ✅ (tested locally) |
 | 3 | `/search`, `/stores`, `/suppliers`, `/supplier-details` | – |
 | 4 | `/products/from-search`, `/ad-kit` | – |
 | 5 | Winning score, `/scores/refresh`, alerts, scheduler | – |
@@ -53,3 +53,26 @@ Point a DNS A record for `$WORKER_DOMAIN` (e.g. `worker.axelera.online`) at the 
 1. Generate one: `openssl rand -hex 32`.
 2. Set it as `WORKER_SHARED_SECRET` in the worker's `.env` **and** in the Next.js app's env.
 3. `docker compose up -d worker`, then redeploy the Next.js app. Requests fail with `401` in between.
+
+## Migrate the Product Finder files (step 2)
+
+```bash
+uv run python -m scripts.migrate_files --data /opt/product-finder/data --dry-run   # check only
+uv run python -m scripts.migrate_files --data /opt/product-finder/data             # DB + Storage
+uv run python -m scripts.verify_migration --data /opt/product-finder/data a.jpg b.jpg c.jpg
+```
+
+Safe to re-run: existing rows are skipped, files already in a bucket are not uploaded again.
+It ends with a table of counts (files vs database). `verify_migration` embeds each photo once
+and checks that `match_frames` returns the same top 10, with the same scores, as the old app.
+
+## Local test database
+
+`tests/sql/supabase_stub.sql` stands in for Supabase's `auth`, `storage`, roles and Realtime so
+the real migrations run on a plain `pgvector/pgvector:pg16` container:
+
+```bash
+docker run -d --name axl-pg -e POSTGRES_PASSWORD=pw -p 55432:5432 pgvector/pgvector:pg16
+for f in worker/tests/sql/supabase_stub.sql supabase/migrations/*.sql; do
+  docker exec -i axl-pg psql -q -v ON_ERROR_STOP=1 -U postgres < $f; done
+```
