@@ -18,8 +18,8 @@ SECRET = "test-secret"
 ALICE, BOB, ADMIN = "11111111-1111-1111-1111-111111111111", "22222222-2222-2222-2222-222222222222", "33333333-3333-3333-3333-333333333333"
 TOKENS = {"tok-alice": ALICE, "tok-bob": BOB, "tok-admin": ADMIN}
 PROFILES = {
-    ALICE: {"id": ALICE, "role": "seller", "plan": "free", "monthly_budget_usd": 2.0},
-    BOB: {"id": BOB, "role": "seller", "plan": "free", "monthly_budget_usd": 2.0},
+    ALICE: {"id": ALICE, "role": "user", "plan": "beta", "monthly_budget_usd": 2.0},
+    BOB: {"id": BOB, "role": "user", "plan": "beta", "monthly_budget_usd": 2.0},
     ADMIN: {"id": ADMIN, "role": "admin", "plan": "pro", "monthly_budget_usd": 50.0},
 }
 SEARCHES = {1: ALICE, 2: BOB}  # search_id -> owner
