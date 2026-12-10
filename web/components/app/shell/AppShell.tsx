@@ -20,20 +20,34 @@ import { TopBar } from "./TopBar";
 
 const COLLAPSE_KEY = "axl-sidebar-collapsed";
 
+/** localStorage can throw (private mode, blocked storage): then the choice just isn't kept. */
+function readCollapsed(): boolean {
+  try {
+    return window.localStorage.getItem(COLLAPSE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 function useCollapsed(): [boolean, () => void] {
+  // Fallback for when storage is unavailable, so the toggle still works this session.
+  const [memory, setMemory] = useState<boolean | null>(null);
   const subscribe = useCallback((cb: () => void) => {
     window.addEventListener("storage", cb);
     return () => window.removeEventListener("storage", cb);
   }, []);
-  const collapsed = useSyncExternalStore(
-    subscribe,
-    () => window.localStorage.getItem(COLLAPSE_KEY) === "1",
-    () => false,
-  );
+  const stored = useSyncExternalStore(subscribe, readCollapsed, () => false);
+  const collapsed = memory ?? stored;
   const toggle = useCallback(() => {
-    window.localStorage.setItem(COLLAPSE_KEY, collapsed ? "0" : "1");
-    // `storage` only fires in other tabs: notify this one ourselves.
-    window.dispatchEvent(new StorageEvent("storage", { key: COLLAPSE_KEY }));
+    const next = !collapsed;
+    try {
+      window.localStorage.setItem(COLLAPSE_KEY, next ? "1" : "0");
+      setMemory(null);
+      // `storage` only fires in other tabs: notify this one ourselves.
+      window.dispatchEvent(new StorageEvent("storage", { key: COLLAPSE_KEY }));
+    } catch {
+      setMemory(next);
+    }
   }, [collapsed]);
   return [collapsed, toggle];
 }

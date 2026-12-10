@@ -44,6 +44,13 @@ export const ar: Messages = {
     expand: "توسيع القائمة",
     openMenu: "فتح القائمة",
     skip: "انتقل إلى المحتوى",
+    // TODO: native review
+    groups: { discover: "اكتشف", sell: "بِع", account: "الحساب" },
+    beta: {
+      badge: "تجريبي",
+      text: "أنت في المرحلة التجريبية: ميزات Pro مجانية.",
+      link: "عرض الأسعار",
+    },
   },
   // TODO: native review
   topbar: {

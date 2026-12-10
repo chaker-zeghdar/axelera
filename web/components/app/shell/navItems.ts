@@ -25,23 +25,28 @@ export type NavKey = keyof Pick<
   | "admin"
 >;
 
+export type NavGroup = "discover" | "sell" | "account";
+
 export interface NavItem {
   key: NavKey;
   href: string;
   icon: LucideIcon;
+  group: NavGroup;
   adminOnly?: boolean;
 }
 
+export const NAV_GROUPS: readonly NavGroup[] = ["discover", "sell", "account"];
+
 export const NAV_ITEMS: NavItem[] = [
-  { key: "overview", href: "/app", icon: LayoutDashboard },
-  { key: "search", href: "/app/search", icon: ScanSearch },
-  { key: "products", href: "/app/products", icon: Trophy },
-  { key: "results", href: "/app/results", icon: ClipboardCheck },
-  { key: "watchlist", href: "/app/watchlist", icon: Star },
-  { key: "suppliers", href: "/app/suppliers", icon: Store },
-  { key: "partners", href: "/app/partners", icon: Handshake },
-  { key: "settings", href: "/app/settings", icon: Settings },
-  { key: "admin", href: "/app/admin", icon: ShieldCheck, adminOnly: true },
+  { key: "overview", href: "/app", icon: LayoutDashboard, group: "discover" },
+  { key: "search", href: "/app/search", icon: ScanSearch, group: "discover" },
+  { key: "products", href: "/app/products", icon: Trophy, group: "discover" },
+  { key: "results", href: "/app/results", icon: ClipboardCheck, group: "sell" },
+  { key: "watchlist", href: "/app/watchlist", icon: Star, group: "sell" },
+  { key: "suppliers", href: "/app/suppliers", icon: Store, group: "sell" },
+  { key: "partners", href: "/app/partners", icon: Handshake, group: "sell" },
+  { key: "settings", href: "/app/settings", icon: Settings, group: "account" },
+  { key: "admin", href: "/app/admin", icon: ShieldCheck, group: "account", adminOnly: true },
 ];
 
 /** The nav item a path belongs to (longest matching prefix; /app only matches exactly). */

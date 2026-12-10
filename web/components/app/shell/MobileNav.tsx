@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { useLocale } from "@/components/app/providers/LocaleProvider";
-import { NavList, SidebarFooter } from "./Sidebar";
+import { BetaCard, NavList } from "./Sidebar";
 
 /**
  * Mobile navigation (below lg): a bottom sheet in a native <dialog>, which gives us the
@@ -50,7 +50,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
           <NavList onNavigate={onClose} />
         </nav>
         <div className="mt-6 border-t border-white/10 pt-5">
-          <SidebarFooter />
+          <BetaCard />
         </div>
       </div>
     </dialog>

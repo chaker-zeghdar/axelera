@@ -40,6 +40,12 @@ export const en: Messages = {
     expand: "Expand menu",
     openMenu: "Open menu",
     skip: "Skip to content",
+    groups: { discover: "Discover", sell: "Sell", account: "Account" },
+    beta: {
+      badge: "Beta",
+      text: "You're in the beta: Pro features are free.",
+      link: "See pricing",
+    },
   },
   topbar: {
     searchLabel: "Search products",

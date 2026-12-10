@@ -42,6 +42,12 @@ export const fr = {
     expand: "Agrandir le menu",
     openMenu: "Ouvrir le menu",
     skip: "Aller au contenu",
+    groups: { discover: "Découvrir", sell: "Vendre", account: "Compte" },
+    beta: {
+      badge: "Bêta",
+      text: "Vous êtes dans la bêta : les fonctions Pro sont offertes.",
+      link: "Voir les tarifs",
+    },
   },
   topbar: {
     searchLabel: "Rechercher un produit",
