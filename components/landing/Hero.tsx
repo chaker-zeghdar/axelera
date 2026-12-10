@@ -192,7 +192,7 @@ export function Hero({ content }: { content: HeroContent }) {
         <motion.div
           className="relative mx-auto mt-14 max-w-[1080px] sm:mt-16 lg:mt-14"
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: 80, filter: "blur(14px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
           transition={{ duration: 1.1, delay: STAGE_DELAY, ease: easeBrand }}
         >
           <div style={{ perspective: TILT_PERSPECTIVE }}>

@@ -67,7 +67,7 @@ export function LearnsFeature({
                   className={cn(
                     "rounded-full px-2.5 py-1 text-[11px] font-bold",
                     entry.outcome === "delivered"
-                      ? "bg-light text-primary"
+                      ? "bg-light text-deep"
                       : "bg-amber-50 text-amber-800",
                   )}
                 >
@@ -79,7 +79,7 @@ export function LearnsFeature({
         </div>
         <div className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-soft sm:flex-col sm:items-end">
           <div className="text-end">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-navy/55">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-navy/70">
               {content.scoreLabel}
             </p>
             <p className="text-3xl font-bold tabular-nums text-navy" aria-live="polite">

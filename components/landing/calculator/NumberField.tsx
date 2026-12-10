@@ -38,7 +38,7 @@ export function NumberField({ field, value, onChange, note }: NumberFieldProps) 
             {field.label}
           </label>
           {note && (
-            <p id={noteId} className="text-[12px] text-primary">
+            <p id={noteId} className="text-[12px] text-deep">
               {note}
             </p>
           )}
@@ -57,7 +57,7 @@ export function NumberField({ field, value, onChange, note }: NumberFieldProps) 
             }}
             className="w-20 bg-transparent px-3 text-end text-[15px] font-bold tabular-nums text-navy outline-none"
           />
-          <span className="text-[12px] font-bold text-navy/50">{field.unit}</span>
+          <span className="text-[12px] font-bold text-navy/70">{field.unit}</span>
         </div>
       </div>
       <input

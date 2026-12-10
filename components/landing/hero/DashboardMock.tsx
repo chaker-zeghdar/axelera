@@ -84,7 +84,7 @@ export function DashboardMock({
         {/* Main */}
         <div className="bg-soft-white p-4 sm:p-5 lg:p-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 flex-1 items-center gap-2 rounded-full border border-navy/[0.06] bg-white px-3.5 text-[12px] text-navy/45">
+            <div className="flex h-9 flex-1 items-center gap-2 rounded-full border border-navy/[0.06] bg-white px-3.5 text-[12px] text-navy/70">
               <Search className="size-3.5" aria-hidden />
               <span className="truncate">{content.search}</span>
             </div>
@@ -99,7 +99,7 @@ export function DashboardMock({
               <p className="text-[17px] font-bold leading-tight text-navy sm:text-lg">
                 {content.heading}
               </p>
-              <p className="mt-1 text-[12px] text-navy/55">{content.subheading}</p>
+              <p className="mt-1 text-[12px] text-navy/70">{content.subheading}</p>
             </div>
             <div className="hidden gap-1.5 sm:flex">
               {content.filters.map((f, i) => (
@@ -107,7 +107,7 @@ export function DashboardMock({
                   key={f}
                   className={cn(
                     "rounded-full px-3 py-1.5 text-[11px] font-bold",
-                    i === 0 ? "bg-navy text-white" : "bg-white text-navy/60",
+                    i === 0 ? "bg-navy text-white" : "bg-white text-navy/70",
                   )}
                 >
                   {f}
@@ -119,7 +119,7 @@ export function DashboardMock({
           <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_250px]">
             {/* Ranked products */}
             <div className="rounded-tile bg-white p-2 sm:p-3">
-              <div className="hidden grid-cols-[1fr_130px_70px_100px] gap-3 whitespace-nowrap px-2 pb-2 text-[10px] font-bold uppercase tracking-[0.12em] text-navy/40 lg:grid">
+              <div className="hidden grid-cols-[1fr_130px_70px_100px] gap-3 whitespace-nowrap px-2 pb-2 text-[10px] font-bold uppercase tracking-[0.12em] text-navy/70 lg:grid">
                 <span>{content.columns.product}</span>
                 <span>{content.columns.score}</span>
                 <span>{content.columns.delivered}</span>
@@ -140,7 +140,7 @@ export function DashboardMock({
                       </span>
                       <div className="min-w-0">
                         <p className="truncate text-[13px] font-bold text-navy">{row.name}</p>
-                        <p className="truncate text-[11px] text-navy/50">{row.category}</p>
+                        <p className="truncate text-[11px] text-navy/70">{row.category}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -160,7 +160,7 @@ export function DashboardMock({
                     <span className="hidden text-[13px] font-bold text-navy/70 lg:block">
                       {row.deliveredRate}%
                     </span>
-                    <span className="hidden text-end text-[13px] font-bold text-primary lg:block">
+                    <span className="hidden text-end text-[13px] font-bold text-deep lg:block">
                       {formatDa(row.profitDa)}
                     </span>
                   </li>
@@ -192,7 +192,7 @@ export function DashboardMock({
                       animate={{ scaleY: 1 }}
                       transition={{ duration: 0.9, delay: delay + 0.3 + 0.07 * i, ease: easeBrand }}
                     />
-                    <span className="text-[10px] font-bold text-navy/40">
+                    <span className="text-[10px] font-bold text-navy/70">
                       {content.chartDays[i]}
                     </span>
                   </div>

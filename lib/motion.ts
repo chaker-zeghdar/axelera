@@ -5,7 +5,11 @@ export const easeBrand = [0.22, 1, 0.36, 1] as const;
 
 export const transitionBrand: Transition = { duration: 0.7, ease: easeBrand };
 
-/** Headings and cards arrive from a soft blur. Pass a delay (s) via `custom`. */
+/**
+ * Headings and cards arrive from a soft blur. Pass a delay (s) via `custom`.
+ * The filter is removed once the reveal ends: a leftover `blur(0px)` keeps descendant
+ * animations off the compositor and makes Chrome re-layerize the page every frame.
+ */
 export const blurIn: Variants = {
   hidden: { opacity: 0, y: 24, filter: "blur(12px)" },
   visible: (delay: number = 0) => ({
@@ -13,6 +17,7 @@ export const blurIn: Variants = {
     y: 0,
     filter: "blur(0px)",
     transition: { ...transitionBrand, delay },
+    transitionEnd: { filter: "none" },
   }),
 };
 

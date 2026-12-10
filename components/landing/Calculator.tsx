@@ -129,7 +129,7 @@ export function Calculator({ content }: { content: CalculatorContent }) {
                   </select>
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-navy/50"
+                    className="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-navy/70"
                   >
                     ▾
                   </span>
@@ -203,7 +203,12 @@ export function Calculator({ content }: { content: CalculatorContent }) {
                 <motion.p
                   key={verdict}
                   initial={{ opacity: 0, y: 8, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    filter: "blur(0px)",
+                    transitionEnd: { filter: "none" },
+                  }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.35, ease: easeBrand }}
                   className={cn(

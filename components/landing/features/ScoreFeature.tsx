@@ -24,7 +24,7 @@ export function ScoreFeature({
           </span>
           <div>
             <p className="font-bold text-navy">{content.product}</p>
-            <p className="text-[13px] text-navy/55">{content.meta}</p>
+            <p className="text-[13px] text-navy/70">{content.meta}</p>
             <div className="mt-2">
               <IllustrativeTag label={illustrative} />
             </div>

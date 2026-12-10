@@ -1,8 +1,8 @@
 "use client";
 
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
-import { motion, useScroll, useTransform } from "motion/react";
-import type { CSSProperties, ReactNode } from "react";
+import { motion, useInView, useScroll, useTransform } from "motion/react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import { blurIn } from "@/lib/motion";
 
 interface FloatingProps {
@@ -24,7 +24,8 @@ interface FloatingProps {
 /**
  * Wraps a decorative element with three layers of motion:
  * blur-in entrance → scroll parallax → idle float.
- * Reduced motion: static, fade only.
+ * Reduced motion: static, fade only. The idle float runs only while on screen:
+ * an endless loop off screen costs main-thread frames for nothing.
  */
 export function Floating({
   children,
@@ -38,12 +39,15 @@ export function Floating({
   rotate = 0,
 }: FloatingProps) {
   const reduce = useReducedMotionSafe();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { margin: "120px" });
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 1000], [0, reduce ? 0 : depth]);
   const r = useTransform(scrollY, [0, 1000], [rotate, reduce ? rotate : rotate + drift]);
 
   return (
     <motion.div
+      ref={ref}
       className={className}
       style={{ ...style, y, rotate: r }}
       variants={blurIn}
@@ -52,8 +56,12 @@ export function Floating({
       animate="visible"
     >
       <motion.div
-        animate={reduce ? undefined : { y: [0, -bob, 0] }}
-        transition={{ duration: period, delay: delay + 0.8, repeat: Infinity, ease: "easeInOut" }}
+        animate={reduce || !inView ? { y: 0 } : { y: [0, -bob, 0] }}
+        transition={
+          reduce || !inView
+            ? { duration: 0.4 }
+            : { duration: period, delay: delay + 0.8, repeat: Infinity, ease: "easeInOut" }
+        }
       >
         {children}
       </motion.div>

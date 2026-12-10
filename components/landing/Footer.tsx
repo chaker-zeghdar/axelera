@@ -19,7 +19,7 @@ export function Footer({ content }: { content: FooterContent }) {
           </div>
           {content.columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <h2 className="label-caps text-navy/50">{col.title}</h2>
+              <h2 className="label-caps text-navy/70">{col.title}</h2>
               <ul className="mt-4 flex flex-col gap-2.5">
                 {col.links.map((link) => (
                   <li key={link.label}>
@@ -31,9 +31,9 @@ export function Footer({ content }: { content: FooterContent }) {
                         {link.label}
                       </ScrollLink>
                     ) : (
-                      <span className="inline-flex items-center gap-2 text-[15px] font-bold text-navy/45">
+                      <span className="inline-flex items-center gap-2 text-[15px] font-bold text-navy/70">
                         {link.label}
-                        <span className="rounded-full bg-soft-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-navy/55">
+                        <span className="rounded-full bg-soft-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-navy/70">
                           {content.soon}
                         </span>
                       </span>
@@ -45,7 +45,7 @@ export function Footer({ content }: { content: FooterContent }) {
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col gap-2 border-t border-navy/[0.06] pt-6 text-[13px] text-navy/60 sm:flex-row sm:justify-between">
+        <div className="mt-14 flex flex-col gap-2 border-t border-navy/[0.06] pt-6 text-[13px] text-navy/70 sm:flex-row sm:justify-between">
           <p>{content.madeIn}</p>
           <p>{content.rights}</p>
         </div>
@@ -63,7 +63,7 @@ export function Footer({ content }: { content: FooterContent }) {
           color: "transparent",
         }}
         initial={reduce ? { opacity: 0 } : { opacity: 0, y: 80, filter: "blur(16px)" }}
-        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 1.2, ease: easeBrand }}
       >

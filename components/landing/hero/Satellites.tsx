@@ -45,7 +45,7 @@ export function ProductSatellite({
         <IllustrativeTag label={illustrative} />
       </div>
       <p className="mt-3 text-[15px] font-bold leading-tight text-navy">{data.name}</p>
-      <p className="text-[11px] text-navy/55">{data.meta}</p>
+      <p className="text-[11px] text-navy/70">{data.meta}</p>
       <div className="mt-3 flex items-center gap-3">
         <ScoreRing
           value={data.score}
@@ -54,7 +54,7 @@ export function ProductSatellite({
           delay={delay + 0.4}
           label={data.scoreLabel}
         />
-        <p className="text-[11px] font-bold uppercase leading-snug tracking-[0.14em] text-navy/55">
+        <p className="text-[11px] font-bold uppercase leading-snug tracking-[0.14em] text-navy/70">
           {data.scoreLabel}
         </p>
       </div>
@@ -95,7 +95,7 @@ export function DeliveredSatellite({
           />
         ))}
       </div>
-      <p className="mt-2 text-[11px] leading-snug text-navy/55">{data.note}</p>
+      <p className="mt-2 text-[11px] leading-snug text-navy/70">{data.note}</p>
     </GlassCard>
   );
 }
@@ -117,7 +117,7 @@ export function ProfitSatellite({
       </div>
       <p className="mt-3 text-[12px] font-bold text-navy/70">{data.label}</p>
       <p className="text-[26px] font-bold leading-tight tracking-tight text-navy">{data.value}</p>
-      <p className="text-[11px] text-navy/55">{data.note}</p>
+      <p className="text-[11px] text-navy/70">{data.note}</p>
     </GlassCard>
   );
 }
@@ -136,7 +136,7 @@ export function SaturationSatellite({
       </span>
       <span className="min-w-0">
         <span className="flex items-center gap-2">
-          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-navy/55">
+          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-navy/70">
             {data.label}
           </span>
           <IllustrativeTag label={illustrative} className="!px-1.5" />

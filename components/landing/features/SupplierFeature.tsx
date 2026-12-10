@@ -38,20 +38,20 @@ export function SupplierFeature({
                   <Icon aria-hidden className="size-4" />
                 </span>
                 <p className="text-[14px] font-bold text-navy">
-                  {row.kind} <span className="font-medium text-navy/55">· {row.place}</span>
+                  {row.kind} <span className="font-medium text-navy/70">· {row.place}</span>
                 </p>
               </div>
               <dl className="mt-3 grid grid-cols-3 gap-2 text-[12px]">
                 <div>
-                  <dt className="text-navy/55">{content.priceLabel}</dt>
+                  <dt className="text-navy/70">{content.priceLabel}</dt>
                   <dd className="font-bold text-navy">{formatDa(row.priceDa)}</dd>
                 </div>
                 <div>
-                  <dt className="text-navy/55">{content.minLabel}</dt>
+                  <dt className="text-navy/70">{content.minLabel}</dt>
                   <dd className="font-bold text-navy">{row.minQty}</dd>
                 </div>
                 <div>
-                  <dt className="text-navy/55">{content.timeLabel}</dt>
+                  <dt className="text-navy/70">{content.timeLabel}</dt>
                   <dd className="font-bold text-navy">{row.leadTime}</dd>
                 </div>
               </dl>

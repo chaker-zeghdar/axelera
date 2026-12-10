@@ -52,7 +52,7 @@ export function EarlyAccess({ content }: { content: EarlyAccessContent }) {
             <div className="rounded-card bg-white p-6 text-navy shadow-[0_40px_80px_-30px_rgba(16,27,115,.6)] sm:p-8">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="text-2xl">{card.title}</h3>
-                <span className="rounded-full bg-light px-3 py-1 text-[12px] font-bold text-primary">
+                <span className="rounded-full bg-light px-3 py-1 text-[12px] font-bold text-deep">
                   {card.badge}
                 </span>
               </div>

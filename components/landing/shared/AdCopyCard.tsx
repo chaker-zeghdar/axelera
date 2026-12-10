@@ -121,7 +121,7 @@ export function AdCopyCard({
               onKeyDown={onTabKey}
               className={cn(
                 "relative rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors",
-                selected ? "text-white" : "text-navy/60 hover:text-navy",
+                selected ? "text-white" : "text-navy/70 hover:text-navy",
               )}
             >
               {selected && (
@@ -159,7 +159,7 @@ export function AdCopyCard({
           )}
         >
           {output}
-          {!done && (
+          {inView && !done && (
             <span className="ms-0.5 inline-block h-[1.1em] w-[2px] translate-y-[0.2em] animate-pulse bg-primary" />
           )}
         </p>
@@ -197,7 +197,7 @@ export function AdCopyCard({
             <motion.span
               key={toast.key}
               initial={{ opacity: 0, y: 10, filter: "blur(6px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
               exit={{ opacity: 0, y: 6 }}
               transition={{ duration: 0.35, ease: easeBrand }}
               className={cn(

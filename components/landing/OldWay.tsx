@@ -44,7 +44,7 @@ function OldStep({
         <span
           className={cn(
             "flex size-9 shrink-0 items-center justify-center rounded-xl",
-            step.warn ? "bg-amber-100 text-amber-700" : "bg-soft-white text-navy/60",
+            step.warn ? "bg-amber-100 text-amber-700" : "bg-soft-white text-navy/70",
           )}
         >
           <Icon name={step.icon} className="size-4" />
@@ -69,7 +69,7 @@ export function OldWay({ content }: { content: OldWayContent }) {
           {/* The guessing game */}
           <Reveal className="rounded-card border border-navy/[0.06] bg-[#f1f3f8] p-6 sm:p-8">
             <h3 className="text-xl text-navy/80">{content.old.label}</h3>
-            <p className="mt-1 text-sm text-navy/60">{content.old.caption}</p>
+            <p className="mt-1 text-sm text-navy/70">{content.old.caption}</p>
             <ol ref={listRef} className="mt-6 flex flex-col">
               {content.old.steps.map((step, i) => (
                 <OldStep

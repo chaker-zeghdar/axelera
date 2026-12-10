@@ -28,7 +28,7 @@ function ChipGroup({
   const [selected, setSelected] = useState(0);
   return (
     <div role="group" aria-label={label}>
-      <p className="label-caps text-navy/50">{label}</p>
+      <p className="label-caps text-navy/70">{label}</p>
       <div className="mt-2.5 flex flex-wrap gap-2">
         {options.map((option, i) => (
           <button
@@ -90,7 +90,7 @@ function RankUI({
               i === 0 ? "bg-light" : "bg-soft-white",
             )}
           >
-            <span className="w-5 text-sm font-bold text-navy/40">{i + 1}</span>
+            <span className="w-5 text-sm font-bold text-navy/70">{i + 1}</span>
             <span className="flex-1 truncate text-[14px] font-bold text-navy">{row.name}</span>
             <span
               className={cn(

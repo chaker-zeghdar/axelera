@@ -21,7 +21,7 @@ export function SaturationFeature({
       <div className="flex flex-col gap-4">
         <motion.div
           initial={{ opacity: 0, x: 48, filter: "blur(8px)" }}
-          whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+          whileInView={{ opacity: 1, x: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
           viewport={{ once: true, amount: 0.8 }}
           transition={{ duration: 0.8, delay: 0.2, ease: easeBrand }}
           className="flex items-start gap-3 rounded-tile border border-amber-200 bg-amber-50 p-4"

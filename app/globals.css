@@ -44,7 +44,6 @@ html {
   color: var(--navy);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
 }
 
 body {
@@ -198,4 +197,18 @@ h4 {
   background:
     linear-gradient(270deg, var(--accent), var(--primary)) 100% 0 / var(--fill, 0%) 100% no-repeat,
     var(--light);
+}
+
+/*
+ * Below-the-fold sections skip layout and paint until they near the viewport, which
+ * keeps the first render cheap on phones. `auto` remembers each section's real size
+ * once rendered; useScrollToSection renders them all before measuring a jump target.
+ */
+main > section:not(:first-child) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+.cv-all main > section {
+  content-visibility: visible;
 }

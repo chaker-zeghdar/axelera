@@ -47,7 +47,7 @@ export function KitFeature({
               <motion.span
                 key="empty"
                 exit={{ opacity: 0 }}
-                className="flex items-center gap-2 text-sm font-bold text-primary/70"
+                className="flex items-center gap-2 text-sm font-bold text-deep"
               >
                 <ImagePlus aria-hidden className="size-5" />
               </motion.span>

@@ -80,7 +80,7 @@ export function MapFeature({
                     )}
                   >
                     {w.name} · {content.deliveredLabel} {w.delivered}% ·{" "}
-                    <span className="text-primary">{illustrative}</span>
+                    <span className="text-deep">{illustrative}</span>
                   </div>
                 )}
               </div>

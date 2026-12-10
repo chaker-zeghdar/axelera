@@ -157,7 +157,7 @@ export function Navbar({ content }: { content: NavContent }) {
                     aria-current={isActive ? "true" : undefined}
                     className={cn(
                       "relative block rounded-full px-3.5 py-2 text-sm font-bold transition-colors duration-300",
-                      isActive ? "text-primary" : "text-navy/75 hover:text-navy",
+                      isActive ? "text-deep" : "text-navy/75 hover:text-navy",
                     )}
                   >
                     {link.label}
@@ -224,7 +224,7 @@ export function Navbar({ content }: { content: NavContent }) {
               id="mobile-menu"
               className="mx-auto mt-3 max-w-5xl rounded-card bg-white p-3 shadow-lift lg:hidden"
               initial={reduce ? { opacity: 0 } : { opacity: 0, y: -12, filter: "blur(8px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, filter: "blur(6px)" }}
               transition={{ duration: 0.4, ease: easeBrand }}
             >
@@ -237,9 +237,7 @@ export function Navbar({ content }: { content: NavContent }) {
                       onClick={(e) => handleNav(e, link.id)}
                       className={cn(
                         "flex items-center justify-between rounded-tile px-4 py-3.5 text-lg font-bold transition-colors",
-                        active === link.id
-                          ? "bg-light text-primary"
-                          : "text-navy hover:bg-soft-white",
+                        active === link.id ? "bg-light text-deep" : "text-navy hover:bg-soft-white",
                       )}
                     >
                       {link.label}

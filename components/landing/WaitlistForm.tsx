@@ -106,7 +106,7 @@ export function WaitlistForm({ labels }: { labels: Labels }) {
         <motion.div
           key="success"
           initial={{ opacity: 0, y: 12, filter: "blur(8px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
           transition={{ duration: 0.5, ease: easeBrand }}
           className="flex flex-col items-center gap-4 py-8 text-center"
         >
@@ -156,7 +156,7 @@ export function WaitlistForm({ labels }: { labels: Labels }) {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
               <label htmlFor={`${id}-phone`} className="text-[14px] font-bold text-navy">
-                {labels.phone} <span className="font-medium text-navy/50">({labels.optional})</span>
+                {labels.phone} <span className="font-medium text-navy/70">({labels.optional})</span>
               </label>
               <input
                 ref={phoneRef}
@@ -179,7 +179,7 @@ export function WaitlistForm({ labels }: { labels: Labels }) {
             <div className="flex flex-col gap-1.5">
               <label htmlFor={`${id}-wilaya`} className="text-[14px] font-bold text-navy">
                 {labels.wilaya}{" "}
-                <span className="font-medium text-navy/50">({labels.optional})</span>
+                <span className="font-medium text-navy/70">({labels.optional})</span>
               </label>
               <div className="relative">
                 <select
@@ -197,7 +197,7 @@ export function WaitlistForm({ labels }: { labels: Labels }) {
                 </select>
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-navy/50"
+                  className="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-navy/70"
                 >
                   ▾
                 </span>
@@ -234,7 +234,7 @@ export function WaitlistForm({ labels }: { labels: Labels }) {
             )}
           </button>
 
-          <p role="status" aria-live="polite" className="text-center text-[13px] text-navy/60">
+          <p role="status" aria-live="polite" className="text-center text-[13px] text-navy/70">
             {status === "error" ? (
               <span className="font-bold text-red-700">{labels.errors.generic}</span>
             ) : (

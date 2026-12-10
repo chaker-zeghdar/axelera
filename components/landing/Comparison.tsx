@@ -36,7 +36,7 @@ function Mark({
         <span
           className={cn(
             "flex size-8 items-center justify-center rounded-full",
-            highlight ? "bg-white/15 text-white/80" : "bg-soft-white text-navy/35",
+            highlight ? "bg-white/15 text-white/80" : "bg-soft-white text-navy/50",
           )}
         >
           <X aria-hidden className="size-4" strokeWidth={2.6} />
@@ -67,7 +67,7 @@ export function Comparison({ content }: { content: ComparisonContent }) {
         <Reveal className="mt-14 lg:mt-20">
           <p
             aria-hidden
-            className="mb-3 flex items-center justify-end gap-1.5 text-[12px] font-bold text-navy/60 sm:hidden"
+            className="mb-3 flex items-center justify-end gap-1.5 text-[12px] font-bold text-navy/70 sm:hidden"
           >
             {content.scrollHint}
             <ArrowRight className="size-3.5 rtl:-scale-x-100" />
@@ -85,7 +85,7 @@ export function Comparison({ content }: { content: ComparisonContent }) {
                 <tr>
                   <th
                     scope="col"
-                    className="w-[40%] px-4 py-4 text-start text-[12px] font-bold uppercase tracking-[0.14em] text-navy/50"
+                    className="w-[40%] px-4 py-4 text-start text-[12px] font-bold uppercase tracking-[0.14em] text-navy/70"
                   >
                     {content.featureLabel}
                   </th>
@@ -147,7 +147,7 @@ export function Comparison({ content }: { content: ComparisonContent }) {
               </tbody>
             </table>
           </div>
-          <p className="mt-4 text-center text-[13px] text-navy/60">{content.footnote}</p>
+          <p className="mt-4 text-center text-[13px] text-navy/70">{content.footnote}</p>
         </Reveal>
       </div>
     </section>
