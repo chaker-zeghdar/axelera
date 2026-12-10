@@ -12,6 +12,7 @@ import { cn } from "@/lib/cn";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { activeNavKey, NAV_ITEMS } from "./navItems";
 import { ProfileChip } from "./ProfileChip";
+import { SignOutButton } from "./SignOutButton";
 
 export const SIDEBAR_WIDTH = { expanded: 264, collapsed: 84 } as const;
 
@@ -82,6 +83,7 @@ export function SidebarFooter({ collapsed = false }: { collapsed?: boolean }) {
         </>
       ) : null}
       <ProfileChip viewer={viewer} collapsed={collapsed} />
+      <SignOutButton collapsed={collapsed} />
     </div>
   );
 }

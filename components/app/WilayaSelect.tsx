@@ -15,16 +15,7 @@ import { useDismiss } from "@/components/app/ui/useDismiss";
 import { useWilayas } from "@/hooks/useReference";
 import { cn } from "@/lib/cn";
 import type { Wilaya } from "@/lib/types";
-
-/** "Sétif" → "setif", so typing without accents still matches. */
-function fold(text: string): string {
-  return text
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/['’\-]/g, " ")
-    .toLowerCase()
-    .trim();
-}
+import { filterWilayas } from "@/lib/wilayaSearch";
 
 export function wilayaLabel(w: Wilaya, language: "fr" | "ar" | "en"): string {
   return language === "ar" ? w.name_ar : w.name_fr;
@@ -82,28 +73,14 @@ export function WilayaSelect({
   useDismiss(open, close, popRef, triggerRef);
 
   const options = useMemo<Option[]>(() => {
-    const q = fold(query);
-    // Names that start with the query come first ("set" → Sétif before Tamanrasset).
-    const rank = (w: Wilaya) => (q && !fold(w.name_fr).startsWith(q) ? 1 : 0);
-    const list: Option[] = [...wilayas]
-      .sort((a, b) => rank(a) - rank(b) || a.id - b.id)
-      .filter((w) => {
-        if (!q) return true;
-        return (
-          fold(w.name_fr).includes(q) ||
-          w.name_ar.includes(query.trim()) ||
-          (/^\d+$/.test(q) &&
-            w.code !== null &&
-            (String(w.code).startsWith(q) || String(w.code).padStart(2, "0").startsWith(q)))
-        );
-      })
-      .map((w) => ({
-        id: w.id,
-        primary: wilayaLabel(w, language),
-        secondary: language === "ar" ? w.name_fr : w.name_ar,
-        code: w.code,
-        isNew: w.is_new_2026,
-      }));
+    const q = query.trim();
+    const list: Option[] = filterWilayas(wilayas, query).map((w) => ({
+      id: w.id,
+      primary: wilayaLabel(w, language),
+      secondary: language === "ar" ? w.name_fr : w.name_ar,
+      code: w.code,
+      isNew: w.is_new_2026,
+    }));
     if (allowAll && !q) {
       list.unshift({
         id: null,

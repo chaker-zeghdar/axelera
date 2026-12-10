@@ -16,6 +16,11 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  {
+    // ImageResponse (next/og) renders to a PNG: next/image doesn't apply there.
+    files: ["app/**/opengraph-image.tsx", "app/**/twitter-image.tsx"],
+    rules: { "@next/next/no-img-element": "off" },
+  },
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
 ]);
 

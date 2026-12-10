@@ -56,7 +56,6 @@ export default async function OpengraphImage() {
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain img */}
         <img src={MARK_SRC} width={153} height={130} alt="" />
         <div style={{ display: "flex", fontSize: 112, fontWeight: 700, letterSpacing: 10 }}>
           <span>A</span>
