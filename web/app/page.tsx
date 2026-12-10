@@ -12,6 +12,7 @@ import { Languages } from "@/components/landing/Languages";
 import { Marquee } from "@/components/landing/Marquee";
 import { Navbar } from "@/components/landing/Navbar";
 import { OldWay } from "@/components/landing/OldWay";
+import { Pricing } from "@/components/landing/Pricing";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { getLanding } from "@/content/landing";
 import { defaultLocale } from "@/lib/i18n";
@@ -47,6 +48,8 @@ export default function Home() {
         <Languages content={copy.languages} illustrative={illustrative} />
 
         <Comparison content={copy.comparison} />
+
+        <Pricing locale={defaultLocale} />
 
         <Audience content={copy.audience} />
 
