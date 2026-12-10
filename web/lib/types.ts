@@ -84,6 +84,27 @@ export type ProductScore = Tables<"product_scores">;
 export type ProfitCalc = Tables<"profit_calcs">;
 export type AdKit = Narrow<Tables<"ad_kits">, { language: AdLanguage }>;
 export type WatchlistEntry = Tables<"watchlist">;
+export const IMPORT_STATUSES = [
+  "sent",
+  "quote_received",
+  "ordered",
+  "delivered",
+  "cancelled",
+] as const;
+export type ImportStatus = (typeof IMPORT_STATUSES)[number];
+export type ImportRequest = Narrow<Tables<"import_requests">, { status: ImportStatus }>;
+export const TRIP_STATUSES = ["in_china", "heading_to_china"] as const;
+export type TripStatus = (typeof TRIP_STATUSES)[number];
+export type ImportPartnerRow = Narrow<Tables<"import_partners">, { trip_status: TripStatus }>;
+export type PartnerConversation = Tables<"partner_conversations">;
+export type ChatSender = "user" | "partner";
+export type PartnerMessage = Narrow<Tables<"partner_messages">, { sender: ChatSender }>;
+/** A conversation with its partner, its import request and its latest message. */
+export type ConversationSummary = PartnerConversation & {
+  partner: ImportPartnerRow | null;
+  request: ImportRequest | null;
+  last: PartnerMessage | null;
+};
 export type Alert = Narrow<Tables<"alerts">, { kind: AlertKind }>;
 export type ApiUsage = Narrow<Tables<"api_usage">, { provider: Provider }>;
 export type MonthlySpend = Tables<"monthly_spend">;

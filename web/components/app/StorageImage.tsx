@@ -9,7 +9,8 @@ import type { Bucket } from "@/lib/data/storage";
 /**
  * An image from a Storage bucket (signed URL for private buckets). A plain <img>: the
  * URLs are short-lived and per user, so next/image's optimiser can't cache them.
- * `src` shows an external URL instead (store and supplier pictures).
+ * `src` shows an external URL instead (store and supplier pictures). Those are loaded without
+ * a Referer: 1688/Alibaba's image CDN (alicdn.com) answers 403 when one is sent.
  */
 export function StorageImage({
   bucket,
@@ -48,6 +49,7 @@ export function StorageImage({
           alt={alt}
           loading="lazy"
           decoding="async"
+          referrerPolicy={src ? "no-referrer" : undefined}
           onError={() => setFailed(url)}
           className={cn("absolute inset-0 size-full object-cover", imgClassName)}
         />

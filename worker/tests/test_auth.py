@@ -1,5 +1,5 @@
 from app.errors import MESSAGES
-from tests.conftest import BOB, headers
+from tests.conftest import headers
 
 
 def is_error(r, status, code):

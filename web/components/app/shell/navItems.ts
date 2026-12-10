@@ -3,6 +3,7 @@ import {
   LayoutDashboard,
   ScanSearch,
   Settings,
+  Handshake,
   ShieldCheck,
   Star,
   Store,
@@ -13,7 +14,15 @@ import type { Messages } from "@/messages";
 
 export type NavKey = keyof Pick<
   Messages["nav"],
-  "overview" | "search" | "products" | "results" | "watchlist" | "suppliers" | "settings" | "admin"
+  | "overview"
+  | "search"
+  | "products"
+  | "results"
+  | "watchlist"
+  | "suppliers"
+  | "partners"
+  | "settings"
+  | "admin"
 >;
 
 export interface NavItem {
@@ -30,6 +39,7 @@ export const NAV_ITEMS: NavItem[] = [
   { key: "results", href: "/app/results", icon: ClipboardCheck },
   { key: "watchlist", href: "/app/watchlist", icon: Star },
   { key: "suppliers", href: "/app/suppliers", icon: Store },
+  { key: "partners", href: "/app/partners", icon: Handshake },
   { key: "settings", href: "/app/settings", icon: Settings },
   { key: "admin", href: "/app/admin", icon: ShieldCheck, adminOnly: true },
 ];

@@ -29,8 +29,8 @@ Next.js route handlers (/api/worker/*)
 ## 2. One-time setup
 
 1. **Create the project** at supabase.com. Pick the closest region (Frankfurt, `eu-central-1`).
-2. **Run the migration.** Either:
-   - SQL editor → paste `0001_init.sql` → Run, or
+2. **Run the migrations, in order** (`0001` … `0005`). Either:
+   - SQL editor → paste each file of `supabase/migrations/` → Run, or
    - CLI: `supabase init` → `supabase link --project-ref <ref>` → copy the file into `supabase/migrations/` → `supabase db push`.
 3. **Auth:** Authentication → Providers → enable Email (password). Set Site URL to `http://localhost:3000`, then the production URL. Google sign-in is optional, later.
 4. **Make yourself admin.** After signing up once in the app, run:

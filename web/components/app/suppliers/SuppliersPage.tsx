@@ -6,6 +6,7 @@ import { categoryName } from "@/components/app/CategoryChips";
 import { EmptyState } from "@/components/app/EmptyState";
 import { ErrorState } from "@/components/app/ErrorState";
 import { inputClasses } from "@/components/app/forms/Field";
+import { ImportRequestsSection } from "@/components/app/imports/ImportRequestsSection";
 import { LocalSupplierCard } from "@/components/app/LocalSupplierCard";
 import { CardGridSkeleton } from "@/components/app/PageSkeletons";
 import { useLocale } from "@/components/app/providers/LocaleProvider";
@@ -86,6 +87,8 @@ export function SuppliersPage() {
         <p className="max-w-2xl text-sm text-navy/75">{s.intro}</p>
         {addButton}
       </div>
+
+      <ImportRequestsSection />
 
       <section
         aria-label={s.filters.label}

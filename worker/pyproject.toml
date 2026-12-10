@@ -13,6 +13,9 @@ dependencies = [
   "supabase>=2.7",
   "apscheduler>=3.10,<4",
   "tenacity>=9",
+  "pillow>=10",
+  "yt-dlp>=2025.1",
+  "opencv-python-headless>=4.9",
 ]
 
 [dependency-groups]
