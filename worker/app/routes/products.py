@@ -1,7 +1,6 @@
 """POST /products/from-search {search_id, name, category_id} → {"product_id"}.
 One transaction: the product, its cover photo, the search linked to it, and the matched items
 (score ≥ likely_match_threshold, not yet linked to another product). Then a score refresh."""
-import asyncio
 
 import psycopg
 from fastapi import APIRouter, Depends

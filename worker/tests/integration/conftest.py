@@ -10,7 +10,7 @@ import pytest
 
 DSN = os.environ.get("TEST_DATABASE_URL", "postgresql://postgres:pw@localhost:55432/postgres")
 
-from app import auth, budget, config, db, ratelimit, storage  # noqa: E402
+from app import auth, config, db, ratelimit, storage  # noqa: E402
 from app.jobs import queue  # noqa: E402
 from app.main import create_app  # noqa: E402
 from app.providers import apify, jina, serpapi  # noqa: E402

@@ -1,5 +1,4 @@
 """The file → row conversions of scripts/migrate_files.py (no database needed)."""
-import array
 import json
 import struct
 

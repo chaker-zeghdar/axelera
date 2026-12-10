@@ -31,3 +31,34 @@ async def embed_image(image: bytes) -> tuple[list[float], int, float]:
     norm = math.sqrt(sum(x * x for x in vec)) or 1.0
     tokens = int((data.get("usage") or {}).get("total_tokens") or 0)
     return [x / norm for x in vec], tokens, tokens * USD_PER_MILLION_TOKENS / 1e6
+
+
+BATCH = 16
+
+
+async def embed_prepared(jpegs: list[bytes]) -> tuple[list[list[float]], int, float]:
+    """Already-prepared JPEGs (frames) → (normalised vectors, tokens, estimated cost), 16 per call."""
+    import base64
+
+    s = get_settings()
+    headers = {"Authorization": f"Bearer {s.jina_api_key.get_secret_value()}"}
+    vecs: list[list[float]] = []
+    tokens = 0
+    try:
+        async with httpx.AsyncClient(timeout=60) as client:
+            for i in range(0, len(jpegs), BATCH):
+                body = {"model": s.jina_model,
+                        "input": [{"image": base64.b64encode(b).decode()} for b in jpegs[i:i + BATCH]]}
+                async for attempt in retrying():
+                    with attempt:
+                        r = await client.post(URL, json=body, headers=headers)
+                        r.raise_for_status()
+                data = r.json()
+                for d in sorted(data["data"], key=lambda d: d["index"]):
+                    v = d["embedding"]
+                    n = math.sqrt(sum(x * x for x in v)) or 1.0
+                    vecs.append([x / n for x in v])
+                tokens += int((data.get("usage") or {}).get("total_tokens") or 0)
+    except (httpx.HTTPError, ValueError, KeyError) as e:
+        raise ProviderError("jina") from e
+    return vecs, tokens, tokens * USD_PER_MILLION_TOKENS / 1e6

@@ -14,7 +14,7 @@ It wraps the Product Finder code (scraping, embedding, parsing); only where the 
 | 3    | `/search`, `/stores`, `/suppliers`, `/supplier-details`                              | ✅ (live-tested) |
 | 4    | `/products/from-search` ✅, `/ad-kit` (needs an LLM key)                              | ½     |
 | 5    | Winning score, `/scores/refresh`, alerts, scheduler                                  | ✅    |
-| 6 | `/index-jobs` | – |
+| 6    | `/index-jobs`                                                                        | ✅    |
 | 7    | Deploy                                                                               | ✅ (VPS, systemd) |
 
 ## Setup
@@ -148,3 +148,16 @@ Choices worth knowing:
 `scripts/seed_catalog.py catalog.json` creates products from photos the way "Save as product"
 does (photo search → product → items with score ≥ `likely_match_threshold` linked → scores).
 The first 20 real products were made with `scripts/catalog.example.json`.
+
+## Index jobs (step 6)
+
+`POST /index-jobs` (admin) returns the `index_jobs` row (`queued`) and runs the Product Finder's
+pipeline in the background, one job at a time: Apify run (TikTok `clockworks~tiktok-scraper`
+or Meta `apify~facebook-ads-scraper` on Ad Library URLs with the job's country), started
+asynchronously and polled (`apify_run_id` stored) → per new item: cover + 4 video frames
+(yt-dlp + OpenCV for TikTok, the ad's own mp4 for Meta) + ad images → Jina → thumbs to bucket
+`thumbs`, ad videos/images/card images to `ad-media` → `items` + details + `ad_media` +
+`frames` in one transaction (`on conflict do nothing`). `found / added / skipped` update as it
+goes. The run's real Apify cost (`usageTotalUsd`) goes to `api_usage`, plus Jina's.
+TikTok photo slideshows have no video: they get the cover only (as before).
+Live test 2026-12-10: TikTok 5 found / 5 added ($0.001), Meta DZ 5 found / 1 added ($0.029).
